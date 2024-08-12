@@ -1,5 +1,3 @@
-### The Following work was done solely by Prompting ChatGTP-4o using GitHub Co-Pilot.
-
 Rocoto is a workflow management system designed to manage and monitor batch jobs on various high-performance computing (HPC) systems. Here are some key points about its functionality:
 
 1. **Batch System Integration**:
@@ -192,3 +190,6 @@ end
 3. **Manual Inspection**: Encouraged manual inspection of [`qstat -x`](command:_github.copilot.openSymbolFromReferences?%5B%22qstat%20-x%22%2C%5B%7B%22uri%22%3A%7B%22%24mid%22%3A1%2C%22fsPath%22%3A%22%2Fhome%2Ftmcguinness%2FNOAA-EMC%2FGlobal%2Frocoto%2Flib%2Fworkflowmgr%2Ftorquebatchsystem.rb%22%2C%22external%22%3A%22file%3A%2F%2F%2Fhome%2Ftmcguinness%2FNOAA-EMC%2FGlobal%2Frocoto%2Flib%2Fworkflowmgr%2Ftorquebatchsystem.rb%22%2C%22path%22%3A%22%2Fhome%2Ftmcguinness%2FNOAA-EMC%2FGlobal%2Frocoto%2Flib%2Fworkflowmgr%2Ftorquebatchsystem.rb%22%2C%22scheme%22%3A%22file%22%7D%2C%22pos%22%3A%7B%22line%22%3A216%2C%22character%22%3A14%7D%7D%5D%5D "Go to definition") output for unexpected states.
 
 These steps should help you better handle and troubleshoot jobs flagged as [`UNKNOWN`](command:_github.copilot.openSymbolFromReferences?%5B%22UNKNOWN%22%2C%5B%7B%22uri%22%3A%7B%22%24mid%22%3A1%2C%22fsPath%22%3A%22%2Fhome%2Ftmcguinness%2FNOAA-EMC%2FGlobal%2Frocoto%2Flib%2Fworkflowmgr%2Ftorquebatchsystem.rb%22%2C%22external%22%3A%22file%3A%2F%2F%2Fhome%2Ftmcguinness%2FNOAA-EMC%2FGlobal%2Frocoto%2Flib%2Fworkflowmgr%2Ftorquebatchsystem.rb%22%2C%22path%22%3A%22%2Fhome%2Ftmcguinness%2FNOAA-EMC%2FGlobal%2Frocoto%2Flib%2Fworkflowmgr%2Ftorquebatchsystem.rb%22%2C%22scheme%22%3A%22file%22%7D%2C%22pos%22%3A%7B%22line%22%3A257%2C%22character%22%3A34%7D%7D%5D%5D "Go to definition") in `rocotorun`.
+
+
+Disclamer: The above work was done solely by Prompting ChatGTP-4o using GitHub Co-Pilot.
