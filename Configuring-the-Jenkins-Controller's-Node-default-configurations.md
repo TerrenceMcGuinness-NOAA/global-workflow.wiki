@@ -20,7 +20,7 @@ Inform the Jenkins administrator to ensure that the necessary environment variab
    - Create a script that sets up the necessary environment variables and paths. For example, create a script named `setup_environment.sh`:
      ```sh
      #!/bin/bash
-     export MODULE_GWSETUP_PATH="/path/to/module_gwsetup"
+     export MODULE_GWSETUP_PATH="$HOMEgfs/modulefiles"
      module use "${MODULE_GWSETUP_PATH}"
      module load "module_gwsetup.gaea"
      ```
