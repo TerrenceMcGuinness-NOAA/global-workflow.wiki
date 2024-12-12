@@ -150,10 +150,6 @@ suites:
 
 - The `triggers:` key is followed by a list of trigger conditions.
 - Each trigger condition is specified as a dictionary with keys like 
-
-task:
-
-, `event:`, or `state:`.
 - **By default, multiple triggers are combined using logical AND.** To change this behavior to logical OR, you need to add `operand: OR` at the same indentation level as `triggers:`.
 - The `operand: OR` tells the workflow generator that **any one** of the trigger conditions being true will satisfy the trigger for the task.
 
