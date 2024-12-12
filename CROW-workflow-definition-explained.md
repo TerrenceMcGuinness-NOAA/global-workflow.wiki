@@ -123,9 +123,6 @@ suites:
 - Use `operand: OR` under the `triggers:` section to combine multiple trigger conditions with a logical OR.
 - Place `operand: OR` at the same indentation level as `triggers:`.
 - Ensure that each trigger condition is properly defined with required keys (
-
-task:
-
 - Define events in tasks using the `events:` key to reference them in triggers.
 
 By following this structure, you can effectively control the execution flow of your tasks in ecFlow, making tasks dependent on multiple conditions combined with logical OR.
