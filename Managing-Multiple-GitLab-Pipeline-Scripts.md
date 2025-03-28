@@ -1,4 +1,4 @@
-# Managing Multiple GitLab Pipeline Scripts for various CI/CD tasks:
+# Managing Multiple GitLab Pipeline Scripts for CI/CD tasks:
 
 ## Official Documentation
 
