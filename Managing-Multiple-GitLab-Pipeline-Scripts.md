@@ -82,17 +82,3 @@ build_staging:
   variables:
     ENV: staging
 ```
-
-## Best Practices
-
-1. **Organize by Functionality**: Group related jobs in separate files
-2. **Use Variables**: Parameterize your pipelines for flexibility
-3. **Consistent Naming**: Follow a naming convention for jobs and files
-4. **Documentation**: Add comments explaining what each file/pipeline does
-5. **Version Control**: Store pipeline configurations in version control
-6. **Testing**: Test pipeline configurations before deploying
-
-In your NOAA global-workflow project, you might want to organize pipelines by:
-- Type of test/run
-- Different platforms (gaeac6, etc.)
-- Different parts of the workflow (setup, build, test, deploy)
