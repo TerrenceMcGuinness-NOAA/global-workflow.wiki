@@ -1,4 +1,6 @@
-I understand your concern about the code duplication caused by handling PR vs non-PR builds. A common design pattern that could help here would be to use GitLab CI's parent-child pipelines and/or rules with variables to reduce the duplication. Let me explore the workspace to understand the full context of how PR builds are handled.After analyzing the codebase, I can suggest a more elegant pattern to reduce the PR/non-PR duplication. Instead of having duplicate jobs, we could use GitLab CI's dynamic child pipelines combined with rules and variables. Here's how we could refactor this:
+_**Ok that should be fine,  sure wish we could have a better design patter for support PR builds, half of the code is just for working out those decencies.**_
+
+I understand your concern about the code duplication caused by handling PR vs non-PR builds. A common design pattern that could help here would be to use GitLab CI's parent-child pipelines and/or rules with variables to reduce the duplication. Let me explore the workspace to understand the full context of how PR builds are handled. After analyzing the codebase, I can suggest a more elegant pattern to reduce the PR/non-PR duplication. Instead of having duplicate jobs, we could use GitLab CI's dynamic child pipelines combined with rules and variables. Here's how we could refactor this:
 
 1. Create a parent pipeline that sets up the environment and determines if it's a PR build
 2. Generate a child pipeline configuration dynamically based on the PR_NUMBER variable
