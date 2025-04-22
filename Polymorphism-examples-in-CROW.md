@@ -1,6 +1,6 @@
-# Polymorphism Examples in Global-Workflow
+# Polymorphism Examples in CROW
 
-Looking through the global-workflow codebase, I can identify several examples of polymorphism, where objects of different types implement common interfaces or where base functionality is extended in various ways. Here are the most notable examples:
+Looking through the final CROW branch in global-workflow codebase, I can identify several examples of polymorphism, where objects of different types implement common interfaces or where base functionality is extended in various ways. Here are the most notable examples:
 
 ## 1. ecFlow Node Hierarchy
 
