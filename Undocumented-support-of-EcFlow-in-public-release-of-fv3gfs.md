@@ -1,5 +1,5 @@
 
-## Undocumented support of EcFlow Capabilities in the first public release of [fv3gfs on GitHub](https://github.com/NOAA-EMC/fv3gfs)
+## EcFlow Capabilities in the first public release of [fv3gfs on GitHub](https://github.com/NOAA-EMC/fv3gfs)
 The EcFlow support is implemented through the CROW (Configurable Workflow) framework located in the `fv3gfs/ecf/ecfutils/CROW` directory. This framework serves as a meta-scheduler that can generate both Rocoto XML and EcFlow suite definitions from the same YAML configuration.
 
 ### Architecture Overview
