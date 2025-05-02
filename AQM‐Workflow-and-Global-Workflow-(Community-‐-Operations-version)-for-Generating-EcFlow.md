@@ -1,4 +1,3 @@
-TerrenceMcGuinness-NOAA: How does the global-workflow project construct specific ecFlow workflows? 
 
 Workspace: Collecting workspace information# Global-Workflow ECFlow Implementation
 
