@@ -1,4 +1,5 @@
-Based on the error message and the files in your workspace, I can see that you're encountering a "Resource temporarily unavailable" error when running the rocotorun command. This error occurs when the system cannot create a new process due to resource limitations.
+"Resource temporarily unavailable" error when running the rocotorun command.
+This error occurs when the system cannot create a new process due to resource limitations.
 
 ## Cause of the Error
 
