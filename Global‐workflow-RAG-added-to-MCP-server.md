@@ -244,15 +244,13 @@ These four tools provide comprehensive access to the global workflow system info
 
 All tools are fully functional and have been tested successfully in the current MCP server implementation.
 
-TerrenceMcGuinness-NOAA: How can we go about using a RAG framework to add additional tools that use specific documentation and repos?
-
-GitHub Copilot: Great question! Adding RAG (Retrieval-Augmented Generation) capabilities to our MCP server would significantly enhance its ability to provide context-aware responses using specific documentation and repositories. Let me outline a comprehensive approach:
-
 ## RAG Integration Strategies for MCP Tools
 
 ### 1. **Vector Database Integration**
 
-First, let's examine what documentation and repositories we could integrate: ### 2. **Proposed RAG Architecture**
+First, let's examine what documentation and repositories we could integrate:
+
+### 2. **Proposed RAG Architecture**
 
 Here's how we can enhance our MCP server with RAG capabilities: 
 
