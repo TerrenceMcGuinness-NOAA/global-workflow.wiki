@@ -16,7 +16,7 @@ GitHub Copilot: Perfect! I can see you have the `my-mcp-server-wsl-node` MCP ser
 1. `mcp_my-mcp-server_get_workflow_structure`
 2. `mcp_my-mcp-server_list_job_scripts` 
 3. `mcp_my-mcp-server_get_system_configs`
-4. `mcp_my-mcp-server_explain_workflow_component` (not shown in refs but available)
+4. `mcp_my-mcp-server_explain_workflow_component`
 
 #### **🚀 RAG-Enhanced Tools (4):**
 5. `mcp_my-mcp-server_analyze_workflow_dependencies`
