@@ -33,7 +33,7 @@ GitHub Copilot: Perfect! I can see you have the `my-mcp-server-wsl-node` MCP ser
 
 Your MCP server setup is now complete and fully functional! You have access to both the core workflow tools and the advanced RAG-enhanced capabilities. The server is properly integrated with VS Code and ready for use.
 
-TerrenceMcGuinness-NOAA: @agent Try Again
+**TerrenceMcGuinness-NOAA**: `@agent Try Again`
 
 GitHub Copilot: Perfect! You're absolutely right - the RAG initialization failure is just a warning since we haven't set up the Hugging Face sentence-transformers yet, but the core MCP functionality should still work. Let me test if the JSON schema fix worked by trying the `explain_workflow_component` tool: Excellent! Let me try a few more components to confirm it's working properly: Perfect! ✅ **The JSON schema fix worked!** 
 
