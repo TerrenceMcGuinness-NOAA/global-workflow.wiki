@@ -143,18 +143,24 @@ The settings.json tells VS Code how to start the server:
 
 ```
 Your Local Machine:
-┌───────────────────────────────────────────────────────┐
-│  VS Code                                              │
-│    ↓                                                  │
-│  GitHub Copilot Extension                             │
-│    ↓                                                  │
-│  MCP Server (Python/Node.js) ← Reads local files      │
-│    ↓                                                  │
-│  Provides context to Copilot                          │
-└───────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│  VS Code                                                        │
+│    ↓                                                            │
+│  GitHub Copilot Extension                                       │
+│    ↓                                                            │
+│  MCP Server (Python/Node.js)                                    │
+│    ├─ Document Indexer ← Reads local files                      │
+│    ├─ Vector Embeddings ← Creates searchable knowledge base     │
+│    ├─ RAG Engine ← Retrieves relevant context                   │
+│    └─ Semantic Search ← Finds similar code patterns             │
+│    ↓                                                            │
+│  Enhanced Context + Retrieval Results                           │
+│    ↓                                                            │
+│  Provides enriched context to Copilot                           │
+└─────────────────────────────────────────────────────────────────┘
                     ↓
               GitHub Copilot API
-              (for AI responses)
+              (with RAG-enhanced context)
 ```
 
 ### **How Context Flows to GitHub Copilot**
