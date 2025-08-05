@@ -1,4 +1,4 @@
-**TerrenceMcGuinness-NOAA: ** Oh now we have not configured the RAG elements for the vecor stores.  Now does this mean the codes you just ran to check on the Rocoto code base and documenation using our MCP where effectly inoprable?
+**TerrenceMcGuinness-NOAA:** Oh now we have not configured the RAG elements for the vecor stores.  Now does this mean the codes you just ran to check on the Rocoto code base and documenation using our MCP where effectly inoprable?
 
 _**GitHub Copilot:**_ You're absolutely correct! Yes, the MCP tools I just attempted to use for Rocoto analysis are effectively inoperable without the RAG vector stores properly configured.
 
