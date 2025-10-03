@@ -4,7 +4,7 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## 🧪 CTest Framework Documentation
+## 🧪 Background information of Cases used int he CTest Framework 
 
 The CTest framework provides self-contained test cases for validating individual workflow components. Each test creates an isolated environment with staged inputs from nightly stable baseline runs, enabling independent testing and validation.
 
