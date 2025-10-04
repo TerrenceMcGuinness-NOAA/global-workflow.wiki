@@ -1,4 +1,4 @@
-# Global Workflow Wiki - Knowledge Base
+# Global Workflow Wiki
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
