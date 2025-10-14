@@ -1,3 +1,9 @@
+[NCEPLIBS-BUFR_PR673_Analysis.md](https://gist.github.com/TerrenceMcGuinness-NOAA/6b96da4789b0df98a575c410cd0aa76e)
+
+Error Catching and Recovery Mechanism for BUFR Library
+
+Report Generated: October 14, 2025
+Author: Anthropic Claude Sonnet 4.5 with direction from human analyst Terrence McGuinness, NOAA
 # Global Workflow Wiki
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
