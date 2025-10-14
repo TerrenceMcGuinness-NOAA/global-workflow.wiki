@@ -1,10 +1,9 @@
 # NCEPLIBS-BUFR PR #673: Comprehensive Analysis
 ## Add Capability to Catch bort Errors and Return Them to Application Programs
 
-**Analysis Prepared by:** GitHub Copilot  
-**Date:** October 14, 2025  
-**For:** Terrence McGuinness (TerrenceMcGuinness-NOAA)  
-**Repository:** NOAA-EMC/NCEPLIBS-bufr  
+**Analysis Prepared by:** GitHub Copilot using Anthropic's Claude Sonette 4.5
+** Supervised by:** Terrence McGuinness (TerrenceMcGuinness-NOAA) **Date:** October 14, 2025  
+ **Repository:** NOAA-EMC/NCEPLIBS-bufr  
 **PR Number:** #673  
 **Status:** Merged (October 7, 2025)
 
