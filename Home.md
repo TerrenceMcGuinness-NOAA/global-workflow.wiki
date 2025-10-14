@@ -1,14 +1,17 @@
-[NCEPLIBS-BUFR_PR673_Analysis.md](https://gist.github.com/TerrenceMcGuinness-NOAA/6b96da4789b0df98a575c410cd0aa76e)
-
-Error Catching and Recovery Mechanism for BUFR Library
-
-Report Generated: October 14, 2025.  
-Author: Anthropic Claude Sonnet 4.5 with direction.  
-from human analyst Terrence McGuinness, NOAA. 
-
 # Global Workflow Wiki
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
+
+---
+
+## 📖 NCEPLIBS-BUFR Error Catching Initiative
+
+### Core Documentation
+- [[PR673_Comprehensive_Analysis]] - Complete technical analysis of PR #673 which introduced error catching capability to NCEPLIBS-bufr. This 50+ page analysis covers the architectural design using setjmp/longjmp, implementation details across 51 files, code review insights, testing strategy, and operational impact for NOAA's weather forecasting infrastructure.
+
+- [[ERROR_CATCHING_IMPLEMENTATION_PLAN]] - Detailed 17-week implementation plan for extending error catching to 24 additional I/O routines following the PR #673 pattern. The plan divides work into 4 phases by complexity level, includes automated testing frameworks, CI/CD strategies, and comprehensive quality assurance checklists.
+
+- [[additional_io_routines_for_error_catching]] - Comprehensive inventory of 38 additional I/O routines organized into 7 complexity levels for systematic error catching implementation. This reference document provides technical details, implementation priorities, and success metrics for achieving complete API coverage in the BUFR library.
 
 ---
 
