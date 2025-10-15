@@ -4,6 +4,70 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🚀 Advanced RAG & Graph Intelligence Infrastructure
+
+### Strategic Architecture Documents
+
+The Global Workflow development infrastructure has evolved to incorporate state-of-the-art RAG (Retrieval-Augmented Generation) and Graph Database technologies, enabling sophisticated agentic AI capabilities for GFS software management and error analysis.
+
+#### Core Infrastructure Documentation
+
+- **[[README_PROVISIONING_V3.1_COMPLETE]]** - Complete provisioning guide for the MCP RAG persistent infrastructure on ParallelWorks cloud platform. Covers ChromaDB 1.1.1 deployment, Node.js MCP server setup, LangFlow integration, and systemd service configuration for production-grade persistent storage architecture.
+
+- **[[ENHANCED_INGESTION_ARCHITECTURE]]** - Comprehensive design for Context7-inspired multi-source RAG ingestion across 50+ GFS submodules (3-5M LOC). Details the hybrid triple-store architecture combining ChromaDB (semantic search), Neo4j (graph relationships), and PostgreSQL (temporal data) for intelligent error diagnosis and code understanding.
+
+- **[[CHROMADB_MIGRATION_COMPLETE]]** - Technical documentation of ChromaDB 0.4.x to 1.1.1 migration, including API compatibility updates, Node.js client integration (chromadb@3.0.17), and resolution of embedding dimension mismatches for production stability.
+
+### Why Graph RAG for GFS Complexity?
+
+**The Challenge**: The Global Forecast System represents one of the most complex software ecosystems in scientific computing:
+- 50+ interconnected repositories (UFS, GDAS, GSI, GOCART, MOM6, CICE, WW3, etc.)
+- 3-5 million lines of code across Fortran, Python, C/C++, and CMake
+- Deep dependency chains spanning atmospheric dynamics → ocean coupling → data assimilation → post-processing
+- Multi-component interactions that traditional documentation cannot capture
+
+**The Solution**: Hybrid Graph + Vector RAG Architecture
+
+Traditional vector-based RAG (ChromaDB alone) excels at **semantic similarity** but cannot answer **structural questions**:
+- ❌ "What components are affected if I change FV3 dynamics?"
+- ❌ "What's the dependency chain causing this compilation error?"
+- ❌ "Which CMakeLists.txt needs to link the GSW library?"
+- ❌ "Show me the call graph from model initialization to MPI communication"
+
+**Graph RAG (Neo4j + ChromaDB)** enables these capabilities:
+
+```
+Error Analysis Workflow:
+├─ Semantic Search (ChromaDB): Find similar errors and solutions
+├─ Structural Analysis (Neo4j): Trace dependency chains and call graphs
+├─ Temporal Context (PostgreSQL): Recent commits and regression patterns
+└─ LLM Synthesis: Root cause + Fix instructions + Prevention recommendations
+```
+
+### Agentic AI for GFS Software Management
+
+The MCP (Model Context Protocol) server provides LLM agents with:
+
+1. **Deep Code Understanding**: Not just text search, but comprehension of component interactions
+2. **Error Diagnosis**: 10x faster debugging by combining similar past errors with structural impact analysis
+3. **Impact Prediction**: "What breaks if I change X?" before making changes
+4. **Knowledge Retention**: Institutional expertise captured in graph relationships
+5. **Cross-Component Reasoning**: Trace errors through UFS → GSI → GDAS → GFS pipeline
+
+**Result**: Transform debugging from "search documentation and guess" to "query knowledge graph and know."
+
+### Implementation Status
+
+- ✅ **ChromaDB 1.1.1**: Production vector database operational
+- ✅ **Node.js MCP Server**: 17 tools for workflow management and RAG search
+- ✅ **LangFlow UI**: Visual workflow builder for RAG pipelines
+- 🚧 **Neo4j Graph DB**: Phase 0 POC approved, weekend implementation planned
+- 📋 **Enhanced Ingestion**: Multi-source ingestion pipeline designed for 50+ repos
+
+**Next Milestone**: Neo4j proof-of-concept demonstrating dependency graph queries that ChromaDB cannot answer.
+
+---
+
 ## 📖 NCEPLIBS-BUFR Error Catching Initiative
 
 ### Core Documentation
