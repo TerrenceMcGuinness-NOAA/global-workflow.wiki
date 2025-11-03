@@ -68,6 +68,13 @@ The MCP (Model Context Protocol) server provides LLM agents with:
 
 ---
 
+## 🔒 EE2 Compliance & Operational Readiness
+
+### NCEP Central Operations Compliance
+- [[EE2_COMPLIANCE_ANALYSIS]] - **Comprehensive EE2 compliance audit of global-workflow repository** (November 2025). This 40+ page analysis identifies the top 5 critical compliance issues blocking operational deployment, with detailed remediation plans and production-ready code examples. Generated via AI-assisted analysis using MCP RAG tools examining 255+ files (172 job scripts, 83 execution scripts, utility libraries). Covers Python error handling (CRITICAL), shell script error exits (HIGH), environment variable validation (HIGH), utility function robustness (MEDIUM-HIGH), and trap handler implementation (MEDIUM). Includes 14-week phased implementation plan, testing strategy, and success metrics. **Provenance**: Created from static analysis of NOAA-EMC/global-workflow fork using hybrid semantic search (ChromaDB) and graph-based code analysis (Neo4j) via the MCP server infrastructure.
+
+---
+
 ## 📖 NCEPLIBS-BUFR Error Catching Initiative
 
 ### Core Documentation
