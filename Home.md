@@ -4,6 +4,40 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🔒 EE2 Compliance & Operational Readiness
+
+### NCEP Central Operations Compliance Analysis
+
+Comprehensive EE2 compliance audits conducted using the MCP (Model Context Protocol) RAG infrastructure with hybrid semantic search (ChromaDB) and graph-based code analysis (Neo4j). These AI-assisted analyses examined hundreds of job scripts, execution scripts, and utility libraries to identify critical compliance gaps and provide production-ready remediation plans.
+
+#### Global Workflow EE2 Analysis
+- **[[EE2_COMPLIANCE_ANALYSIS_GLOBAL_WORKFLOW]]** - 40+ page comprehensive audit of the global-workflow repository identifying top 5 critical compliance issues blocking operational deployment. Analysis covers 255+ files (172 job scripts, 83 execution scripts, utilities) with detailed remediation plans, production-ready code examples, and 14-week phased implementation timeline. 
+
+**Key Findings:**
+  - Issue #1 (CRITICAL): Python error handling - 42 scripts lack try-except blocks
+  - Issue #2 (HIGH): Shell error exits - `&& true` pattern defeats error detection
+  - Issue #3 (HIGH): Environment variable validation - `${PDY:-}` defaults to empty
+  - Issue #4 (MEDIUM-HIGH): Weak utility error handling - `envsubst` failures silent
+  - Issue #5 (MEDIUM): Inconsistent set -e and missing trap handlers
+
+**Provenance:** Generated via static analysis and MCP RAG tools examining NOAA-EMC/global-workflow fork using ChromaDB semantic search (730 docs) and Neo4j graph analysis (8709 relationships). Analysis date: November 3, 2025.
+
+#### RRFS Workflow EE2 Analysis
+- **[[EE2_COMPLIANCE_ANALYSIS_RRFS]]** - Comprehensive EE2 compliance analysis of the RRFS (Rapid Refresh Forecast System) workflow repository. Examined 142+ files (26 jobs, 27 scripts, 35+ utilities, 54 Python modules) using MCP RAG tools. **Key discovery:** RRFS has better baseline compliance than global-workflow (consistent `set -xue`, custom error functions) but shares critical gaps. 10-week implementation plan with priority remediation targets.
+
+**Key Findings:**
+  - Issue #1 (CRITICAL): Missing err_chk function - All 26 job scripts call undefined function
+  - Issue #2 (HIGH): Python error handling - Better structure than global-workflow but incomplete
+  - Issue #3 (HIGH): Environment variable validation - Empty string defaults risk invalid paths
+  - Issue #4 (MEDIUM-HIGH): No trap handlers - Resource leaks on failures
+  - Issue #5 (MEDIUM): Insufficient error context - Good foundation needs enhancement
+
+**RRFS Advantages:** Uses `set -xue` consistently (vs. `set -e` workarounds), custom `print_err_msg_exit` with caller context, filesystem operations use `*_vrfy` wrappers.
+
+**Provenance:** Generated via MCP RAG hybrid analysis (semantic + graph) of NOAA-EMC/rrfs-workflow repository using ChromaDB vector search and Neo4j dependency mapping. Analysis date: November 3, 2025.
+
+---
+
 ## 🚀 Advanced RAG & Graph Intelligence Infrastructure
 
 ### Strategic Architecture Documents
@@ -65,13 +99,6 @@ The MCP (Model Context Protocol) server provides LLM agents with:
 - 📋 **Enhanced Ingestion**: Multi-source ingestion pipeline designed for 50+ repos
 
 **Next Milestone**: Neo4j proof-of-concept demonstrating dependency graph queries that ChromaDB cannot answer.
-
----
-
-## 🔒 EE2 Compliance & Operational Readiness
-
-### NCEP Central Operations Compliance
-- [[EE2_COMPLIANCE_ANALYSIS]] - **Comprehensive EE2 compliance audit of global-workflow repository** (November 2025). This 40+ page analysis identifies the top 5 critical compliance issues blocking operational deployment, with detailed remediation plans and production-ready code examples. Generated via AI-assisted analysis using MCP RAG tools examining 255+ files (172 job scripts, 83 execution scripts, utility libraries). Covers Python error handling (CRITICAL), shell script error exits (HIGH), environment variable validation (HIGH), utility function robustness (MEDIUM-HIGH), and trap handler implementation (MEDIUM). Includes 14-week phased implementation plan, testing strategy, and success metrics. **Provenance**: Created from static analysis of NOAA-EMC/global-workflow fork using hybrid semantic search (ChromaDB) and graph-based code analysis (Neo4j) via the MCP server infrastructure.
 
 ---
 
