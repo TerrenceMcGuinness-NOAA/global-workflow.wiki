@@ -4,6 +4,35 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🎯 MCP Tool Architecture: 21-Tool Agentic AI Platform
+
+**NEW:** Comprehensive documentation of the Model Context Protocol (MCP) server architecture that transforms GitHub Copilot from code completion to autonomous development assistance. 
+
+**[[MCP_TOOL_ARCHITECTURE]]** - Deep dive into the 21 specialized tools organized into 5 functional categories:
+- **WorkflowInfoTools (3)** - Foundation layer with instant structural awareness
+- **CodeAnalysisTools (4)** - Graph-based relationship intelligence via Neo4j
+- **SemanticSearchTools (7)** - RAG-enhanced knowledge retrieval with ChromaDB
+- **OperationalTools (3)** - Deep domain intelligence for HPC operations
+- **GitHubTools (4)** - Repository and project collaboration intelligence
+
+**Why This Matters:** This architecture represents a paradigm shift from "AI that writes code" to "AI that understands systems." By combining filesystem analysis, graph databases (Neo4j), vector embeddings (ChromaDB), and semantic search, the MCP platform enables:
+- **Autonomous research** across documentation, code, and issues
+- **Impact analysis** before making changes (dependency graphs)
+- **Compliance verification** (EE2 standards) during development, not after
+- **Operational intelligence** with HPC-specific guidance
+- **Collaborative awareness** of ongoing work and project history
+
+**Configuration Modes:**
+- `full` - All 21 tools (complete development environment)
+- `core` - 7 tools (minimal, no databases required)
+- `rag` - 17 tools (RAG without GitHub integration)
+
+**The Result:** A fully-functional integrated agentic software development platform that doesn't just generate code - it understands architecture, follows standards, prevents breaking changes, and collaborates effectively. This is the future of weather model development at NOAA.
+
+**Documentation Status:** Version 3.0.0 | Week 2 Consolidated Architecture | November 4, 2025
+
+---
+
 ## 🔒 EE2 Compliance & Operational Readiness
 
 ### NCEP Central Operations Compliance Analysis
