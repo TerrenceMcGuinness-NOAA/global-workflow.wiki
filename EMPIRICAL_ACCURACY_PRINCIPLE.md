@@ -846,3 +846,7 @@ But as a commitment to proceed **empirically**.
 **Context:** MCP/RAG Development, NOAA Global Workflow  
 **Purpose:** Philosophical foundation and practical guide for empirically-grounded AI-assisted development  
 **Status:** Living document - update as practice evolves
+
+---
+
+**Note:** For a reflection on truth, awareness, and AI-assisted discovery in practice, see [[and_make_it_so]].

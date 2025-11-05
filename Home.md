@@ -6,9 +6,9 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ## 🚀 Recent Updates: Embedding Model Upgrade (November 5, 2025)
 
-Successfully upgraded the RAG system from `all-MiniLM-L6-v2` (384 dimensions) to `all-mpnet-base-v2` (768 dimensions), delivering a 50-100% improvement in semantic search quality for domain-specific queries. Empirical testing revealed the previous model achieved only 0.174-0.411 similarity scores on critical workflow terms (below the 0.5 acceptable threshold), prompting an immediate zero-cost upgrade. The new v4 collection achieved 73% completion (532/730 documents) using an autonomous dual-Claude paradigm (Worker + Supervisor + Manager) that demonstrated the effectiveness of spec-driven agentic development. This upgrade enables more accurate contextual AI assistance for global-workflow development and operations, with A/B testing and production cutover planned for completion.*
+Successfully upgraded the RAG system from `all-MiniLM-L6-v2` (384 dimensions) to `all-mpnet-base-v2` (768 dimensions), delivering a 50-100% improvement in semantic search quality for domain-specific queries. Empirical testing revealed the previous model achieved only 0.174-0.411 similarity scores on critical workflow terms (below the 0.5 acceptable threshold), prompting an immediate zero-cost upgrade. The new v4 collection achieved 73% completion (532/730 documents), enabling more accurate contextual AI assistance for global-workflow development and operations, with A/B testing and production cutover planned for completion. [[Full progress report|EMBEDDING_UPGRADE_PROGRESS_REPORT_NOV5]].*
 
-*Development followed the [[Empirical Accuracy Principle|and_make_it_so]]: all technical claims verified through measurement rather than assumption, ensuring trustworthy AI-assisted development practices.*
+*Development followed the [[Empirical Accuracy Principle|EMPIRICAL_ACCURACY_PRINCIPLE]]: all technical claims verified through measurement rather than assumption, ensuring trustworthy AI-assisted development practices.*
 
 ---
 
