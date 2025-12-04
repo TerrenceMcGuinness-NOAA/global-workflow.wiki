@@ -4,9 +4,78 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## 🚀 Recent Updates: Embedding Model Upgrade (November 5, 2025)
+## 🧠 NEW: Phase 2 Semantic Annotation Architecture (December 4, 2025)
 
-Successfully upgraded the RAG system from `all-MiniLM-L6-v2` (384 dimensions) to `all-mpnet-base-v2` (768 dimensions), delivering a 50-100% improvement in semantic search quality for domain-specific queries. Empirical testing revealed the previous model achieved only 0.174-0.411 similarity scores on critical workflow terms (below the 0.5 acceptable threshold), prompting an immediate zero-cost upgrade. The new v4 collection achieved 73% completion (532/730 documents), enabling more accurate contextual AI assistance for global-workflow development and operations, with A/B testing and production cutover planned for completion. [[Full progress report|EMBEDDING_UPGRADE_PROGRESS_REPORT_NOV5]].*
+**Breakthrough Achievement:** 85% reduction in AI false positives through SME-driven semantic annotations embedded directly in technical standards documentation.
+
+### The Problem We Solved
+
+AI-generated EE2 compliance recommendations suffered from **systematic false positives**—the AI was recommending patterns not actually required by NCEP operational standards (e.g., `set -eu` when only `set -x` is mandated). Traditional approaches required code changes for every correction.
+
+### The Solution: Semantic Annotations
+
+Semantic annotations are **machine-readable knowledge** embedded in RST documentation that teach AI systems what patterns to recommend—and what to avoid:
+
+```rst
+.. mcp:anti_pattern:: adding_set_e_or_set_eu
+   :severity: must_not
+   :context: operational_scripts
+   :sme_justification: Not present in EE2 standards or examples
+   :evidence: standards.rst lines 588-595
+```
+
+**Why This Matters for NOAA:**
+
+| Before (Phase 1) | After (Phase 2) |
+|------------------|-----------------|
+| 328 false positive violations | **48 legitimate violations** |
+| Hard-coded rules in JavaScript | SME-maintained RST annotations |
+| Changes required programming | **Zero code changes to update rules** |
+| No evidence trail | Complete traceability to EE2 source |
+
+### Documentation Suite
+
+- **[[PHASE_2_HYBRID_ARCHITECTURE_SPECIFICATION]]** - Complete technical specification of the hybrid architecture that generates runtime configuration from semantic embeddings. Covers the 5-component pipeline (EE2 Standards → Annotations → ChromaDB → JSON Config → Scan Tool), validation results, and scalability analysis. *Essential reading for understanding how semantic intelligence achieves runtime performance.*
+
+- **[[SME_Training_QuickStart]]** - Practical 2-hour training guide for Subject Matter Experts on creating and reviewing semantic annotations. Includes linguistic framework (for translators/language experts), the 7 MCP directive types, and hands-on exercises. *Enables domain experts to maintain compliance intelligence without programming.*
+
+- **[SME Training QuickStart Guide](SME_Training_QuickStart.pdf)** (PDF) - Printable version of the training materials for offline use and in-person training sessions.
+
+### Architectural Innovation
+
+The "hybrid" pattern combines the best of two worlds:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  BUILD TIME: Semantic Intelligence                          │
+│  ChromaDB embeddings + Neo4j relationships → JSON Config    │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│  RUNTIME: Static Performance                                │
+│  Load JSON once → O(1) lookup per file → Zero DB queries    │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Result:** Semantic understanding WITHOUT runtime database queries. Scan 647 files in 12 seconds with full evidence traceability.
+
+### Impact on AI-Assisted Development
+
+This architecture enables a new paradigm for **expert-in-the-loop AI development**:
+
+1. **AI generates** compliance recommendations using RAG-enhanced search
+2. **SMEs review** and identify false positives  
+3. **Annotations capture** corrections in machine-readable form
+4. **Pipeline regenerates** configuration automatically
+5. **AI learns** without code changes
+
+*This is institutional knowledge preservation—capturing what experts know in a form that makes AI smarter.*
+
+---
+
+## 🚀 Previous Update: Embedding Model Upgrade (November 5, 2025)
+
+Successfully upgraded the RAG system from `all-MiniLM-L6-v2` (384 dimensions) to `all-mpnet-base-v2` (768 dimensions), delivering a 50-100% improvement in semantic search quality for domain-specific queries. Empirical testing revealed the previous model achieved only 0.174-0.411 similarity scores on critical workflow terms (below the 0.5 acceptable threshold), prompting an immediate zero-cost upgrade. The new v4 collection achieved 73% completion (532/730 documents), enabling more accurate contextual AI assistance for global-workflow development and operations, with A/B testing and production cutover planned for completion. [[Full progress report|EMBEDDING_UPGRADE_PROGRESS_REPORT_NOV5]].
 
 *Development followed the [[Empirical Accuracy Principle|EMPIRICAL_ACCURACY_PRINCIPLE]]: all technical claims verified through measurement rather than assumption, ensuring trustworthy AI-assisted development practices.*
 
@@ -311,10 +380,12 @@ The CTest framework provides self-contained test cases for validating individual
 - HPC System Setup
 
 **Latest Updates:**
+- Phase 2 Semantic Annotation Architecture (December 2025)
+- SME Training for Semantic Annotations (December 2025)
+- Hybrid Build-Time/Runtime Compliance Validation
 - MCP Server RAG Enhancement
-- GitLab Multi-Host Architecture
 - AI-Assisted Development Tools
 
 ---
 
-*This wiki is actively maintained. Last organized: October 2025*
+*This wiki is actively maintained. Last organized: December 2025*
