@@ -4,6 +4,27 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 📄 NEW: Docker MCP Gateway Technical Paper (December 15, 2025)
+
+**[Docker MCP Gateway: Enabling MCP-as-a-Service for Enterprise AI Integration](https://github.com/TerrenceMcGuinness-NOAA/global-workflow/blob/develop/docs/technical_specification/papers/docker_mcp_gateway/Docker_MCP_Gateway_Paper.pdf)** *(PDF, 11 pages)*
+
+This comprehensive technical paper documents how Docker MCP Gateway transforms the Model Context Protocol from a single-client development tool into enterprise-ready multi-client infrastructure. The gateway bridges stdio and HTTP/SSE transports, enabling multiple AI clients (VS Code Copilot, Claude Desktop, LangFlow) to share common MCP tools simultaneously.
+
+**Key Topics Covered:**
+- 🔄 **MCP Transport Mechanisms** - Why stdio limits single-client usage and how SSE enables network access
+- 🏗️ **Gateway Architecture** - Protocol bridging, session management, and container lifecycle
+- 🔒 **Security Model** - Network isolation, authentication, and resource limits
+- 🚀 **NOAA Implementation** - Production deployment with 32 tools, ChromaDB (14,854 docs), Neo4j (85,894 relationships)
+- 📋 **Lessons Learned** - Docker CE compatibility, label format requirements, network trade-offs
+
+**View Options:**
+- 📥 [Download PDF](https://github.com/TerrenceMcGuinness-NOAA/global-workflow/blob/develop/docs/technical_specification/papers/docker_mcp_gateway/Docker_MCP_Gateway_Paper.pdf)
+- 📝 [View LaTeX Source](https://github.com/TerrenceMcGuinness-NOAA/global-workflow/blob/develop/docs/technical_specification/papers/docker_mcp_gateway/Docker_MCP_Gateway_Paper.tex)
+
+*Paper authored December 15, 2025 | NOAA EMC Global Workflow MCP Team*
+
+---
+
 ## 🧠 NEW: Phase 2 Semantic Annotation Architecture (December 4, 2025)
 
 **Breakthrough Achievement:** 85% reduction in AI false positives through SME-driven semantic annotations embedded directly in technical standards documentation.
