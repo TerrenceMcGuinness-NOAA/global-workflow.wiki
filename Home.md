@@ -92,7 +92,17 @@ This architecture enables a new paradigm for **expert-in-the-loop AI development
 
 ---
 
-## 🚀 Previous Update: Embedding Model Upgrade (November 5, 2025)
+## � NEW: RAG Embedding Space Theory (December 19, 2025)
+
+**[[RAG_manifolds]]** — *Dimensional Conformality in Vector Databases: The Mathematical Foundation of RAG Embedding Spaces*
+
+A deep dive into why query and document embeddings must inhabit the same metric space for semantic search to work. On the surface, the cosine similarity formula is undergraduate linear algebra — but the 768-dimensional feature spaces encode recursive linguistic structures, emergent semantic geometry, and the holistic paradox of meaning encoded in vectors. Covers the mathematical foundations (SBERT, DPR, RAG papers), the superposition hypothesis, and the philosophical implications of meaning-as-geometry.
+
+*"The feature spaces are indeed a true enigma of recursive and holistic complexities — basic on the surface, infinitely deep upon reflection."*
+
+---
+
+## �🚀 Previous Update: Embedding Model Upgrade (November 5, 2025)
 
 Successfully upgraded the RAG system from `all-MiniLM-L6-v2` (384 dimensions) to `all-mpnet-base-v2` (768 dimensions), delivering a 50-100% improvement in semantic search quality for domain-specific queries. Empirical testing revealed the previous model achieved only 0.174-0.411 similarity scores on critical workflow terms (below the 0.5 acceptable threshold), prompting an immediate zero-cost upgrade. The new v4 collection achieved 73% completion (532/730 documents), enabling more accurate contextual AI assistance for global-workflow development and operations, with A/B testing and production cutover planned for completion. [[Full progress report|EMBEDDING_UPGRADE_PROGRESS_REPORT_NOV5]].
 
