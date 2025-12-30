@@ -4,7 +4,32 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## 📄 NEW: Docker MCP Gateway Technical Paper (December 15, 2025)
+## �️ NEW: VS Code CLI Tunnel Command Reference (December 30, 2025)
+
+**[[VSCODE_CODE_CLI_TUNNEL_REFERENCE]]** — Comprehensive guide to `code tunnel` and related remote server commands for VS Code CLI 1.107.1.
+
+The VS Code tunnel feature enables secure remote development through [vscode.dev](https://vscode.dev) from anywhere—critical for accessing HPC login nodes, cloud VMs, and CI/CD environments without traditional SSH port forwarding.
+
+**Key Capabilities:**
+- 🔐 **Remote Tunnels** - Access any machine via browser at `vscode.dev/tunnel/<name>`
+- ⚙️ **System Service Mode** - Persistent always-on connections with `code tunnel service install`
+- 🔑 **Authentication** - GitHub/Microsoft login with token-based automation support
+- 📦 **Extension Management** - Pre-install extensions on remote servers
+- 🖧 **Local Web Server** - Run VS Code web UI locally with `code serve-web`
+
+**HPC Use Case Example:**
+```bash
+# On Hera login node
+code tunnel --name hera-login --no-sleep
+
+# Access from anywhere: https://vscode.dev/tunnel/hera-login
+```
+
+*Essential reference for remote development workflows on RDHPCS platforms.*
+
+---
+
+## �📄 NEW: Docker MCP Gateway Technical Paper (December 15, 2025)
 
 **[Docker MCP Gateway: Enabling MCP-as-a-Service for Enterprise AI Integration](Docker_MCP_Gateway_Paper.pdf)** *(PDF, 11 pages)*
 
