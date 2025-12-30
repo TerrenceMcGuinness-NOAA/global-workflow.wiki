@@ -4,7 +4,7 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## �️ NEW: VS Code CLI Tunnel Command Reference (December 30, 2025)
+## VS Code CLI Tunnel Command Reference
 
 **[[VSCODE_CODE_CLI_TUNNEL_REFERENCE]]** — Comprehensive guide to `code tunnel` and related remote server commands for VS Code CLI 1.107.1.
 
