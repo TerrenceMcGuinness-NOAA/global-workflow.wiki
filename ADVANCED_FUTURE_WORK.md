@@ -527,9 +527,9 @@ This is not incremental improvement—it's a paradigm shift toward **autonomous 
 
 *The following analysis demonstrates the power of multi-modal AI comprehension applied to the GFS v16 Global Model Parallel Sequencing flowchart (Fig. 4.1). This is exactly the kind of visual understanding that Initiative #1 will systematize.*
 
-![GFS v16 Global Model Parallel Sequencing Flowchart](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/raw/main/docs/development/images/gfs_v16_parallel_sequencing.png)
+![GFS v16 Global Model Parallel Sequencing Flowchart](gfs_v16_parallel_sequencing.png)
 
-*Figure: GFS v16 Schematic flow chart for operations - Source: Global Workflow Documentation*
+*Figure: GFS v16 Schematic flow chart for operations - Source: [Global Workflow Documentation](https://global-workflow.readthedocs.io)*
 
 ---
 
