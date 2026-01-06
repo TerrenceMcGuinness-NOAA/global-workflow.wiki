@@ -516,10 +516,10 @@ This is not incremental improvement—it's a paradigm shift toward **autonomous 
 
 ## Appendix B: Related Internal Documents
 
-- [MCP_RAG_System_Architecture.pdf](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/main/docs/presentations/papers/mcp_rag_ai_initiative/MCP_RAG_System_Architecture.pdf)
-- [HYBRID_GRAPH_STATUS_COMPLETE.md](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/main/docs/HYBRID_GRAPH_STATUS_COMPLETE.md)
-- [SDD Framework Methodology](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/main/sdd_framework/methodology/spec_driven_design_core.md)
-- [EE2 Compliance Standards](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/main/supported_repos/nws-hpc-standards/docs/standards.rst)
+- [MCP_RAG_System_Architecture.pdf](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/develop/docs/presentations/papers/mcp_rag_ai_initiative/MCP_RAG_System_Architecture.pdf)
+- [HYBRID_GRAPH_STATUS_COMPLETE.md](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/develop/docs/HYBRID_GRAPH_STATUS_COMPLETE.md)
+- [SDD Framework Methodology](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/develop/sdd_framework/methodology/spec_driven_design_core.md)
+- [EE2 Compliance Standards](https://vlab.noaa.gov/gitlab-community/NWS/Operations/NCEP/EMC/eib-mcp-rag-server/-/blob/develop/supported_repos/nws-hpc-standards/docs/standards.rst)
 
 ---
 
