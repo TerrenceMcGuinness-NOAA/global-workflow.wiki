@@ -4,6 +4,35 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🚀 NEW: Advanced Future Work - MCP/RAG System Evolution (January 6, 2026)
+
+**[[ADVANCED_FUTURE_WORK]]** — *Strategic Development Roadmap for Q2 2026 Funding Cycle*
+
+This comprehensive roadmap outlines the next evolutionary phase of the MCP/RAG system: **intelligent, self-improving AI assistance** that learns from operational history, understands visual system representations, and provides truly graph-aware semantic reasoning.
+
+### Three Transformational Initiatives
+
+| Initiative | Impact | Timeline |
+|------------|--------|----------|
+| **Multi-Modal Visual Understanding** | High | Q2 2026 |
+| **Self-Learning from CI/CD History** | Very High | Q2-Q3 2026 |
+| **True GraphRAG Fusion** | Transformational | Q3 2026 |
+
+### Proof of Concept: GFS v16 Flowchart Analysis
+
+The document includes a demonstration of multi-modal AI comprehension applied to the GFS v16 Global Model Parallel Sequencing flowchart. Key insights extracted:
+
+- **42 job nodes** identified across three swim lanes (GDAS, Hybrid EnKF, GFS)
+- **~60 DEPENDS_ON relationships** mapped from visual arrows
+- **Critical synchronization point** at `+06` cycle hour between GDAS and GFS
+- **Cascade failure analysis**: A query like *"What happens if `eupd` fails?"* could traverse the entire downstream dependency chain
+
+**This single diagram encodes more operational knowledge than 50 pages of text.**
+
+*Estimated team requirement: 3-4 FTEs + LLM fine-tuning expertise*
+
+---
+
 ## VS Code CLI Tunnel Command Reference
 
 **[[VSCODE_CODE_CLI_TUNNEL_REFERENCE]]** — Comprehensive guide to `code tunnel` and related remote server commands for VS Code CLI 1.107.1.
