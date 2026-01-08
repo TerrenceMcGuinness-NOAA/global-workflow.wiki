@@ -58,19 +58,19 @@ Leverage multi-modal LLM capabilities (GPT-4V, Claude 3.5 Sonnet, Gemini Pro Vis
 │  └──────────────┘     └──────────────┘    └────────┬─────────┘  │
 │                                                    │            │
 │  ┌──────────────┐    ┌──────────────┐              │            │
-│  │  Rocoto XML  │───▶│ DAG Parser   │─────────────┤            │
+│  │  Rocoto XML  │─── │ DAG Parser   │──────────────┤            │
 │  │  Workflow    │    │              │              │            │
-│  └──────────────┘    └──────────────┘             ▼            │
-│                                          ┌──────────────────┐  │
-│                                          │   Neo4j Graph    │  │
-│                                          │   (visual_node)  │  │
-│                                          └──────────────────┘  │
+│  └──────────────┘    └──────────────┘              ▼            │
+│                                          ┌──────────────────┐   │
+│                                          │   Neo4j Graph    │   │
+│                                          │   (visual_node)  │   │
+│                                          └──────────────────┘   │
 │                                                    │            │
 │                                                    ▼            │
-│                                          ┌──────────────────┐  │
-│                                          │   ChromaDB       │  │
-│                                          │ (visual_context) │  │
-│                                          └──────────────────┘  │
+│                                          ┌──────────────────┐   │
+│                                          │   ChromaDB       │   │
+│                                          │ (visual_context) │   │
+│                                          └──────────────────┘   │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -102,13 +102,13 @@ Transform the MCP/RAG system from a **static knowledge retrieval** system to a *
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                    Self-Learning Training Pipeline                       │
+│                    Self-Learning Training Pipeline                      │
 ├─────────────────────────────────────────────────────────────────────────┤
 │                                                                         │
-│   ┌─────────────┐         ┌─────────────┐         ┌─────────────┐      │
-│   │  CI/CD      │         │  Git Log    │         │  GitHub PR  │      │
-│   │  Error Logs │         │  History    │         │  Messages   │      │
-│   └──────┬──────┘         └──────┬──────┘         └──────┬──────┘      │
+│   ┌─────────────┐         ┌─────────────┐         ┌─────────────┐       │
+│   │  CI/CD      │         │  Git Log    │         │  GitHub PR  │       │
+│   │  Error Logs │         │  History    │         │  Messages   │       │
+│   └──────┬──────┘         └──────┬──────┘         └──────┬──────┘       │
 │          │                       │                       │              │
 │          └───────────────────────┼───────────────────────┘              │
 │                                  ▼                                      │
@@ -215,16 +215,16 @@ Transform the MCP/RAG system from a **static knowledge retrieval** system to a *
 │                  Inference Stack                        │
 ├─────────────────────────────────────────────────────────┤
 │                                                         │
-│  ┌─────────────────┐     ┌─────────────────────────┐   │
-│  │  Base LLM       │     │  Domain LoRA Adapter    │   │
-│  │  (Claude/GPT)   │ ◀── │  (GFS/GEFS Expertise)   │   │
-│  └────────┬────────┘     └─────────────────────────┘   │
+│  ┌─────────────────┐     ┌─────────────────────────┐    │
+│  │  Base LLM       │     │  Domain LoRA Adapter    │    │
+│  │  (Claude/GPT)   │ <── │  (GFS/GEFS Expertise)   │    │
+│  └────────┬────────┘     └─────────────────────────┘    │
 │           │                                             │
 │           ▼                                             │
-│  ┌─────────────────────────────────────────────────┐   │
-│  │              MCP/RAG Hybrid Layer               │   │
-│  │  ChromaDB (semantic) + Neo4j (graph) + Adapter  │   │
-│  └─────────────────────────────────────────────────┘   │
+│  ┌─────────────────────────────────────────────────┐    │
+│  │              MCP/RAG Hybrid Layer               │    │
+│  │  ChromaDB (semantic) + Neo4j (graph) + Adapter  │    │
+│  └─────────────────────────────────────────────────┘    │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -286,57 +286,57 @@ GraphRAG:
 ### 3.3 Technical Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         GraphRAG Retrieval Engine                        │
-├─────────────────────────────────────────────────────────────────────────┤
-│                                                                         │
+┌────────────────────────────────────────────────────────────────────────┐
+│                         GraphRAG Retrieval Engine                      │
+├────────────────────────────────────────────────────────────────────────┤
+│                                                                        │
 │  ┌───────────────────────────────────────────────────────────────────┐ │
-│  │                        Query Understanding                         │ │
+│  │                        Query Understanding                        │ │
 │  │  "Fix sfcanl sea ice failure" → entities: [sfcanl, sea_ice]       │ │
 │  └───────────────────────────────────────────────────────────────────┘ │
-│                                    │                                    │
+│                                    │                                   │
 │                    ┌───────────────┴───────────────┐                   │
-│                    ▼                               ▼                    │
-│  ┌─────────────────────────────┐   ┌─────────────────────────────┐    │
-│  │       Neo4j Expansion       │   │    ChromaDB Base Search     │    │
-│  │                             │   │                             │    │
-│  │  MATCH (n {name:'sfcanl'})  │   │  similarity_search(         │    │
-│  │  -[*1..3]-(related)         │   │    "sfcanl sea ice failure" │    │
-│  │  RETURN related.name,       │   │  )                          │    │
-│  │         relationship_type,  │   │                             │    │
-│  │         path_length         │   │  → [doc1, doc2, doc3, ...]  │    │
-│  │                             │   │                             │    │
-│  │  → [prep_seaice: 1 hop,     │   │                             │    │
-│  │     ice_blend: 2 hops,      │   │                             │    │
-│  │     CICE_config: 2 hops]    │   │                             │    │
-│  └──────────────┬──────────────┘   └──────────────┬──────────────┘    │
+│                    ▼                               ▼                   │
+│  ┌─────────────────────────────┐   ┌─────────────────────────────┐     │
+│  │       Neo4j Expansion       │   │    ChromaDB Base Search     │     │
+│  │                             │   │                             │     │
+│  │  MATCH (n {name:'sfcanl'})  │   │  similarity_search(         │     │
+│  │  -[*1..3]-(related)         │   │    "sfcanl sea ice failure" │     │
+│  │  RETURN related.name,       │   │  )                          │     │
+│  │         relationship_type,  │   │                             │     │
+│  │         path_length         │   │  → [doc1, doc2, doc3, ...]  │     │
+│  │                             │   │                             │     │
+│  │  → [prep_seaice: 1 hop,     │   │                             │     │
+│  │     ice_blend: 2 hops,      │   │                             │     │
+│  │     CICE_config: 2 hops]    │   │                             │     │
+│  └──────────────┬──────────────┘   └──────────────┬──────────────┘     │
 │                 │                                  │                   │
 │                 └──────────────────┬───────────────┘                   │
 │                                    ▼                                   │
 │  ┌───────────────────────────────────────────────────────────────────┐ │
 │  │                    Graph-Aware Reranking                          │ │
 │  │                                                                   │ │
-│  │  final_score = α × semantic_sim + β × (1 / graph_distance) +     │ │
+│  │  final_score = α × semantic_sim + β × (1 / graph_distance) +      │ │
 │  │                γ × relationship_weight                            │ │
 │  │                                                                   │ │
 │  │  Where:                                                           │ │
 │  │    - semantic_sim: cosine similarity from ChromaDB                │ │
 │  │    - graph_distance: shortest path length in Neo4j                │ │
 │  │    - relationship_weight: CALLS > DEPENDS_ON > REFERENCES         │ │
-│  │    - α, β, γ: learned or tuned weights                           │ │
+│  │    - α, β, γ: learned or tuned weights                            │ │
 │  └───────────────────────────────────────────────────────────────────┘ │
 │                                    │                                   │
 │                                    ▼                                   │
 │  ┌───────────────────────────────────────────────────────────────────┐ │
 │  │                     Augmented Context Window                      │ │
 │  │                                                                   │ │
-│  │  [High relevance]  sfcanl_job_card.rst (0.92)                    │ │
-│  │  [Graph neighbor]  prep_seaice.sh (0.78 + 1-hop bonus)           │ │
-│  │  [Graph neighbor]  ice_blend.F90 (0.65 + 2-hop bonus)            │ │
-│  │  [Semantic only]   seaice_overview.md (0.71)                     │ │
+│  │  [High relevance]  sfcanl_job_card.rst (0.92)                     │ │
+│  │  [Graph neighbor]  prep_seaice.sh (0.78 + 1-hop bonus)            │ │
+│  │  [Graph neighbor]  ice_blend.F90 (0.65 + 2-hop bonus)             │ │
+│  │  [Semantic only]   seaice_overview.md (0.71)                      │ │
 │  └───────────────────────────────────────────────────────────────────┘ │
-│                                                                         │
-└─────────────────────────────────────────────────────────────────────────┘
+│                                                                        │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### 3.4 Implementation Phases
