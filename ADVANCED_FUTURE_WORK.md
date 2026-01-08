@@ -58,7 +58,7 @@ Leverage multi-modal LLM capabilities (GPT-4V, Claude 3.5 Sonnet, Gemini Pro Vis
 │  └──────────────┘     └──────────────┘    └────────┬─────────┘  │
 │                                                    │            │
 │  ┌──────────────┐    ┌──────────────┐              │            │
-│  │  Rocoto XML  │──> │ DAG Parser   │──────────────┤            │
+│  │  Rocoto XML  │──> │ DAG Parser   │─────────────>┤            │
 │  │  Workflow    │    │              │              │            │
 │  └──────────────┘    └──────────────┘              ▼            │
 │                                          ┌──────────────────┐   │
