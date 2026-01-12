@@ -58,7 +58,38 @@ code tunnel --name hera-login --no-sleep
 
 ---
 
-## �📄 NEW: Docker MCP Gateway Technical Paper (December 15, 2025)
+## 🐳 NEW: Docker MCP Gateway Multi-User Architecture Analysis (January 12, 2026)
+
+**[[Docker_MCP_Gateway_MultiUser_Architecture]]** — *Comprehensive analysis of Docker MCP Gateway v0.35.0 architecture options for multi-user RDHPCS deployments*
+
+This document addresses the challenge of container accumulation when multiple SME developers access the MCP/RAG system via VS Code Remote Tunnels. After deep investigation of the Docker MCP Gateway source code, we discovered that **container spawning per session is the intended design**, not a bug.
+
+### Four Architecture Options Evaluated
+
+| Option | Approach | Effort | Memory per User |
+|--------|----------|--------|-----------------|
+| **A: type: remote** | Gateway proxies to HTTP server | 4-6 hrs | ~200MB |
+| **B: Default + Cleanup** | Accept container spawning, add cron | 30 min | ~2GB |
+| **C: Direct stdio** | Skip gateway for VS Code | 0 | ~200MB |
+| **D: Hybrid** ⭐ | stdio for VS Code, gateway for external | 4-6 hrs | ~200MB |
+
+### Recommended: Hybrid Architecture (Option D)
+
+```
+VS Code Sessions → Direct stdio (mcp.json) → Node.js process (~200MB)
+External Clients → Gateway (type:remote) → HTTP MCP Server (:3000)
+Both paths share → ChromaDB + Neo4j databases
+```
+
+**Key Insight:** VS Code Copilot works excellently with lightweight Node.js stdio processes. Reserve the Docker MCP Gateway for external HTTP clients (n8n, Claude Desktop, API consumers) where container-mediated access adds security value.
+
+**Implementation:** Three-phase rollout starting with immediate gateway disabling for VS Code, followed by HTTP transport implementation for external clients.
+
+*Full analysis with source code references and implementation plan.*
+
+---
+
+## 📄 NEW: Docker MCP Gateway Technical Paper (December 15, 2025)
 
 **[Docker MCP Gateway: Enabling MCP-as-a-Service for Enterprise AI Integration](Docker_MCP_Gateway_Paper.pdf)** *(PDF, 11 pages)*
 
