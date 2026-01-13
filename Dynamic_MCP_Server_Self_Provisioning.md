@@ -47,6 +47,23 @@ Returns relevant research papers to user
 
 **No CLI. No config files. No restarts. Pure MCP tool orchestration.**
 
+### Papers Retrieved in Live Demo
+
+The `search_papers` tool returned these relevant results on coupled atmosphere-ocean data assimilation:
+
+| Paper | Authors | Year | Key Topics |
+|-------|---------|------|------------|
+| [Coupled Seasonal DA of Sea Ice, Ocean, and Atmospheric Dynamics](https://arxiv.org/pdf/2501.14130v1) | Meng, Hakim, Steig | 2025 | Online DA, coupled linear inverse model, El Niño reconstruction |
+| [Simulation and DA in Idealized Coupled Atmosphere-Ocean-Sea Ice Model](https://arxiv.org/pdf/2410.23138v1) | Mou, Stechmann, Chen | 2024 | Discrete element sea ice, QG ocean/atmos, cloud effects |
+| [Deep Learning of Systematic Sea Ice Model Errors from DA Increments](https://arxiv.org/pdf/2304.03832v1) | Gregory, Bushuk, et al. | 2023 | CNN to predict DA increments, SPEAR/GFDL model |
+| [A Local Ensemble Kalman Filter for Atmospheric DA](https://arxiv.org/pdf/physics/0203058v4) | Ott, Hunt, Szunyogh, Kalnay, et al. | 2002 | **LETKF** - foundational paper for ensemble DA |
+| [EnKF with Divided State-Space for Coupled DA](https://arxiv.org/pdf/1408.4236v1) | Luo, Hoteit | 2014 | Coupled sub-systems, multi-scale Lorenz 96 |
+| [Ensemble DA for Wildland Fires (WRF Coupled)](https://arxiv.org/pdf/0712.3965v2) | Mandel, Beezley, Coen, Kim | 2007 | WRF coupling, morphing EnKF |
+| [Assimilation of Semi-Qualitative Sea Ice Thickness with EnKF-SQ](https://arxiv.org/pdf/1904.12590v1) | Shah, Bertino, et al. | 2019 | TOPAZ4 Arctic model, thin ice measurements |
+| [Impact of Atmospheric and Model Physics Perturbations on Red Sea DA](https://arxiv.org/pdf/2002.01825v1) | Sanikommu, Toye, et al. | 2020 | EAKF/DART, MITgcm, ensemble generation strategies |
+
+*All papers discovered and retrieved autonomously by the LLM using dynamically-added arxiv-mcp-server tools.*
+
 ---
 
 ## The 7 Gateway Management Tools
