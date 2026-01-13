@@ -4,6 +4,31 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🎯 BREAKTHROUGH: Dynamic MCP Server Self-Provisioning (January 13, 2026)
+
+**[[Dynamic_MCP_Server_Self_Provisioning]]** — *LLM Agents That Expand Their Own Capabilities*
+
+We have achieved a **paradigm shift** in agentic AI: an AI assistant that can **discover, configure, and activate new tool servers autonomously** through the Docker MCP Gateway—without CLI commands, config files, or restarts.
+
+### Live Demonstration
+
+When asked about coupled modeling research papers, the LLM autonomously:
+
+| Step | MCP Tool Used | Result |
+|------|---------------|--------|
+| 1. Discover | `mcp-find` | Found `arxiv-mcp-server` in catalog |
+| 2. Configure | `mcp-config-set` | Set storage path |
+| 3. Activate | `mcp-add` | Added 4 new tools live |
+| 4. Execute | `mcp-exec` | Searched arXiv, returned papers |
+
+**No CLI. No config files. No restarts. Pure MCP tool orchestration.**
+
+This transforms the agent from a **static tool user** to a **dynamic capability builder**—recognizing what it needs and acquiring those capabilities autonomously.
+
+*Gateway management tools: `mcp-find`, `mcp-add`, `mcp-remove`, `mcp-config-set`, `mcp-exec`, `mcp-create-profile`, `code-mode`*
+
+---
+
 ## 🚀 NEW: Advanced Future Work - MCP/RAG System Evolution (January 6, 2026)
 
 **[[ADVANCED_FUTURE_WORK]]** — *Strategic Development Roadmap for Q2 2026 Funding Cycle*
