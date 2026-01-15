@@ -83,7 +83,31 @@ code tunnel --name hera-login --no-sleep
 
 ---
 
-## 🐳 NEW: Docker MCP Gateway Multi-User Architecture Analysis (January 12, 2026)
+## �️ Machine and System Conditionals Reference (January 2026)
+
+**[[Machine_System_Conditionals]]** — *Comprehensive guide to all platform-specific conditionals in the Global Workflow codebase*
+
+This reference documents every location where the codebase performs conditional operations based on the HPC system or machine where the code executes. Critical for **platform portability**, **debugging system-specific issues**, and **onboarding new HPC platforms**.
+
+### Quick Reference
+
+| Category | Count |
+|----------|-------|
+| **Supported Platforms** | 11 (Hera, Ursa, Orion, Hercules, WCOSS2, Gaea C5/C6, AWS/Azure/Google PW, Container) |
+| **Shell Detection Scripts** | 11+ files with `MACHINE_ID` conditionals |
+| **Python Detection** | `hosts.py` with `Host` class |
+| **Host YAML Configs** | 11 files in `workflow/hosts/` |
+
+**Key Files:**
+- `ush/detect_machine.sh` — Primary machine detection (hostname + path-based)
+- `ush/module-setup.sh` — Platform-specific module loading
+- `dev/workflow/hosts.py` — Python `Host` class with `SUPPORTED_HOSTS`
+
+*Essential for developers adding new platform support or debugging platform-specific issues.*
+
+---
+
+## �🐳 NEW: Docker MCP Gateway Multi-User Architecture Analysis (January 12, 2026)
 
 **[[Docker_MCP_Gateway_MultiUser_Architecture]]** — *Comprehensive analysis of Docker MCP Gateway v0.35.0 architecture options for multi-user RDHPCS deployments*
 
