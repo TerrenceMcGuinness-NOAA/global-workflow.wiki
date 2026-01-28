@@ -465,6 +465,7 @@ The CTest framework provides self-contained test cases for validating individual
 ## 🤖 AI/ML & Intelligent Tools
 
 ### Model Context Protocol (MCP)
+- [[Q-Dev-Health-Check-2026-01-28]] - Amazon Q Developer health check transcript showing MCP server v3.6.2 with 35 tools, ChromaDB (14,968 docs), Neo4j (86K relationships), and SDD framework (37 workflows) all operational.
 - [[GitHub-MCP-Tools-installed-for-global‐workflow-software-development-and-how-they-work]]
 - [[Global‐workflow-RAG-added-to-MCP-server]]
 - [[RAG-enhanced-MCP-server-configured-and-all-8-tools-are-now-available]]
