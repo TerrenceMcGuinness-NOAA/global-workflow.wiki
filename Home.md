@@ -518,6 +518,9 @@ The CTest framework provides self-contained test cases for validating individual
 
 - **[MPMD & MPI Runtime Infrastructure Technical Paper](MPMD_MPI_Runtime_Infrastructure.pdf)** *(PDF, 17 pages)* - Detailed LaTeX technical specification with architecture diagrams, algorithm pseudocode, platform comparison tables, MPI tuning parameters, and complete environment file appendices.
 
+### Resource Configuration: CROW vs Global-Workflow
+- **[Resource Configuration Comparison Technical Paper](resource_configuration_comparison.pdf)** *(PDF, 44 pages)* - Comprehensive technical analysis comparing the declarative CROW system (2016-2020) with the current imperative Global-Workflow approach (2020-present). Includes TikZ architecture diagrams, algorithm pseudocode, detailed code examples from the CROW YAML DSL and current shell-based configuration, MPMD runtime integration analysis, validation pipeline recommendations, and architectural guidance for next-generation workflow infrastructure. Covers the complete resource specification lifecycle from definition through validation to runtime execution. *Analysis date: January 30, 2026*
+
 ### System Configuration
 - [[Getting-bash-for-GitLab-Runners-to-be-a-login-shell]]
 - [[Why-Admins-Configure-Role-Accounts-with-login_shell=off]]
