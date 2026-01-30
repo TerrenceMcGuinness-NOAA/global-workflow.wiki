@@ -513,6 +513,9 @@ The CTest framework provides self-contained test cases for validating individual
 
 ## 💻 HPC System Administration
 
+### MPMD & MPI Runtime Infrastructure
+- **[[MPMD_MPI_Runtime_Infrastructure]]** - Comprehensive documentation of the Multi-Program Multiple-Data (MPMD) execution framework and MPI runtime configuration across all 11 supported HPC platforms. Covers the core `run_mpmd.sh` orchestration script, platform-specific launcher configurations (Slurm `srun --multi-prog` vs PBS `mpiexec cfp`), MPI tuning parameters (Intel MPI, Cray MPICH, PMI2), network fabric details (InfiniBand, Slingshot, EFA), and the three-level job resource configuration chain. Essential reference for HPC operations, platform portability, and debugging parallel execution issues. *Analysis date: January 30, 2026*
+
 ### System Configuration
 - [[Getting-bash-for-GitLab-Runners-to-be-a-login-shell]]
 - [[Why-Admins-Configure-Role-Accounts-with-login_shell=off]]
