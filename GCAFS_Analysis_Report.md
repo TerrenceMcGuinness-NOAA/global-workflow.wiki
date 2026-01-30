@@ -1,4 +1,4 @@
-# GCAFS (Global Composition/Chemistry Aerosol Forecast System) Analysis Report
+# GCAFS (Global Composition/Chemistry Aerosol Forecast System)
 
 **Report Date:** January 30, 2026  
 **Repository:** https://github.com/NOAA-EMC/GCAFS  
