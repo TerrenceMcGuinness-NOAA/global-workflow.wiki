@@ -3,8 +3,7 @@
 **Date of Failure:** 2026-02-18 22:26–22:27 CST  
 **Date of Analysis:** 2026-02-19  
 **Analyst:** EIB MCP-RAG Automated Analysis  
-**Source Log:** [emcbot/enkfgdas_fcst_mem001.log](https://gist.github.com/emcbot/04ab39d6b8a2b6e0204f8063c5e83995)  
-**Tracking Issue:** [NOAA-EMC/global-workflow#4348 — Transient instability on Hercules](https://github.com/NOAA-EMC/global-workflow/issues/4348)
+**Source Log:** [emcbot/enkfgdas_fcst_mem001.log](https://gist.github.com/emcbot/04ab39d6b8a2b6e0204f8063c5e83995)
 
 ---
 
