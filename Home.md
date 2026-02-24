@@ -4,7 +4,28 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## �️ MILESTONE: GraphRAG Hierarchical Community Materialization (February 24, 2026)
+## 📐 NEW: SDD Workflow — Concept to Code via CLI /plan Handoff (February 24, 2026)
+
+**[SDD CLI Handoff Workflow Diagram](SDD_CLI_Handoff_Workflow.html)** — *Interactive SVG diagram of the full Spec-Driven Development pipeline*
+
+This visual reference documents the end-to-end development process used by the EIB MCP-RAG platform, where **Spec-Driven Development (SDD)** governs the lifecycle from conceptual design through autonomous code implementation and back to human review.
+
+### Two Execution Modalities, One Session Model
+
+| Lane | Steps | Actor |
+|------|-------|-------|
+| **Human + AI (IDE)** | 1. Discover → 2. Spec Design → 3. Resolve Decisions → 4. Prep Handoff | Interactive (VS Code Copilot) |
+| **CLI Agent (--yolo)** | 5. /plan Decompose → 6. Start Session → 7. Implement + Record | Autonomous (Copilot CLI) |
+| **Validation Gates** | generate-tool-docs --check → npm test → health check → Docker rebuild → Gateway verify | Automated |
+| **Persistent State** | active_session.json, history.jsonl, checkpoints/, workflows/ | Phase 31 SessionManager |
+
+The diagram illustrates 8 numbered steps across swim lanes, with the **CLI /plan handoff** (Step 4→5) as the bridge between human-guided design and autonomous implementation. Both modalities share the same filesystem-based session state (Phase 31 model), enabling real-time monitoring from either side.
+
+*Includes embedded description with validation pipeline details, persistent state lifecycle, and modality-aware execution principles. Open the HTML file for the full interactive SVG.*
+
+---
+
+## 🏗️ MILESTONE: GraphRAG Hierarchical Community Materialization (February 24, 2026)
 
 **[[GraphRAG-Hierarchical-Community-Materialization]]** — *4-Level Navigable Knowledge Graph of the Global Workflow*
 
