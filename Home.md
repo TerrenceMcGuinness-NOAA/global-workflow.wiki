@@ -4,7 +4,31 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## 🎯 BREAKTHROUGH: Dynamic MCP Server Self-Provisioning (January 13, 2026)
+## �️ MILESTONE: GraphRAG Hierarchical Community Materialization (February 24, 2026)
+
+**[[GraphRAG-Hierarchical-Community-Materialization]]** — *4-Level Navigable Knowledge Graph of the Global Workflow*
+
+The NOAA Global Workflow now has a **hierarchical community structure** in Neo4j — 1,036 Community nodes across 4 levels, enabling multi-resolution understanding of how 40,000+ code entities organize into subsystems and how those subsystems interact.
+
+### Key Results
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Community nodes | 0 | **1,036** (L0: 694, L1: 175, L2: 86, L3: 81) |
+| MEMBER_OF relationships | 0 | **21,559** |
+| PARENT_OF hierarchy | 0 | **978** edges (valid acyclic tree) |
+| INTERACTS_WITH edges | 0 | **1,297** cross-community links |
+| Community summaries | 63 flat | **828 hierarchical** (4 levels) |
+
+### What This Means
+
+Ask *"How does data assimilation interact with the forecast model?"* and the system traverses L3 → L2 → L1 → L0 communities, returning subsystem boundaries, interaction strengths, and member-level detail — not just text similarity matches. This is Graph-Guided Semantic Retrieval operating on a structural map of one of the most complex computational workflows on Earth.
+
+*Phase 24E-5 — Spec-Driven Development, dual-agent execution + independent verification, 6-minute implementation, 6/6 tests passing.*
+
+---
+
+## �🎯 BREAKTHROUGH: Dynamic MCP Server Self-Provisioning (January 13, 2026)
 
 **[[Dynamic_MCP_Server_Self_Provisioning]]** — *LLM Agents That Expand Their Own Capabilities*
 
