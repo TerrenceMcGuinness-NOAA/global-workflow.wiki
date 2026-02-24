@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-The NOAA Global Workflow — one of the most complex computational systems on Earth, coupling atmospheric, ocean, sea ice, land surface, and chemistry models across multiple HPC platforms — now has a navigable hierarchical knowledge graph. Phase 24E-5 materialized **1,036 community nodes** across **4 hierarchical levels**, creating a first-class graph structure that enables multi-resolution understanding of how the Global Forecast System's subsystems are organized and interact.
+The NOAA Global Workflow — a very complex computational systems, coupling atmospheric, ocean, sea ice, land surface, and chemistry models across multiple HPC platforms — now has a navigable hierarchical knowledge graph. Phase 24E-5 materialized **1,036 community nodes** across **4 hierarchical levels**, creating a first-class graph structure that enables multi-resolution understanding of how the Global Forecast System's subsystems are organized and interact.
 
 This closes the final structural gap in the Graph-Guided Semantic Retrieval (GGSR) system. The platform now supports **drill-down queries**: from a global question like *"how does data assimilation interact with the forecast model?"* the system can traverse L3 → L2 → L1 → L0 community hierarchies, showing subsystem boundaries, interaction strengths, and member-level detail.
 
