@@ -486,7 +486,18 @@ The CTest framework provides self-contained test cases for validating individual
 - Comprehensive validation with input/output file verification
 ---
 
-## 🔧 CI/CD & DevOps
+## � CI Error Analyses (MCP-RAG Assisted)
+
+Detailed root-cause analyses of CI failures, performed using the EIB MCP-RAG GraphRAG toolset. Each report includes execution chain tracing, environment variable dependency mapping, and an MCP tool call scorecard.
+
+- **[[C96_atm3DVar-gdas_atmos_prod_f000-Error-Analysis-PR4359]]** — Unbound variable `paramlistb_f000` in `exglobal_atmos_products.sh`. Caused by [PR #4347](https://github.com/NOAA-EMC/global-workflow/pull/4347) adding GCAFS-specific variables to a shared script without updating all config variants. Reverted via [PR #4360](https://github.com/NOAA-EMC/global-workflow/pull/4360). *(Dec 2025)*
+- **[[C96C48_hybatmDA-JGLOBAL_ENKF_SFC-Error-Analysis-PR4327]]** — Missing `COMROOT/date/t00z` file causing silent `setpdy.sh` failure, propagated through `jjob_header.sh` error suppression pattern. *(Dec 2025)*
+- **[[C96C48mx500_S2SW_cyc_gfs-atmos_prod_f102_WRITE_ERROR]]** — Write error during atmosphere product generation at forecast hour 102.
+- **[[C48_ATM_fail]]** — C48 ATM test case failure analysis.
+
+---
+
+## �🔧 CI/CD & DevOps
 
 ### GitLab CI/CD Pipeline
 - [[GitLab-Pipeline-MultiHost-Architecture-for-Global‐Workflow]]
