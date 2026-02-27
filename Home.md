@@ -26,7 +26,8 @@ The diagram illustrates 8 numbered steps across swim lanes, with the **CLI /plan
 
 ---
 
-## 🏗️ MILESTONE: GraphRAG Hierarchical Community Materialization (February 24, 2026)
+## 🏗️ MILESTONE: GraphRAG Hierarchical Community Materialization
+(February 24, 2026)
 
 **[[GraphRAG-Hierarchical-Community-Materialization]]** — *4-Level Navigable Knowledge Graph of the Global Workflow*
 
@@ -50,7 +51,8 @@ Ask *"How does data assimilation interact with the forecast model?"* and the sys
 
 ---
 
-## �🎯 BREAKTHROUGH: Dynamic MCP Server Self-Provisioning (January 13, 2026)
+## �🎯 BREAKTHROUGH: Dynamic MCP Server Self-Provisioning
+(January 13, 2026)
 
 **[[Dynamic_MCP_Server_Self_Provisioning]]** — *LLM Agents That Expand Their Own Capabilities*
 
@@ -75,7 +77,8 @@ This transforms the agent from a **static tool user** to a **dynamic capability 
 
 ---
 
-## 🚀 NEW: Advanced Future Work - MCP/RAG System Evolution (January 6, 2026)
+## 🚀 NEW: Advanced Future Work - MCP/RAG System Evolution
+(January 6, 2026)
 
 **[[ADVANCED_FUTURE_WORK]]** — *Strategic Development Roadmap for Q2 2026 Funding Cycle*
 
