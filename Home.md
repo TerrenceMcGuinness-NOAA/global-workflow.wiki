@@ -4,7 +4,8 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## 📐 NEW: SDD Workflow — Concept to Code via CLI /plan Handoff (February 24, 2026)
+## 📐 NEW: SDD Workflow — Concept to Code via CLI /plan Handoff
+(February 24, 2026)
 
 **[SDD CLI Handoff Workflow Diagram](SDD_CLI_Handoff_Workflow.html)** — *Interactive SVG diagram of the full Spec-Driven Development pipeline*
 
