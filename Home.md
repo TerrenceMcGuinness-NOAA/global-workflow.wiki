@@ -9,6 +9,9 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 **[SDD CLI Handoff Workflow Diagram](SDD_CLI_Handoff_Workflow.html)** — *Interactive SVG diagram of the full Spec-Driven Development pipeline*
 
+<img width="1350" height="789" alt="image" src="https://github.com/user-attachments/assets/7b1628ac-f7e9-4f87-9af9-90952ced7428" />
+
+
 This visual reference documents the end-to-end development process used by the EIB MCP-RAG platform, where **Spec-Driven Development (SDD)** governs the lifecycle from conceptual design through autonomous code implementation and back to human review.
 
 ### Two Execution Modalities, One Session Model
@@ -26,8 +29,7 @@ The diagram illustrates 8 numbered steps across swim lanes, with the **CLI /plan
 
 ---
 
-## 🏗️ MILESTONE: GraphRAG Hierarchical Community Materialization
-(February 24, 2026)
+## 🏗️ MILESTONE: GraphRAG Hierarchical Community Materialization (February 24, 2026)
 
 **[[GraphRAG-Hierarchical-Community-Materialization]]** — *4-Level Navigable Knowledge Graph of the Global Workflow*
 
@@ -51,8 +53,7 @@ Ask *"How does data assimilation interact with the forecast model?"* and the sys
 
 ---
 
-## �🎯 BREAKTHROUGH: Dynamic MCP Server Self-Provisioning
-(January 13, 2026)
+## �🎯 BREAKTHROUGH: Dynamic MCP Server Self-Provisioning (January 13, 2026)
 
 **[[Dynamic_MCP_Server_Self_Provisioning]]** — *LLM Agents That Expand Their Own Capabilities*
 
@@ -77,8 +78,7 @@ This transforms the agent from a **static tool user** to a **dynamic capability 
 
 ---
 
-## 🚀 NEW: Advanced Future Work - MCP/RAG System Evolution
-(January 6, 2026)
+## 🚀 NEW: Advanced Future Work - MCP/RAG System Evolution (January 6, 2026)
 
 **[[ADVANCED_FUTURE_WORK]]** — *Strategic Development Roadmap for Q2 2026 Funding Cycle*
 
