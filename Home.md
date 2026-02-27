@@ -8,8 +8,6 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 **[SDD CLI Handoff Workflow Diagram](SDD_CLI_Handoff_Workflow.html)** — *Interactive SVG diagram of the full Spec-Driven Development pipeline*
 
-<iframe src="https://raw.githubusercontent.com/wiki/TerrenceMcGuinness-NOAA/global-workflow/SDD_CLI_Handoff_Workflow.html" width="100%" height="960" style="border:1px solid #37474F; border-radius:8px;" loading="lazy"></iframe>
-
 This visual reference documents the end-to-end development process used by the EIB MCP-RAG platform, where **Spec-Driven Development (SDD)** governs the lifecycle from conceptual design through autonomous code implementation and back to human review.
 
 ### Two Execution Modalities, One Session Model
