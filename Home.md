@@ -4,7 +4,16 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
-## 📐 NEW: SDD Workflow — Concept to Code via CLI /plan Handoff
+## � NEW: MCP-RAG Platform 32-Day Achievement Synopsis
+(March 3, 2026)
+
+**[[MCP-RAG-Platform-32-Day-Achievement-Synopsis]]** — *Five major breakthroughs from Jan 30 – Mar 3, 2026 (v7.10.0 → v7.25.1)*
+
+Sixteen releases spanning hierarchical GraphRAG communities (1,036 nodes, 828 LLM summaries), cross-language graph unification (Shell→Fortran→Python), 5 new agentic MCP tools with session state tracking, NCEPLIBS documentation ingestion, and instruction file architecture that reduced agent context window usage by 35%. Neo4j relationships grew from ~485K to 589K; ChromaDB documents from ~60K to 66.5K; 14 SDD sessions completed with 0 abandoned.
+
+---
+
+## �📐 NEW: SDD Workflow — Concept to Code via CLI /plan Handoff
 (February 24, 2026)
 
 *Interactive SVG diagram of the full Spec-Driven Development pipeline*
