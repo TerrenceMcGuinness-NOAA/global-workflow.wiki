@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+
+## 🔧 NEW: Neo4j GraphRAG Ingestion Pipeline
+(March 5, 2026)
+
+**[[Neo4j-GraphRAG-Ingestion-Pipeline]]** — *Complete guide to how the 41K-node, 589K-relationship knowledge graph gets built from source code*
+
+Documents all 15+ ingestion scripts across 4 pipeline stages: Fortran/Python/Shell code graph creation, vector embeddings, documentation crawling, and hierarchical community detection with LLM summarization. Includes execution order, node/relationship counts, and architecture diagrams.
+
+
 ---
 
 ## � NEW: MCP-RAG Platform 32-Day Achievement Synopsis
