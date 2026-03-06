@@ -3,6 +3,24 @@
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
 
+## ☁️ NEW: Parallel Works RDHPCS Platform Dashboard
+(March 6, 2026)
+
+**[[Parallel-Works-RDHPCS-Platform-Dashboard]]** — *Comprehensive inventory of the NOAA RDHPCS Hybrid Cloud: 35 clusters, $945K budget, storage across AWS/Google/Azure*
+
+Live-queried dashboard covering all compute clusters (35 total, 7 owned by Terry), cost & budget analysis ($91.6K of $945K spent across 8 groups), storage inventory (33 resources: buckets, NFS, Lustre, disks), networking (4 VPCs, 1 static IP), active sessions, ML workspaces, and platform configuration. Data collected automatically via 26 PW MCP tool queries against the Parallel Works REST API.
+
+---
+
+## 🔌 NEW: PW MCP Toolset Documentation — 26 Tools for Cloud Infrastructure AI
+(March 6, 2026)
+
+**[[PW-MCP-Toolset-Documentation]]** — *Complete reference for the Parallel Works MCP Server: 26 tools across 7 categories*
+
+Documents every tool in the `parallel-works-mcp` server including authentication, compute management, cost analysis, storage (6 tools), networking (3 tools), workflows, and ML workspaces. Covers the Phase 37 SDD expansion (19 → 26 tools, 548 LOC added), API endpoint coverage map (24 endpoints), architecture diagram, and configuration guide. All tools live-tested and verified against the PW v7.15.1 API.
+
+---
+
 ## 🔧 NEW: Neo4j GraphRAG Ingestion Pipeline
 (March 5, 2026)
 
