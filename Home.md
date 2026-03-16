@@ -3,6 +3,15 @@
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
 
+## 🔍 NEW: ICSDIR_ROOT Removal Impact Analysis
+(March 16, 2026)
+
+**[[ICSDIR_ROOT-Removal-Impact-Analysis]]** — *GraphRAG-assisted analysis of safely removing ICSDIR_ROOT from CI platform configs and case YAMLs*
+
+MCP GraphRAG tools (`find_env_dependencies`, `get_code_context`, `search_documentation`) were used to trace `ICSDIR_ROOT` through the full dependency chain: 6 platform configs → 25 CI case YAMLs → `create_experiment.py` → `setup_expt.py` → `config.stage_ic.j2` → `parm/stage/*.yaml.j2`. Analysis confirms the variable is **redundant** with `BASE_IC` (defined in `dev/workflow/hosts/<platform>.yaml`), as `config.stage_ic.j2` already has a built-in fallback. Documents 19 safe-to-remove cases, 8 non-standard exceptions, and required CTest/unit test updates.
+
+---
+
 ## ☁️ NEW: Parallel Works RDHPCS Platform Dashboard
 (March 6, 2026)
 
