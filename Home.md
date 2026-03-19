@@ -3,7 +3,16 @@
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
 
-## 🔍 NEW: ICSDIR_ROOT Removal Impact Analysis
+## � NEW: SDD Framework Status Report
+(March 16, 2026)
+
+**[[SDD-Framework-Status-Report]]** — *Comprehensive status of all 26 SDD sessions, 45 workflows, ESMF/NUOPC ingestion, knowledge base coverage scorecard, and platform health*
+
+Full report covering the Spec-Driven Development lifecycle: 26 completed sessions with 0% abandonment, 219 total steps, 85,995 documents across 6 ChromaDB collections, 2.65M Neo4j relationships. Covers Phase 41 (ESMF/NUOPC ingestion — 10,812 chunks), Phase 46 (gap closure), RAG quality metrics (P@5=0.71, MRR=0.93), Docker Gateway status, and remaining gaps. No domain below B-.
+
+---
+
+## �🔍 NEW: ICSDIR_ROOT Removal Impact Analysis
 (March 16, 2026)
 
 **[[ICSDIR_ROOT-Removal-Impact-Analysis]]** — *GraphRAG-assisted analysis of safely removing ICSDIR_ROOT from CI platform configs and case YAMLs*
