@@ -1,11 +1,10 @@
 # Global Workflow Wiki
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
----
 
 ### EIB MCP-RAG Platform — Executive Summary
 
-The **[[SDD-Framework-Status-Report|EIB MCP-RAG Expert System]]** has reached production maturity across all knowledge domains:
+The **[[SDD-Framework-Status-Report]]** has reached production maturity across all knowledge domains:
 
 | Metric | Value |
 |--------|-------|
@@ -18,7 +17,7 @@ The **[[SDD-Framework-Status-Report|EIB MCP-RAG Expert System]]** has reached pr
 
 Key capabilities: Fortran/Python/Shell code graph traversal, ESMF/NUOPC coupling framework docs, EE2 compliance validation, JEDI deep submodule coverage (8,990 nodes), hierarchical community detection (2,113 LLM summaries), and automated health monitoring with regression detection.
 
-→ **[[SDD-Framework-Status-Report|Full SDD Status Report]]** for phase-by-phase history, scorecard, and remaining gaps.
+→ **[[SDD-Framework-Status-Report]]** for phase-by-phase history, scorecard, and remaining gaps.
 
 ---
 ## � NEW: SDD Framework Status Report
