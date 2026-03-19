@@ -10,29 +10,29 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Source Code (global-workflow)                 │
+│                    Source Code (global-workflow)                │
 │   sorc/ (Fortran)  │  ush/ (Python/Shell)  │  dev/jobs/ (J-Jobs)│
 └────────┬────────────────────┬────────────────────────┬──────────┘
          │                    │                        │
-    ┌────▼────┐         ┌────▼────┐              ┌────▼────┐
-    │ Fortran │         │ Python  │              │  Shell  │
-    │ Parser  │         │  AST    │              │  Regex  │
-    │(fparser2)│        │(stdlib) │              │ Parser  │
-    └────┬────┘         └────┬────┘              └────┬────┘
+    ┌────▼────┐          ┌────▼────┐              ┌────▼────┐
+    │ Fortran │          │ Python  │              │  Shell  │
+    │ Parser  │          │  AST    │              │  Regex  │
+    │fparser2 │          │(stdlib) │              │ Parser  │
+    └────┬────┘          └────┬────┘              └────┬────┘
          │                    │                        │
          └──────────┬─────────┴───────────┬────────────┘
                     │                     │
-              ┌─────▼──────┐       ┌──────▼──────┐
-              │   Neo4j    │       │  ChromaDB   │
-              │ (Graph DB) │       │ (Vector DB) │
-              │ 41K nodes  │       │ 66K docs    │
+              ┌─────▼──────┐       ┌──────▼───────┐
+              │   Neo4j    │       │  ChromaDB    │
+              │ (Graph DB) │       │ (Vector DB)  │
+              │ 41K nodes  │       │ 66K docs     │
               │ 589K rels  │       │ 5 collections│
-              └─────┬──────┘       └──────┬──────┘
+              └─────┬──────┘       └──────┬───────┘
                     │                     │
-              ┌─────▼─────────────────────▼──────┐
+              ┌─────▼─────────────────────▼───────┐
               │   MCP Tools (48 registered)       │
               │   GGSR = Graph-Guided Semantic    │
-              │          Retrieval (hybrid)        │
+              │          Retrieval (hybrid)       │
               └───────────────────────────────────┘
 ```
 
