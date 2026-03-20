@@ -52,7 +52,7 @@ All new infrastructure uses `mdc-mcp-rag` naming per the EIB → MDC institution
 │  │  NAT Gateway         │    │  51 tools, 9 modules         │  │
 │  └──────────────────────┘    │                              │  │
 │                              │  Amazon Neptune              │  │
-│  ┌─── VPC Endpoints ───┐    │  openCypher, ~95K nodes       │  │
+│  ┌─── VPC Endpoints ────┐    │  openCypher, ~95K nodes      │  │
 │  │  Secrets Manager     │    │                              │  │
 │  │  SSM Parameter Store │    │  Amazon OpenSearch           │  │
 │  │  CloudWatch          │    │  k-NN, ~81K docs, 768-dim    │  │
