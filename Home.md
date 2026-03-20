@@ -20,6 +20,16 @@ Key capabilities: Fortran/Python/Shell code graph traversal, ESMF/NUOPC coupling
 → **[[SDD-Framework-Status-Report]]** for phase-by-phase history, scorecard, and remaining gaps.
 
 ---
+
+## ☁️ NEW: AWS Infrastructure Port — Phase 46 Design Specification
+(March 20, 2026)
+
+**[[AWS-Infrastructure-Port-Phase-46-Design]]** — *Complete design spec for migrating the MDC MCP RAG Server from Docker to AWS-native services (Neptune, OpenSearch, ECS Fargate, CDK)*
+
+Full consolidated design document covering the port of all 51 MCP tools and 9 modules from Docker Compose on Parallel Works VMs to AWS-managed infrastructure. Includes 17 requirements, 6 design components (database adapter layer, APOC transformation engine, ECS Fargate hosting, API Gateway + CloudFront, CDK stacks, secrets management), 13 formal correctness properties, 5-phase implementation plan (46A–46E, 7 weeks), data migration strategy for ~95K graph nodes and ~81K vector documents, and estimated monthly cost of $545–745. All new infrastructure uses `mdc-mcp-rag` naming with phased rollout preserving legacy system availability.
+
+---
+
 ## � NEW: SDD Framework Status Report
 (March 16, 2026)
 
