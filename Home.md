@@ -38,6 +38,15 @@ MCP GraphRAG tools (`find_env_dependencies`, `get_code_context`, `search_documen
 
 ---
 
+## 🧪 NEW: MCP/RAG Baseline Test — C96_atm3DVar_extended Analysis
+(March 20, 2026)
+
+**[[MCP-RAG-Baseline-Test_C96_atm3DVar_extended_Analysis]]** — *Baseline quality benchmark for porting the MCP/RAG system to AWS Bedrock ecosystem*
+
+End-to-end analysis of the `C96_atm3DVar_extended` CI case using 11 MCP tool calls across the eib-mcp-gateway (v3.6.2, 51 tools). Explains why the case is called "extended" (more DA cycles + full downstream product suite), includes a scored tool call log (avg 3.2/5.0), and identifies that graph-based tools (`find_env_dependencies`, `get_job_details`) outperformed semantic search for code-structural questions. Key insight for AWS port: Neptune (graph) will be the primary value driver; OpenSearch (vector) better suited for documentation queries.
+
+---
+
 ## ☁️ NEW: Parallel Works RDHPCS Platform Dashboard
 (March 6, 2026)
 
@@ -569,6 +578,9 @@ Detailed root-cause analyses of CI failures, performed using the EIB MCP-RAG Gra
 - **[[C96C48_hybatmDA-JGLOBAL_ENKF_SFC-Error-Analysis-PR4327]]** — Missing `COMROOT/date/t00z` file causing silent `setpdy.sh` failure, propagated through `jjob_header.sh` error suppression pattern. *(Dec 2025)*
 - **[[C96C48mx500_S2SW_cyc_gfs-atmos_prod_f102_WRITE_ERROR]]** — Write error during atmosphere product generation at forecast hour 102.
 - **[[C48_ATM_fail]]** — C48 ATM test case failure analysis.
+
+### MCP/RAG Baseline Tests
+- **[[MCP-RAG-Baseline-Test_C96_atm3DVar_extended_Analysis]]** — Baseline quality benchmark analyzing the `C96_atm3DVar_extended` CI case. 11 MCP tool calls scored for effectiveness. Serves as comparison baseline for AWS Bedrock port. *(March 2026)*
 
 ---
 
