@@ -123,32 +123,6 @@ lib/workflowmgr/cobaltbatchsystem.rb    +5/-1
 sbin/rocotoserver                        +3
 ```
 
----
-
-## Commit History
-
-| Date | Commit | Description |
-|------|--------|-------------|
-| 2026-03-26 | `abba59a` | Fix NameError crash in daemon: add DRYRUN constant to rocotoserver |
-| 2025-12-30 | `9ed1310` | Removed job card from dryrun_nodaemon |
-| 2025-12-23 | `b99acfa` | Fix: prevent thread pool deadlock in --dryrun mode with BatchQueueServer=false |
-| 2025-12-15 | `9b42eb3` | Fix: guard `__drburi` calls with dryrun_mode check |
-| 2025-12-10 | `bdc88d2` | Fix: skip daemon launch in --dryrun mode |
-| 2025-10-22 | `6abe071` | Rolled back redundant check for dryrun in elsif |
-| 2025-10-16 | `b977798` | Moved DRYRUN > 0 into utilities as `WorkflowMgr.dryrun_mode?`; updated all schedulers |
-| 2025-10-16 | `811a76c` | Merge branch `christopherwharrop:develop` into dryrun_update |
-| 2025-06-11 | `869e438` | Clean up redundant elsif with same return value |
-| 2025-06-11 | `7fc4511` | Return nil, output when dryrun is true |
-| 2025-06-05 | `89171a6` | When dryrun, output is nil when obtaining submit status |
-| 2025-06-02 | `f174833` | Fix tabbed indent with spaces |
-| 2025-05-30 | `85ccd88` | Fix workflow options for other BQS |
-| 2025-01-08 | `e677550` | Update all batch systems for dryrun |
-| 2025-01-08 | `8d4d047` | Fix missing `end` in Slurm; add dryrun option in PBS Pro |
-| 2024-12-09 | `7110976` | Initial dryrun implementation — when dryrun is matched, return |
-| 2024-12-09 | `5e18d70` | Initial prototype — check with dev if on the right track |
-
----
-
 ## Testing
 
 This feature branch is deployed and actively running across the **NOAA Global Workflow GitLab CI/CD pipeline infrastructure** on 5 RDHPCS platforms, exercised nightly by automated pipelines and on-demand by PR-triggered builds. The custom Rocoto build from `feature/dryrun_nodaemon` is injected into the pipeline `PATH` via the `GFS_CI_ROCOTO_PATH` environment variable, replacing the system-installed Rocoto for all `rocotorun`, `rocotostat`, and `rocotocheck` invocations.
@@ -211,16 +185,6 @@ The nightly and PR-triggered pipelines execute a matrix of Global Workflow exper
 | **Orion** | Minimal set | 8 |
 
 Each case exercises the full Rocoto lifecycle: XML parsing → dependency evaluation → job submission (`rocotorun`) → status polling (`rocotostat.py`) → error extraction (`rocotocheck`) → completion/failure determination. The feature branch build handles all of these operations across all active platforms.
-
-### Pipeline Failure Analysis (2026-03-27)
-
-A pipeline failure observed on March 27, 2026 was investigated and traced to a **Lustre filesystem I/O error** (`SQLite3::IOException: disk I/O error`) on the `/scratch3` head node on Hera — confirmed by system administrators (node reboot scheduled). The error was **not caused by this branch's changes**:
-
-1. **Root cause**: The originating error was `disk I/O error` during a `DELETE FROM bqservers` transaction in SQLite on Lustre — a known fragility of SQLite on parallel-distributed filesystems that don't fully support POSIX file locking
-2. **Cascade**: The I/O error triggered SQLite auto-rollback, then the Ruby `ensure` block tried an explicit `ROLLBACK TRANSACTION` on a dead transaction, producing the secondary `cannot rollback - no transaction is active` error
-3. **Version confirmation**: Every frame in the stack trace referenced `/apps/rocoto/1.3.7/` (system-installed Rocoto), not the feature branch build — the crash occurred in the system Rocoto's `rocotodbserver` daemon, not our code
-
-A subsequent manual re-run using the feature branch build inherited stale state (lock, dead BQS daemon, corrupted DB journal) from the crashed system-Rocoto run. After cleaning up stale processes and journal files, the feature branch build ran successfully.
 
 ---
 
