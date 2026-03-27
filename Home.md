@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🔧 NEW: Rocoto `--dryrun` Mode — Restore and Harden PR
+(March 27, 2026)
+
+**[[Rocoto-Dryrun-Mode-PR-Restore-and-Harden]]** — *PR description for restoring `--dryrun` / `-n` flag with daemon-layer fixes (17 files, 7 schedulers)*
+
+Restores the `--dryrun` flag (originally PR #117, reverted in #119) with 14 targeted fixes across Rocoto's DRb daemon proxy layer, workflow engine, and server entry point. Addresses `NameError` crashes in forked `rocotobqserver` daemons, thread pool deadlocks, and stale DRb connection failures. All 7 batch schedulers (Slurm, PBS Pro, Torque, Moab, LSF, LSF Cray, Cobalt) guarded. Includes pipeline failure analysis confirming a Lustre I/O error (not this branch) caused the March 27 Hera outage.
+
+---
+
 ### EIB MCP-RAG Platform — Executive Summary
 
 The **[[SDD-Framework-Status-Report]]** has reached production maturity across all knowledge domains:
