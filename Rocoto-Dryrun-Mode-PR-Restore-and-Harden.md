@@ -151,11 +151,66 @@ sbin/rocotoserver                        +3
 
 ## Testing
 
-Tested via NOAA's nightly GitLab CI/CD pipeline on Hera (`C48_S2SWA_gefs` experiment) using a custom Rocoto build from this branch at:
+This feature branch is deployed and actively running across the **NOAA Global Workflow GitLab CI/CD pipeline infrastructure** on 5 RDHPCS platforms, exercised nightly by automated pipelines and on-demand by PR-triggered builds. The custom Rocoto build from `feature/dryrun_nodaemon` is injected into the pipeline `PATH` via the `GFS_CI_ROCOTO_PATH` environment variable, replacing the system-installed Rocoto for all `rocotorun`, `rocotostat`, and `rocotocheck` invocations.
 
-```
-/scratch3/NCEPDEV/global/role.glopara/utils/src/rocoto-1.3.7-dryrun_nodaemon/
-```
+### RDHPCS Platform Deployment
+
+| Platform | Scheduler | Custom Build Path | Status |
+|----------|-----------|-------------------|--------|
+| **Hera** | Slurm | `${GFS_CI_UTIL_PATH}/src/rocoto-1.3.7-dryrun_nodaemon/bin` | Active |
+| **Orion** | Slurm | `${GFS_CI_UTIL_PATH}/src/rocoto_dryrun_nodaemon/bin` | Active |
+| **Hercules** | Slurm | `${GFS_CI_UTIL_PATH}/src/rocoto_dryrun_nodaemon/bin` | Active |
+| **Gaea C6** | Slurm | `${GFS_CI_UTIL_PATH}/rocoto_dryrun_nodaemon/bin` | Active |
+| **Ursa** | Slurm | `${GFS_CI_UTIL_PATH}/src/rocoto-1.3.7-dryrun_nodaemon/bin` | Active |
+| **WCOSS2** | PBS | *(commented out — `unset GFS_CI_ROCOTO_PATH`)* | Disabled |
+
+Each platform's configuration lives in `global-workflow/dev/ci/platforms/config.<platform>` and exports `GFS_CI_ROCOTO_PATH` pointing to the feature branch build.
+
+### GitLab CI/CD Pipeline Integration
+
+The custom Rocoto build is injected at three pipeline entry points via PATH prepend:
+
+1. **`gitlab-ci-cases.yml`** (experiment setup and execution stage) — sources the platform config, then:
+   ```bash
+   if [[ -n "${GFS_CI_ROCOTO_PATH:-}" && -d "${GFS_CI_ROCOTO_PATH}" ]]; then
+     export PATH="${GFS_CI_ROCOTO_PATH}:${PATH}"
+     echo "Using custom Rocoto build at: $(which rocotorun 2>/dev/null || echo 'NOT FOUND')"
+   fi
+   ```
+
+2. **`gitlab-ci-ctests.yml`** (CTest execution stage) — same injection in both the setup and run phases
+
+3. **`run_check_ci.sh` / `run_check_gitlab_ci.sh`** (experiment execution scripts) — invoke the Rocoto toolchain:
+   - `rocotorun -v ${ROCOTO_VERBOSE:-0} -w <xml> -d <db>` — launch/advance workflows
+   - `rocotostat.py -w <xml> -d <db>` — monitor workflow state and job counts
+   - `rocotostat -d <db> -w <xml>` — extract FAIL/DEAD job details
+   - `rocotocheck -d <db> -w <xml>` — retrieve error logs for failed tasks
+
+### `rocotostat.py` — Workflow Status Monitor
+
+The CI pipeline relies on `global-workflow/dev/ci/scripts/utils/rocotostat.py` to determine workflow completion, stall detection, and failure counts. This Python utility wraps `rocotostat --summary` and `rocotostat --all` with built-in retry logic (telescoping delays):
+
+| Operation | Max Attempts | Delay Between |
+|-----------|-------------|---------------|
+| `rocotostat --summary` | 3 | 120 sec |
+| `rocotostat --all` (job counts) | 4 | 120 sec |
+| `rocotorun` retry on stall | 2 | 120 sec |
+
+Returns workflow state as one of: `DONE`, `FAIL`, `RUNNING`, `STALLED`, `UNAVAILABLE`, `UNKNOWN` with per-state job counts (`SUCCEEDED`, `FAIL`, `DEAD`, `RUNNING`, `SUBMITTING`, `QUEUED`). The `--thread-logging` flag monitors process thread counts during execution for detecting daemon thread leaks — directly relevant to the thread pool deadlock fix in this branch. Unit tests in `dev/ci/scripts/unittests/test_rocotostat.py`.
+
+### Test Case Coverage Across Platforms
+
+The nightly and PR-triggered pipelines execute a matrix of Global Workflow experiment cases per platform:
+
+| Platform | Test Cases | Count |
+|----------|-----------|-------|
+| **Hera** | C48_ATM, C48_S2SW, C48_S2SWA_gefs, C48mx500_3DVarAOWCDA, C48mx500_hybAOWCDA, C96C48_hybatmDA, C96C48_hybatmsnowDA, C96C48_hybatmsoilDA, C96C48_ufsgsi_hybatmDA, C96C48_ufs_hybatmDA, C96C48mx500_S2SW_cyc_gfs, C96_atm3DVar, C96_gcafs_cycled, C96_gcafs_cycled_noDA, C96mx100_S2S, C48_gsienkf_atmDA, C48_ufsenkf_atmDA | 17 |
+| **Ursa** | Same as Hera | 17 |
+| **Gaea C6** | Hera set minus DA variants | 15 |
+| **Hercules** | Reduced DA set | 10 |
+| **Orion** | Minimal set | 8 |
+
+Each case exercises the full Rocoto lifecycle: XML parsing → dependency evaluation → job submission (`rocotorun`) → status polling (`rocotostat.py`) → error extraction (`rocotocheck`) → completion/failure determination. The feature branch build handles all of these operations across all active platforms.
 
 ### Pipeline Failure Analysis (2026-03-27)
 
