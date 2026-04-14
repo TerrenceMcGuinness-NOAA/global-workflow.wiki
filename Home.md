@@ -35,6 +35,17 @@ Key capabilities: Fortran/Python/Shell code graph traversal, ESMF/NUOPC coupling
 
 **[[AWS-Infrastructure-Port-Phase-46-Design]]** — *Complete design spec for migrating the MDC MCP RAG Server from Docker to AWS-native services (Neptune, OpenSearch, ECS Fargate, CDK)*
 
+---
+
+## ☁️ NEW: SageMaker GraphRAG Production Pipeline Strategy
+(April 14, 2026)
+
+**[[SageMaker-GraphRAG-Production-Pipeline-Strategy]]** — *Strategic plan for activating Amazon SageMaker for automated drift detection, scheduled re-ingestion, and domain-adaptive fine-tuning*
+
+All SageMaker components are built (Phase 49): job launcher, ECR Dockerfile, drift detector, benchmark runner, fine-tuning pipeline, and hard negative miner. Activation is deferred until the production self-healing loop is needed — the current Bedrock Titan re-ingestion runs in 30 minutes on EC2 for under $1. SageMaker becomes essential for weekly drift detection ($1/month), quarterly fine-tuning ($10-15/run), and the full self-healing GraphRAG loop (~$6/month). Includes cost projections, architecture diagrams, and activation prerequisites.
+
+---
+
 Full consolidated design document covering the port of all 51 MCP tools and 9 modules from Docker Compose on Parallel Works VMs to AWS-managed infrastructure. Includes 17 requirements, 6 design components (database adapter layer, APOC transformation engine, ECS Fargate hosting, API Gateway + CloudFront, CDK stacks, secrets management), 13 formal correctness properties, 5-phase implementation plan (46A–46E, 7 weeks), data migration strategy for ~95K graph nodes and ~81K vector documents, and estimated monthly cost of $545–745. All new infrastructure uses `mdc-mcp-rag` naming with phased rollout preserving legacy system availability.
 
 ---
