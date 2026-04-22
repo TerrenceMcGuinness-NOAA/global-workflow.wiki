@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🧭 NEW: v17 `dev_gsiupd2` Paradigm Assessment
+(April 22, 2026)
+
+**[[v17_paradigm_assessment]]** — *Branch-comparison and infrastructure assessment of the `CatherineThomas-NOAA/global-workflow` `dev_gsiupd2` line vs. forked `develop`, with MCP/GraphRAG gap analysis*
+
+Anchors the upcoming SDD work plan to fold v17 (pre-coupled-modeling DA trajectory) coverage into the EIB MCP/GraphRAG knowledge base. Catalogs the 21-commit delta on top of forked `develop` (NSF/NCAR Derecho platform support, new `SFSAppConfig` application, exclusive-node task scheduling in `rocoto/tasks.py`, `generate_workflows.sh` `-S/-C/-I` flags, broad `ush/` refactor, `.j2` templating push, and submodule pin bumps including `gsi_enkf.fd@feature/llvm`). Includes 9-case EXPDIR survey, 6 identified KB gaps (missing SFS app, Derecho host, `is_exclusive` resource branch, etc.), and a 6-step recommended path for dual-branch ingestion with `branch`/`commit_sha`/`paradigm` metadata tagging.
+
+---
+
 ## 🔧 NEW: Rocoto `--dryrun` Mode — Restore and Harden PR
 (March 27, 2026)
 
