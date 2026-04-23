@@ -162,18 +162,18 @@ All development follows Spec-Driven Development (SDD): "If it's not in the SDD, 
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
 │  AgentCore Runtime (Bedrock, MCP protocol, :8000/mcp)       │
-│  └── MDC MCP RAG Server (Node.js, 51+ tools)               │
+│  └── MDC MCP RAG Server (Node.js, 51+ tools)                │
 │       ├── Semantic Search → OpenSearch (85,921 docs)        │
 │       ├── Graph Analysis  → Neptune (59K nodes, 2.6M rels)  │
-│       └── Health/SDD/EE2  → Local state + S3               │
+│       └── Health/SDD/EE2  → Local state + S3                │
 └─────────────────────────────────────────────────────────────┘
                        │
         ┌──────────────┼──────────────┐
         ▼              ▼              ▼
    ┌─────────┐  ┌───────────┐  ┌──────────┐
-   │ Neptune  │  │ OpenSearch │  │    S3    │
-   │ (Graph)  │  │ (Vector)  │  │(Migration│
-   │ VPC-only │  │ VPC-only  │  │  + Logs) │
+   │ Neptune │  │OpenSearch │  │    S3    │
+   │ (Graph) │  │ (Vector)  │  │(Migration│
+   │ VPC-only│  │ VPC-only  │  │  + Logs) │
    └─────────┘  └───────────┘  └──────────┘
 ```
 
