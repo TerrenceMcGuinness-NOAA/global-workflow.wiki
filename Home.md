@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## ☁️ NEW: AWS MCP/GraphRAG Migration — Executive Overview
+(April 23, 2026)
+
+**[[AWS-MCP-RAG-Migration-Executive-Overview]]** — *High-level overview of the Parallel Works to AWS migration: motivation, current status, IaC with LLM assistance, and architecture*
+
+The MDC MCP RAG Server (51+ tools, 86K vector docs, 59K graph nodes, 2.6M relationships) is being migrated from Docker Compose on NOAA Parallel Works VMs to AWS-native services (OpenSearch, Neptune, ECS Fargate, Bedrock AgentCore). OpenSearch is fully operational with hybrid BM25+kNN search. All 45 non-GitHub tools validated at 100% pass rate against AWS backends. CDK stacks deployed with automated data safety guardrails. Three AWS Kiro Powers (IaC, IAM Policy Autopilot, AgentCore) provide real-time LLM assistance during infrastructure development. AgentCore Runtime deployment is next, followed by production cutover.
+
+---
+
 ## 🧭 NEW: v17 `dev_gsiupd2` Paradigm Assessment
 (April 22, 2026)
 
