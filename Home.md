@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🌊 NEW: C48_S2SW `gfs_waveinit` Failure on Orion — Root Cause Analysis
+(April 27, 2026)
+
+**[[C48_S2SW-gfs_waveinit-Orion-srun-layout-Error-Analysis]]** — *MCP-assisted root cause analysis of a `gfs_waveinit` failure on Orion (JobId 22929648, build `nightly_0_c176171a_13777`)*
+
+The reported `FATAL ERROR: No model definition file for grid ep_10m  RETURN CODE 3` is a downstream symptom — the actual failure is an `srun` task-layout abort (`bind_type:threads,mask_cpu,one_thread - this should never happen` / `Unable to layout tasks on given cpus`) inside `ush/run_mpmd.sh`. Because `run_mpmd.sh` does not capture `srun`'s exit code, the launch failure is silently swallowed and the missing `mod_def.*.bin` file check then raises the misleading fatal. Includes evidence trail, three latent bug findings (srun exit-code masking, `JGLOBAL_WAVE_INIT:21` `10#-1` parse error, missing `date/t12z` CI seed), and prioritized recommendations.
+
+---
+
 ## ☁️ NEW: AWS MCP/GraphRAG Migration — Executive Overview
 (April 23, 2026)
 
