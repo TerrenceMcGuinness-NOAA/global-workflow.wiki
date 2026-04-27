@@ -9,6 +9,8 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 The reported `FATAL ERROR: No model definition file for grid ep_10m  RETURN CODE 3` is a downstream symptom — the actual failure is an `srun` task-layout abort (`bind_type:threads,mask_cpu,one_thread - this should never happen` / `Unable to layout tasks on given cpus`) inside `ush/run_mpmd.sh`. Because `run_mpmd.sh` does not capture `srun`'s exit code, the launch failure is silently swallowed and the missing `mod_def.*.bin` file check then raises the misleading fatal. Includes evidence trail, three latent bug findings (srun exit-code masking, `JGLOBAL_WAVE_INIT:21` `10#-1` parse error, missing `date/t12z` CI seed), and prioritized recommendations.
 
+Companion: **[[C48_S2SW-gfs_waveinit-Orion-MCP-Tool-Effectiveness-Report]]** — post-analysis of which MCP tools were used during this investigation and how effective each one was (rating table + methodology critique + skipped-tool recommendations).
+
 ---
 
 ## ☁️ NEW: AWS MCP/GraphRAG Migration — Executive Overview
