@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🧰 NEW: EIB MCP Toolset — Capability Catalog
+(April 27, 2026)
+
+**[[EIB-MCP-Toolset-Capability-Catalog]]** — *Categorical reference for all 52 MCP tools the EIB platform exposes to AI clients (VS Code Copilot, Copilot CLI, Claude, n8n)*
+
+Complete catalog of the `global-workflow-unified-mcp v3.6.2` toolset across 8 modules (Workflow Info, Code Analysis, Semantic Search & RAG, EE2 Compliance, Operational, GraphRAG, GitHub Integration, SDD Workflows, Utility & Health), backed by 85,995 ChromaDB documents and 5,174 Neo4j nodes / 2.65 M relationships. Explains what each tool gives an LLM — and therefore the human developer — including cross-language call-chain tracing (Shell → Python → Fortran), GraphRAG change-impact scoring, EE2 compliance gating, and stateful SDD sessions that survive restarts. **Bottom line:** turns a generalist LLM into a junior NOAA EMC developer with photographic recall of every config, j-job, and submodule.
+
+---
+
 ## 🌊 NEW: C48_S2SW `gfs_waveinit` Failure on Orion — Root Cause Analysis
 (April 27, 2026)
 
