@@ -2,12 +2,12 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
-## 🧰 NEW: EIB MCP Toolset — Capability Catalog
+## 🧰 NEW: OMD CAT Agentic AI Toolset — Capability Catalog
 (April 27, 2026)
 
-**[[EIB-MCP-Toolset-Capability-Catalog]]** — *Categorical reference for all 52 MCP tools the EIB platform exposes to AI clients (VS Code Copilot, Copilot CLI, Claude, n8n)*
+**[[OMD-CAT-Agentic-AI-Toolset]]** — *52 AI assistant capabilities purpose-built for the NOAA Global Workflow, developed by the OMD Computing & Advanced Technologies (CAT) Unit*
 
-Complete catalog of the `global-workflow-unified-mcp v3.6.2` toolset across 8 modules (Workflow Info, Code Analysis, Semantic Search & RAG, EE2 Compliance, Operational, GraphRAG, GitHub Integration, SDD Workflows, Utility & Health), backed by 85,995 ChromaDB documents and 5,174 Neo4j nodes / 2.65 M relationships. Explains what each tool gives an LLM — and therefore the human developer — including cross-language call-chain tracing (Shell → Python → Fortran), GraphRAG change-impact scoring, EE2 compliance gating, and stateful SDD sessions that survive restarts. **Bottom line:** turns a generalist LLM into a junior NOAA EMC developer with photographic recall of every config, j-job, and submodule.
+Introduces the concept of an *agentic AI toolset* (intelligent AI actions backed by a live code graph and 85,995-document knowledge base) before transitioning into technical detail. Covers all 8 capability domains: Workflow Info, Code Analysis, Knowledge Base Search, EE2 Compliance, Operational Guidance, Architectural Reasoning (GraphRAG), GitHub Integration, and Spec-Driven Development Sessions. Includes a "without vs. with the toolset" comparison table for management audiences and a full summary by category. **Tagline:** *A well-equipped OMD developer — in every editor, from day one.*
 
 ---
 
