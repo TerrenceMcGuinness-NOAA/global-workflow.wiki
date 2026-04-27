@@ -1,12 +1,12 @@
 # C48_S2SW `gfs_waveinit` Failure on Orion — Root Cause Analysis
 
-**Date:** April 27, 2026
-**Case:** `C48_S2SW_c176171a-13777`
-**Cycle / Job:** `gfs.2021032312` · `waveinit`
-**Platform:** Orion (`orion-16-11`, `orion-16-12`)
-**Slurm JobId:** `22929648`
-**Build:** `nightly_0_c176171a_13777` (GFS CI/CD GitLab nightly)
-**Log:** [emcbot gist `19778eedaaf41e80a46a0f3e7aceec5f`](https://gist.github.com/emcbot/19778eedaaf41e80a46a0f3e7aceec5f) (`gfs_waveinit.log`, 1430 lines)
+**Date:** April 27, 2026 \
+**Case:** `C48_S2SW_c176171a-13777` \
+**Cycle / Job:** `gfs.2021032312` · `waveinit` \
+**Platform:** Orion (`orion-16-11`, `orion-16-12`)\
+**Slurm JobId:** `22929648`\
+**Build:** `nightly_0_c176171a_13777` (GFS CI/CD GitLab nightly)\
+**Log:** [emcbot gist `19778eedaaf41e80a46a0f3e7aceec5f`](https://gist.github.com/emcbot/19778eedaaf41e80a46a0f3e7aceec5f) (`gfs_waveinit.log`, 1430 lines)\
 **Analyst:** EIB MCP-RAG (`global-workflow-unified-mcp v3.6.2`)
 
 ---
