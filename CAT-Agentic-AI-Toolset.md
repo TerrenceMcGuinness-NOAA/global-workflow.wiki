@@ -1,4 +1,4 @@
-# OMD CAT Agentic AI Toolset — Capability Catalog
+# CAT Agentic AI Toolset — Capability Catalog
 
 > **What this is:** A set of intelligent AI assistant capabilities that give every OMD developer — and the AI models they collaborate with — instant, accurate access to the full Global Workflow codebase, operational documentation, and production-readiness knowledge. No searching, no guessing, no context lost between conversations.
 
