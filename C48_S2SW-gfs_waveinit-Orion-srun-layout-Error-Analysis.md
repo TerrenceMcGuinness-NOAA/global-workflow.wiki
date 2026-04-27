@@ -1,4 +1,5 @@
-# C48_S2SW `gfs_waveinit` Failure on Orion — Root Cause Analysis
+# Failure on Orion Root Cause Analysis
+# C48_S2SW `gfs_waveinit`
 
 **Date:** April 27, 2026 \
 **Case:** `C48_S2SW_c176171a-13777` \
