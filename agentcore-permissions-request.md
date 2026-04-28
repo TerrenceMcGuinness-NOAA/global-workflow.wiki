@@ -7,7 +7,7 @@
 
 ## Background
 
-We are deploying the MDC MCP RAG Server (51 AI development tools for the Global Forecast System) to Amazon Bedrock AgentCore Runtime. This is a managed serverless hosting service for MCP protocol servers — it replaces our manual EC2 process with auto-scaling, session isolation, and CloudWatch observability.
+We are deploying the MDC MCP RAG Server (AI development tools for the Global Forecast System) to Amazon Bedrock AgentCore Runtime. This is a managed serverless hosting service for MCP protocol servers — it replaces our manual EC2 process with auto-scaling, session isolation, and CloudWatch observability.
 
 We use the **AWS AgentCore Kiro Power** — an MCP tool set that provides programmatic access to AgentCore APIs directly from our development environment (Kiro IDE). This is safer than CDK/CloudFormation because it only creates AgentCore-specific resources and cannot modify existing infrastructure (Neptune, OpenSearch, etc.).
 
