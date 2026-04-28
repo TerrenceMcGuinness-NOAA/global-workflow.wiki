@@ -2,6 +2,26 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🧰 NEW: OMD CAT Agentic AI Toolset — Capability Catalog
+(April 27, 2026)
+
+**[[OMD-CAT-Agentic-AI-Toolset]]** — *52 AI assistant capabilities purpose-built for the NOAA Global Workflow, developed by the OMD Computing & Advanced Technologies (CAT) Unit*
+
+Introduces the concept of an *agentic AI toolset* (intelligent AI actions backed by a live code graph and 85,995-document knowledge base) before transitioning into technical detail. Covers all 8 capability domains: Workflow Info, Code Analysis, Knowledge Base Search, EE2 Compliance, Operational Guidance, Architectural Reasoning (GraphRAG), GitHub Integration, and Spec-Driven Development Sessions. Includes a "without vs. with the toolset" comparison table for management audiences and a full summary by category. **Tagline:** *A well-equipped OMD developer — in every editor, from day one.*
+
+---
+
+## 🌊 NEW: C48_S2SW `gfs_waveinit` Failure on Orion — Root Cause Analysis
+(April 27, 2026)
+
+**[[C48_S2SW-gfs_waveinit-Orion-srun-layout-Error-Analysis]]** — *MCP-assisted root cause analysis of a `gfs_waveinit` failure on Orion (JobId 22929648, build `nightly_0_c176171a_13777`)*
+
+The reported `FATAL ERROR: No model definition file for grid ep_10m  RETURN CODE 3` is a downstream symptom — the actual failure is an `srun` task-layout abort (`bind_type:threads,mask_cpu,one_thread - this should never happen` / `Unable to layout tasks on given cpus`) inside `ush/run_mpmd.sh`. Because `run_mpmd.sh` does not capture `srun`'s exit code, the launch failure is silently swallowed and the missing `mod_def.*.bin` file check then raises the misleading fatal. Includes evidence trail, three latent bug findings (srun exit-code masking, `JGLOBAL_WAVE_INIT:21` `10#-1` parse error, missing `date/t12z` CI seed), and prioritized recommendations.
+
+Companion: **[[C48_S2SW-gfs_waveinit-Orion-MCP-Tool-Effectiveness-Report]]** — post-analysis of which MCP tools were used during this investigation and how effective each one was (rating table + methodology critique + skipped-tool recommendations).
+
+---
+
 ## ☁️ NEW: AWS MCP/GraphRAG Migration — Executive Overview
 (April 23, 2026)
 
