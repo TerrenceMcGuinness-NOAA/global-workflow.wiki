@@ -2,7 +2,7 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
-## 🚀 NEW: MCP Access Architecture — Multi-User Scaling & CI/CD Integration
+## 🚀 MCP Access Architecture — Multi-User Scaling & CI/CD Integration
 (April 30, 2026)
 
 **[[MCP-Access-Architecture-Proposal]]** — *Two-phase deployment strategy for scaling the MDC MCP RAG Server to a 10-person developer cohort (Phase 1) and GitHub Actions CI/CD pipelines (Phase 2)*
@@ -11,7 +11,7 @@ Phase 1 uses AgentCore Runtime with per-user microVM session isolation, accessed
 
 ---
 
-## 🧰 NEW: OMD CAT Agentic AI Toolset — Capability Catalog
+## 🧰 OMD CAT Agentic AI Toolset — Capability Catalog
 (April 27, 2026)
 
 **[[OMD-CAT-Agentic-AI-Toolset]]** — *52 AI assistant capabilities purpose-built for the NOAA Global Workflow, developed by the OMD Computing & Advanced Technologies (CAT) Unit*
@@ -20,7 +20,7 @@ Introduces the concept of an *agentic AI toolset* (intelligent AI actions backed
 
 ---
 
-## 🌊 NEW: C48_S2SW `gfs_waveinit` Failure on Orion — Root Cause Analysis
+## 🌊 C48_S2SW `gfs_waveinit` Failure on Orion — Root Cause Analysis
 (April 27, 2026)
 
 **[[C48_S2SW-gfs_waveinit-Orion-srun-layout-Error-Analysis]]** — *MCP-assisted root cause analysis of a `gfs_waveinit` failure on Orion (JobId 22929648, build `nightly_0_c176171a_13777`)*
@@ -31,7 +31,7 @@ Companion: **[[C48_S2SW-gfs_waveinit-Orion-MCP-Tool-Effectiveness-Report]]** —
 
 ---
 
-## ☁️ NEW: AWS MCP/GraphRAG Migration — Executive Overview
+## ☁️ AWS MCP/GraphRAG Migration — Executive Overview
 (April 23, 2026)
 
 **[[AWS-MCP-RAG-Migration-Executive-Overview]]** — *High-level overview of the Parallel Works to AWS migration: motivation, current status, IaC with LLM assistance, and architecture*
@@ -40,7 +40,7 @@ The MDC MCP RAG Server (51+ tools, 86K vector docs, 59K graph nodes, 2.6M relati
 
 ---
 
-## 🧭 NEW: v17 `dev_gsiupd2` Paradigm Assessment
+## 🧭 v17 `dev_gsiupd2` Paradigm Assessment
 (April 22, 2026)
 
 **[[v17_paradigm_assessment]]** — *Branch-comparison and infrastructure assessment of the `CatherineThomas-NOAA/global-workflow` `dev_gsiupd2` line vs. forked `develop`, with MCP/GraphRAG gap analysis*
@@ -49,7 +49,7 @@ Anchors the upcoming SDD work plan to fold v17 (pre-coupled-modeling DA trajecto
 
 ---
 
-## 🔧 NEW: Rocoto `--dryrun` Mode — Restore and Harden PR
+## 🔧 Rocoto `--dryrun` Mode — Restore and Harden PR
 (March 27, 2026)
 
 **[[Rocoto-Dryrun-Mode-PR-Restore-and-Harden]]** — *PR description for restoring `--dryrun` / `-n` flag with daemon-layer fixes (17 files, 7 schedulers)*
@@ -77,14 +77,14 @@ Key capabilities: Fortran/Python/Shell code graph traversal, ESMF/NUOPC coupling
 
 ---
 
-## ☁️ NEW: AWS Infrastructure Port — Phase 46 Design Specification
+## ☁️ AWS Infrastructure Port — Phase 46 Design Specification
 (March 20, 2026)
 
 **[[AWS-Infrastructure-Port-Phase-46-Design]]** — *Complete design spec for migrating the MDC MCP RAG Server from Docker to AWS-native services (Neptune, OpenSearch, ECS Fargate, CDK)*
 
 ---
 
-## ☁️ NEW: SageMaker GraphRAG Production Pipeline Strategy
+## ☁️ SageMaker GraphRAG Production Pipeline Strategy
 (April 14, 2026)
 
 **[[SageMaker-GraphRAG-Production-Pipeline-Strategy]]** — *Strategic plan for activating Amazon SageMaker for automated drift detection, scheduled re-ingestion, and domain-adaptive fine-tuning*
@@ -97,7 +97,7 @@ Full consolidated design document covering the port of all 51 MCP tools and 9 mo
 
 ---
 
-## � NEW: SDD Framework Status Report
+## 📋 SDD Framework Status Report
 (March 16, 2026)
 
 **[[SDD-Framework-Status-Report]]** — *Comprehensive status of all 26 SDD sessions, 45 workflows, ESMF/NUOPC ingestion, knowledge base coverage scorecard, and platform health*
@@ -106,7 +106,7 @@ Full report covering the Spec-Driven Development lifecycle: 26 completed session
 
 ---
 
-## �🔍 NEW: ICSDIR_ROOT Removal Impact Analysis
+## 🔍 ICSDIR_ROOT Removal Impact Analysis
 (March 16, 2026)
 
 **[[ICSDIR_ROOT-Removal-Impact-Analysis]]** — *GraphRAG-assisted analysis of safely removing ICSDIR_ROOT from CI platform configs and case YAMLs*
@@ -115,7 +115,7 @@ MCP GraphRAG tools (`find_env_dependencies`, `get_code_context`, `search_documen
 
 ---
 
-## 🧪 NEW: MCP/RAG Baseline Test — C96_atm3DVar_extended Analysis
+## 🧪 MCP/RAG Baseline Test — C96_atm3DVar_extended Analysis
 (March 20, 2026)
 
 **[[MCP-RAG-Baseline-Test_C96_atm3DVar_extended_Analysis]]** — *Baseline quality benchmark for porting the MCP/RAG system to AWS Bedrock ecosystem*
@@ -124,7 +124,7 @@ End-to-end analysis of the `C96_atm3DVar_extended` CI case using 11 MCP tool cal
 
 ---
 
-## ☁️ NEW: Parallel Works RDHPCS Platform Dashboard
+## ☁️ Parallel Works RDHPCS Platform Dashboard
 (March 6, 2026)
 
 **[[Parallel-Works-RDHPCS-Platform-Dashboard]]** — *Comprehensive inventory of the NOAA RDHPCS Hybrid Cloud: 35 clusters, $945K budget, storage across AWS/Google/Azure*
@@ -133,7 +133,7 @@ Live-queried dashboard covering all compute clusters (35 total, 7 owned by Terry
 
 ---
 
-## 🔌 NEW: PW MCP Toolset Documentation — 26 Tools for Cloud Infrastructure AI
+## 🔌 PW MCP Toolset Documentation — 26 Tools for Cloud Infrastructure AI
 (March 6, 2026)
 
 **[[PW-MCP-Toolset-Documentation]]** — *Complete reference for the Parallel Works MCP Server: 26 tools across 7 categories*
@@ -142,7 +142,7 @@ Documents every tool in the `parallel-works-mcp` server including authentication
 
 ---
 
-## 🔧 NEW: Neo4j GraphRAG Ingestion Pipeline
+## 🔧 Neo4j GraphRAG Ingestion Pipeline
 (March 5, 2026)
 
 **[[Neo4j-GraphRAG-Ingestion-Pipeline]]** — *Complete guide to how the 41K-node, 589K-relationship knowledge graph gets built from source code*
@@ -152,7 +152,7 @@ Documents all 15+ ingestion scripts across 4 pipeline stages: Fortran/Python/She
 
 ---
 
-## � NEW: MCP-RAG Platform 32-Day Achievement Synopsis
+## 📋 MCP-RAG Platform 32-Day Achievement Synopsis
 (March 3, 2026)
 
 **[[MCP-RAG-Platform-32-Day-Achievement-Synopsis]]** — *Five major breakthroughs from Jan 30 – Mar 3, 2026 (v7.10.0 → v7.25.1)*
@@ -161,7 +161,7 @@ Sixteen releases spanning hierarchical GraphRAG communities (1,036 nodes, 828 LL
 
 ---
 
-## �📐 NEW: SDD Workflow — Concept to Code via CLI /plan Handoff
+## 📐 SDD Workflow — Concept to Code via CLI /plan Handoff
 (February 24, 2026)
 
 *Interactive SVG diagram of the full Spec-Driven Development pipeline*
@@ -236,7 +236,7 @@ This transforms the agent from a **static tool user** to a **dynamic capability 
 
 ---
 
-## 🚀 NEW: Advanced Future Work - MCP/RAG System Evolution
+## 🚀 Advanced Future Work - MCP/RAG System Evolution
 (January 6, 2026)
 
 **[[ADVANCED_FUTURE_WORK]]** — *Strategic Development Roadmap for Q2 2026 Funding Cycle*
@@ -315,7 +315,7 @@ This reference documents every location where the codebase performs conditional 
 
 ---
 
-## �🐳 NEW: Docker MCP Gateway Multi-User Architecture Analysis (January 12, 2026)
+## 🐳 Docker MCP Gateway Multi-User Architecture Analysis (January 12, 2026)
 
 **[[Docker_MCP_Gateway_MultiUser_Architecture]]** — *Comprehensive analysis of Docker MCP Gateway v0.35.0 architecture options for multi-user RDHPCS deployments*
 
@@ -346,7 +346,7 @@ Both paths share → ChromaDB + Neo4j databases
 
 ---
 
-## 📄 NEW: Docker MCP Gateway Technical Paper (December 15, 2025)
+## 📄 Docker MCP Gateway Technical Paper (December 15, 2025)
 
 **[Docker MCP Gateway: Enabling MCP-as-a-Service for Enterprise AI Integration](Docker_MCP_Gateway_Paper.pdf)** *(PDF, 11 pages)*
 
@@ -365,7 +365,7 @@ This comprehensive technical paper documents how Docker MCP Gateway transforms t
 
 ---
 
-## 🧠 NEW: Phase 2 Semantic Annotation Architecture (December 4, 2025)
+## 🧠 Phase 2 Semantic Annotation Architecture (December 4, 2025)
 
 **Breakthrough Achievement:** 85% reduction in AI false positives through SME-driven semantic annotations embedded directly in technical standards documentation.
 
@@ -434,7 +434,7 @@ This architecture enables a new paradigm for **expert-in-the-loop AI development
 
 ---
 
-## � NEW: RAG Embedding Space Theory (December 19, 2025)
+## 📋 RAG Embedding Space Theory (December 19, 2025)
 
 **[[RAG_manifolds]]** — *Dimensional Conformality in Vector Databases: The Mathematical Foundation of RAG Embedding Spaces*
 
@@ -454,7 +454,7 @@ Successfully upgraded the RAG system from `all-MiniLM-L6-v2` (384 dimensions) to
 
 ## 🎯 MCP Tool Architecture: 21-Tool Agentic AI Platform
 
-**NEW:** Comprehensive documentation of the Model Context Protocol (MCP) server architecture that transforms GitHub Copilot from code completion to autonomous development assistance. 
+Comprehensive documentation of the Model Context Protocol (MCP) server architecture that transforms GitHub Copilot from code completion to autonomous development assistance. 
 
 **[[MCP_TOOL_ARCHITECTURE]]** - Deep dive into the 21 specialized tools organized into 5 functional categories:
 - **WorkflowInfoTools (3)** - Foundation layer with instant structural awareness
