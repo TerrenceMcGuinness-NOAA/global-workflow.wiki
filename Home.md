@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🚀 NEW: MCP Access Architecture — Multi-User Scaling & CI/CD Integration
+(April 30, 2026)
+
+**[[MCP-Access-Architecture-Proposal]]** — *Two-phase deployment strategy for scaling the MDC MCP RAG Server to a 10-person developer cohort (Phase 1) and GitHub Actions CI/CD pipelines (Phase 2)*
+
+Phase 1 uses AgentCore Runtime with per-user microVM session isolation, accessed via GFE laptops over CAC-enabled VPN with IAM authentication (already validated). Phase 2 adds a FedRAMP-compliant Private API Gateway + Fargate path for machine-to-machine access from GitHub Actions with mTLS client certificates. Both phases maintain zero internet exposure for the data plane (Neptune, OpenSearch). Includes architecture diagrams, FedRAMP control mappings, cost estimates, and timeline.
+
+---
+
 ## 🧰 NEW: OMD CAT Agentic AI Toolset — Capability Catalog
 (April 27, 2026)
 
