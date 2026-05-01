@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🏗️ MDC MCP-RAG AWS Architecture — Operational Reference (v3)
+(May 1, 2026)
+
+**[[MDC-MCP-RAG-AWS-Architecture-v3]]** — *Complete architecture document for the fully operational AWS deployment: AgentCore Runtime v4, Neptune (148K nodes, 2.8M rels), OpenSearch (206K docs), private VPC with 10 endpoints*
+
+Documents the deployed system as of May 2026 with live AWS API-sourced data. Covers the AgentCore Runtime (Firecracker microVM hosting 51 MCP tools), Neptune graph database (db.r8g.xlarge, openCypher + SigV4 IAM auth), OpenSearch vector search (2× r6g.large, zone-aware, 17 indices across 3 embedding models), fully private VPC (no IGW, no NAT), 3 CDK stacks, 10 VPC endpoints, Kiro proxy bridge, and the parallel legacy system on RDHPCS. Includes mermaid architecture diagrams, sequence diagrams, formal interface specifications, correctness property validation status, measured performance data from parity testing, and deployment timeline. Supersedes the Phase 46 design spec with actual deployed state.
+
+---
+
 ## 🚀 MCP Access Architecture — Multi-User Scaling & CI/CD Integration
 (April 30, 2026)
 
