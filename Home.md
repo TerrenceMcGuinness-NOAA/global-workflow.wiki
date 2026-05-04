@@ -2,6 +2,17 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🔬 FMS (Flexible Modeling System) Usage in Global Workflow Infrastructure
+(May 4, 2026)
+
+**[[FMS-Usage-in-Global-Workflow-Infrastructure]]** — *MCP-RAG assisted analysis of where FMS is used across the Global Workflow: UFS model core (188/316 callers for fms_init/fms_end), FV3 atmosphere, MOM6 ocean, CICE sea ice, JEDI/GDAS data assimilation, and the diagnostic output system*
+
+Comprehensive investigation using 19 MCP tool calls across the Neptune graph (148K nodes) and OpenSearch vector store (206K docs). FMS provides message passing, I/O, diagnostics, domain decomposition, and physical constants to every model component. Includes dependency map, diag_table configuration reference, DA format conversion paths, and build system integration.
+
+Companion: **[[FMS-Analysis-MCP-Tool-Effectiveness-Report]]** — tool-by-tool effectiveness assessment rating each of the 19 MCP tool calls used in this analysis, with recommendations for tool improvement.
+
+---
+
 ## 🏗️ MDC MCP-RAG AWS Architecture — Operational Reference (v3)
 (May 1, 2026)
 
