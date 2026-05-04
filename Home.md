@@ -78,6 +78,12 @@ Restores the `--dryrun` flag (originally PR #117, reverted in #119) with 14 targ
 
 ---
 
+### How the GGSR Search System Works
+
+**[[How-the-GGSR-Search-System-Works]]** — *Plain-language explanation of the Graph-Guided Semantic Retrieval pipeline: how the system decides whether to search code structure or documentation, walks the relationship graph, runs hybrid text search, and combines the results*
+
+---
+
 ### EIB MCP-RAG Platform — Executive Summary
 
 The **[[SDD-Framework-Status-Report]]** has reached production maturity across all knowledge domains:
