@@ -40,8 +40,8 @@ Developer asks a question
         │
         ▼
   ┌─────────────┐
-  │  Classify    │  Is this about code structure or documentation?
-  │  the query   │
+  │  Classify   │  Is this about code structure or documentation?
+  │  the query  │
   └──────┬──────┘
          │
     ┌────┴────┐
@@ -60,8 +60,8 @@ Developer asks a question
     └────┬────┘
          ▼
   ┌─────────────┐
-  │   Combine    │  Merge, re-rank, return top results
-  │   results    │
+  │   Combine   │  Merge, re-rank, return top results
+  │   results   │
   └─────────────┘
 ```
 
