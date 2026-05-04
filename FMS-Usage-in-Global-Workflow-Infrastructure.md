@@ -205,9 +205,9 @@ The MOM6 autoconf build system also has FMS-specific configuration:
 
 ```
                     ┌─────────────────────────────────┐
-                    │         FMS Library              │
-                    │  (fms_mod, mpp_mod, fms2_io,     │
-                    │   diag_manager, constants_mod)   │
+                    │         FMS Library             │
+                    │  (fms_mod, mpp_mod, fms2_io,    │
+                    │   diag_manager, constants_mod)  │
                     └──────────┬──────────────────────┘
                                │
           ┌────────────────────┼─────────────────────┐
