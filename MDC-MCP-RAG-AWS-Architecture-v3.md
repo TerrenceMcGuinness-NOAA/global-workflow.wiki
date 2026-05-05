@@ -1,6 +1,7 @@
-# Design Document: MDC MCP RAG — AWS Architecture (Operational)
+# Design Document: MDC MCP RAG 
+## AWS Architecture (Operational)
 
-## Overview
+### Overview
 
 This document describes the **deployed and operational** AWS architecture for the MDC MCP RAG Platform as of May 2026. The platform provides 51 MCP tools across 9 modules for NOAA Global Workflow AI assistance, backed by Amazon Neptune (graph: 148,723 nodes, 2,820,440 relationships) and Amazon OpenSearch (vector: 206,341 documents across 17 indices).
 
