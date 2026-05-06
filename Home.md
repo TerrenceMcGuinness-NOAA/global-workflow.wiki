@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🧭 Phase 54: OMD Multi-Program MCP Initiative — SDD Spec
+(May 6, 2026)
+
+**[[Phase-54-OMD-Multi-Program-MCP-Initiative]]** — *SDD Initiative spec to decompose the monolithic `eib-mcp-rag` server into program-scoped MCP tenants for the OMD portfolio (global-workflow `develop`, `gfsv17-coupled`, UFS, MPAS)*
+
+Addresses a configuration-management hazard reported by repo CMs: the divergent `gfsv17-coupled` branch lives in the same repository as `develop`, and AI agents indexing the monolithic server cannot tell which branch's code they are reasoning about — answers cross-contaminate. The Initiative defines six workstreams (54a–54f): tenant catalog schema, per-tenant Neo4j/Chroma data isolation, shared-component inheritance via `extends:` (so MPAS transparently inherits UFS tools), branch-scoped tenants with ingestion dedupe, agent-facing tenant routing & attribution, and a supporting headless auth broker for third-party MCPs (arXiv, Semantic Scholar). Includes branch-isolation probe, inheritance probe, and CM-hazard regression test as acceptance criteria. **Naming note:** uses "Initiative" rather than "EPIC" to avoid clash with the NOAA Earth Prediction Innovation Center.
+
+---
+
 ## 🔬 FMS (Flexible Modeling System) Usage in Global Workflow Infrastructure
 (May 4, 2026)
 
