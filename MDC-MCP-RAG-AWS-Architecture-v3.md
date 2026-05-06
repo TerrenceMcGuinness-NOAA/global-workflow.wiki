@@ -92,7 +92,7 @@ graph TD
 ```mermaid
 sequenceDiagram
     participant Dev as Developer Laptop
-    participant MS Visual Studio Code IDE
+    participant Kiro IDE
     participant EC2 as EC2 (10.40.136.39)
     participant Proxy as agentcore-kiro-proxy.py
     participant AC as AgentCore Runtime (v4)
