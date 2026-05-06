@@ -84,7 +84,7 @@ graph TD
     end
 
     DevTunnel["Dev Tunnel<br/>(devtunnels.ms)"] --> GW
-    EC2_AWS["AWS EC2<br/>(Kiro IDE)"] -->|"HTTPS via tunnel"| DevTunnel
+    EC2_AWS["AWS EC2<br/>(Visual Studio Code IDE)"] -->|"HTTPS via tunnel"| DevTunnel
 ```
 
 ### Client Connectivity Paths
