@@ -21,27 +21,64 @@ A discussion question came up:
 This page resolves that question by pointing to concrete files in the public
 JCSDA JEDI stack.
 
+## Terminology note: "VarQC" — and why it does *not* apply here
+
+An earlier draft of this discussion claimed that "JEDI/UFO implements the
+Variational Quality Control (VarQC) framework." **That statement was
+incorrect and has been retracted.** Clarification for SMEs unfamiliar with
+the term:
+
+- **VarQC** (Variational Quality Control) is a specific class of
+  algorithms — the canonical references are Andersson & Järvinen
+  (1999, *QJRMS* 125, 697–722) at ECMWF, and the Huber-norm robust
+  formulation used at the Met Office and elsewhere — in which the
+  observation cost-function term `J_o` is **modified inside the minimization**
+  so that the effective weight of an observation decreases continuously as
+  its departure grows. It is *not* a synonym for "any nonlinear QC done in a
+  variational system."
+- **What was actually verified in the JCSDA code base** (May 2026): direct
+  text search of `JCSDA/ufo` and `JCSDA/oops` master for the strings
+  `VarQC`, `"Variational QC"`, `"variational quality control"`, and
+  `Huber` returns **zero hits**. There is no Huber-norm or
+  Andersson-Järvinen-style cost-function modification implemented in the
+  public JEDI stack today.
+- **What JEDI does ship** is a *Bayesian / probability-of-gross-error*
+  family of QC filters (see the table below), which serves the same
+  *operational role* as GSI's nonlinear QC — outer-loop re-evaluation of
+  observation acceptance based on departure magnitude — but does so via
+  hard QC-flag updates and obs-error inflation **outside** the
+  minimization, not via a Huber term inside `CostJo`.
+
+The distinction matters for Jim's question: a true VarQC term would
+introduce a nonlinearity into `J_o(δx)` that the inner solver would have to
+cope with (typically via Gauss-Newton or a quasi-Newton method). The
+Bayesian-filter approach JEDI uses sidesteps that entirely by freezing the
+QC decisions before the inner loop starts.
+
 ## Short answer
 
-**Partially.** JEDI/UFO ships QC filters that play the same *role* as GSI's
-nonlinear QC (Bayesian / probability-of-gross-error), but they are **not**
-implemented as a Huber-norm reweighting term inside the variational cost
-function, and they do **not** introduce a nonlinear observation operator on
-the increment grid. All nonlinearity is confined to the **outer loop**
-(trajectory). The inner loop only ever sees the linear chain
-`LinVarCha ∘ H_TL(trajectory)`.
+**No** — not in the VarQC / Huber sense, and **not** as a nonlinear
+observation operator on the increment grid. JEDI/UFO ships QC filters that
+play the same *role* as GSI's nonlinear QC (Bayesian /
+probability-of-gross-error), but they are not implemented as a Huber-norm
+reweighting term inside the variational cost function. All nonlinearity is
+confined to the **outer loop** (trajectory). The inner loop only ever sees
+the linear chain `LinVarCha ∘ H_TL(trajectory)`.
 
 So the original statement to Jim is correct for the inner loop. Jim's
 inference ("nonlinear QC ⇒ nonlinear H on the increment") is a reasonable
-theoretical expectation, but neither GSI nor the current JEDI code base
-actually does that — both approximate nonlinear QC by **outer-loop
-re-evaluation** plus a linear inner loop.
+theoretical expectation — and it is exactly what a true VarQC formulation
+would imply — but neither GSI nor the current JEDI code base actually does
+that. Both approximate nonlinear QC by **outer-loop re-evaluation** plus a
+linear inner loop.
 
 ## What exists in `JCSDA/ufo` (the QC side)
 
-Searches for `VarQC`, `"Variational QC"`, `"variational quality control"`,
-and `Huber` return **zero hits** in `JCSDA/ufo` master. There is no explicit
-Huber/VarQC filter. What does exist:
+As noted above, searches for `VarQC`, `"Variational QC"`,
+`"variational quality control"`, and `Huber` return **zero hits** in
+`JCSDA/ufo` master — so there is no explicit Huber/VarQC filter. The QC
+machinery that is present, and that fills the same operational niche as
+GSI's nonlinear QC, is a Bayesian / PGE family:
 
 | File | Role |
 |------|------|
