@@ -1,5 +1,11 @@
 # Nonlinear QC in JEDI vs GSI — Where it Lives in the Code
 
+> **Attribution:** Drafted by GitHub Copilot (Claude Opus 4.7) in collaboration
+> with Terry McGuinness. Code-location claims were verified via direct text
+> search of the public `JCSDA/ufo` and `JCSDA/oops` master branches on
+> 2026-05-07 using the EIB MCP-RAG tooling. Any errors in interpretation are
+> the human author's; please open an issue or PR if you spot one.
+
 ## Context
 
 A discussion question came up:
