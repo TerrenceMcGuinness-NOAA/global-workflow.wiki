@@ -1,5 +1,34 @@
 # Nonlinear QC in JEDI vs GSI — Where it Lives in the Code
 
+> ## ⚠ SUPERSEDED — see [Nonlinear-QC-in-JEDI-vs-GSI-v2](Nonlinear-QC-in-JEDI-vs-GSI-v2)
+>
+> This page is retained for history. A corrected v2 re-analysis was produced
+> on **2026-05-07** using Claude Opus 4.7 with the `agentcore-mcp-rag` MCP
+> tooling against the local `gdas.cd/sorc/{ufo,oops}` and `gsi_enkf.fd`
+> submodule trees. The v2 page corrects three substantive errors in this
+> draft:
+>
+> 1. GSI **does** apply a true variational QC (four variants: Andersson–
+>    Järvinen, Purser tanh, Huber mix, logistic) **inside the inner loop**
+>    via `vqc_int.f90`, driven by `pcgsoi.f90`'s `varqc_iter` homotopy
+>    ramp. The v1 claim that "both GSI and JEDI approximate nonlinear QC by
+>    outer-loop re-evaluation plus a linear inner loop" is wrong for GSI.
+> 2. UFO **does** carry a live Huber-norm-like filter
+>    (`atms_n20_gfs_HofX_qc_huber.yaml`) implemented via
+>    `ObsFunction/ObsErrorModelRamp`, used extensively in NOAA's JCB
+>    templates. The v1 "zero hits for Huber" search missed this.
+> 3. Line-number anchors for `CostJo`, `CostFct4DVar`, `CostFct3DVar`, and
+>    the `LinVarCha_` references have drifted in the current `develop`
+>    tree; `LinearVariableChange` has been refactored out of the cost
+>    function classes into its own standalone header.
+>
+> **Please read the v2 page for the authoritative version.** Everything
+> below is preserved as originally written.
+>
+> ---
+
+# (Original v1 content follows)
+
 > **Attribution:** Drafted by GitHub Copilot (Claude Opus 4.7) in collaboration
 > with Terry McGuinness. Code-location claims were verified via direct text
 > search of the public `JCSDA/ufo` and `JCSDA/oops` master branches on
