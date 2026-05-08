@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🔐 MCP External Access — Path B Design (Cognito JWT on AgentCore Runtime)
+(May 7, 2026)
+
+**[[MCP-External-Access-Design-Path-B]]** — *Full design for exposing the 51-tool MCP server to GitHub Actions CI pipelines and HPC user sessions (Hera, Orion, Hercules, Gaea, Ursa) via Cognito JWT inbound auth on the existing AgentCore Runtime*
+
+Covers: Cognito User Pool with CI/HPC app clients, Token_Broker Lambda (GitHub OIDC → JWT), HPC_CLI_Helper (device-flow CLI for login nodes), server-side tool scoping (40 tools for CI, 48 for HPC, all 51 for developers), audit logging (CloudWatch JSON Lines), CDK stack layout, network verification (VPC-mode + public inbound confirmed compatible), and the deferred Path C migration outline (AgentCore Gateway + Cedar policies). Includes 8 correctness properties (P1–P8) and full requirement traceability (R1–R11).
+
+---
+
 ## 🧭 Phase 54: OMD Multi-Program MCP Initiative — SDD Spec
 (May 6, 2026)
 
