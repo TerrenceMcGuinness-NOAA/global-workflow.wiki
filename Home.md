@@ -69,6 +69,15 @@ Companion: **[[C48_S2SW-gfs_waveinit-Orion-MCP-Tool-Effectiveness-Report]]** —
 
 ---
 
+## 🐍 Python MCP Server Port — Progress
+(May 13, 2026)
+
+**[[Python-MCP-Server-Port-Progress]]** — *Mid-port from custom Node.js MCP server to AgentCore Python SDK + FastMCP. 35 of 51 tools (69%) ported and committed; staging runtime live alongside production*
+
+The MDC MCP RAG Server is mid-port from Node.js to Python on top of the AgentCore Python SDK. The Node.js runtime continues to serve production while the Python port is validated module-by-module on a parallel staging runtime via a parity test framework that compares every tool against the live Node.js baseline. 35 of 51 tools committed across phases B4–B9; remaining 16 tools (`sdd_workflow`, `workflow_info`, `github_tools`) are filesystem and REST-only — no infrastructure dependencies. Roughly 4 more focused sessions to feature-parity-deployed, 5 to production cutover. The port is driven by platform alignment (AgentCore-native deployment lifecycle), free connection pooling (`opensearch-py`, `boto3`), and unlocking Strands/Memory/Cedar for the Tier B consumer agent ecosystem.
+
+---
+
 ## ☁️ AWS MCP/GraphRAG Migration — Executive Overview
 (April 23, 2026)
 
