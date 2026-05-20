@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 📊 MCP Parity Assessment & SoC Topology Analysis
+(May 20, 2026)
+
+**[[MCP-Parity-Assessment-SoC-Topology]]** — *Comparative assessment of AgentCore (Python/Titan 1024-dim) vs Gateway (Node.js/MPNet 768-dim) MCP servers with tool surface refinement recommendations*
+
+Covers: response quality comparison across all 9 modules, data gap analysis (AgentCore has 56% more docs, 35x more graph data), SoC topology issues (overlapping concerns, misplaced session tools, LLM decision fatigue), proposed 7-module refined topology (45 core tools from 52), LLM efficiency recommendations (tool descriptions, parameter naming, response format standardization), and composite tool patterns for reducing round-trips.
+
+---
+
 ## 🔐 MCP External Access — Path B Design (Cognito JWT on AgentCore Runtime)
 (May 7, 2026)
 
