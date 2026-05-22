@@ -190,8 +190,8 @@ intentionally framed as **supporting**, not leading.
 
 Pilot rollout sequence (refined for incremental validation):
 
-1. **`multi-tenant-foundation`** = 54a + 54b minimum. Existing AgentCore Runtime becomes the single tenant `gw`; nothing else changes from the user perspective but the plumbing is in place.
-2. **`gw-sfs-tenant-pilot`** = 54d against the smallest pillar. Stand up `gw-sfs` against `supported_repos/global-workflow_dev-sfs`, ingest only the 112-file diff, run the branch-isolation probe.
+1. **`omd-tenants-1-foundation`** = 54a + 54b minimum. Existing AgentCore Runtime becomes the single tenant `gw`; nothing else changes from the user perspective but the plumbing is in place.
+2. **`omd-tenants-2-sfs-pilot`** = 54d against the smallest pillar. Stand up `gw-sfs` against `supported_repos/global-workflow_dev-sfs`, ingest only the 112-file diff, run the branch-isolation probe.
 3. **`gw-v17-tenant`** = the operational prize. Repeat for `dev/gfs.v17` once the SFS pilot proves the foundation.
 4. **Remaining pillars** = `gw-gcafs-mcp`, `gw-v16-mcp`, `gw-jedi-mcp` in order of community urgency.
 5. **`extends:` (54c) + UFS tenant** = once 2 + pillars share UFS, dedupe is worth the engineering.
