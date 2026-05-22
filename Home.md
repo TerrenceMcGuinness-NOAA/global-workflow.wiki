@@ -23,7 +23,7 @@ Covers: Cognito User Pool with CI/HPC app clients, Token_Broker Lambda (GitHub O
 ## 🧭 Phase 54: OMD Multi-Program MCP Initiative — SDD Spec
 (May 6, 2026)
 
-**[[Phase-54-OMD-Multi-Program-MCP-Initiative]]** — *SDD Initiative spec to decompose the monolithic `eib-mcp-rag` server into program-scoped MCP tenants for the OMD portfolio (global-workflow `develop`, `gfsv17-coupled`, UFS, MPAS)*
+**[[Phase-54-OMD-Multi-Program-MCP-Initiative]]** — *SDD Initiative spec to decompose the monolithic AgentCore MCP server into pillar-scoped tenants for the OMD portfolio. **2026-05-22 ground-truth refresh**: now targets six in-repo pillars (`develop`, `dev/sfs`, `dev/gfs.v17`, `dev/gcafs.v1`, `dev/gfs.v16`, `dev/jedi-gfs`) plus future external programs (UFS, MPAS). Identifies `dev/sfs` as the natural pilot.*
 
 Addresses a configuration-management hazard reported by repo CMs: the divergent `gfsv17-coupled` branch lives in the same repository as `develop`, and AI agents indexing the monolithic server cannot tell which branch's code they are reasoning about — answers cross-contaminate. The Initiative defines six workstreams (54a–54f): tenant catalog schema, per-tenant Neo4j/Chroma data isolation, shared-component inheritance via `extends:` (so MPAS transparently inherits UFS tools), branch-scoped tenants with ingestion dedupe, agent-facing tenant routing & attribution, and a supporting headless auth broker for third-party MCPs (arXiv, Semantic Scholar). Includes branch-isolation probe, inheritance probe, and CM-hazard regression test as acceptance criteria. **Naming note:** uses "Initiative" rather than "EPIC" to avoid clash with the NOAA Earth Prediction Innovation Center.
 
