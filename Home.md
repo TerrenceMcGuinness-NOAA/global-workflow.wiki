@@ -58,10 +58,10 @@ Phase 1 uses AgentCore Runtime with per-user microVM session isolation, accessed
 
 ---
 
-## 🧰 OMD CAT Agentic AI Toolset — Capability Catalog
+## 🧰 OMD Agentic AI Toolset — Capability Catalog
 (April 27, 2026)
 
-**[[CAT-Agentic-AI-Toolset]]** — *52 AI assistant capabilities purpose-built for the NOAA Global Workflow, developed by the OMD Computing & Advanced Technologies (CAT) Unit*
+**[[OMD-Agentic-AI-Toolset]]** — *52 AI assistant capabilities purpose-built for the NOAA Global Workflow, developed by the Office of Modeling and Development (OMD)*
 
 Introduces the concept of an *agentic AI toolset* (intelligent AI actions backed by a live code graph and 85,995-document knowledge base) before transitioning into technical detail. Covers all 8 capability domains: Workflow Info, Code Analysis, Knowledge Base Search, EE2 Compliance, Operational Guidance, Architectural Reasoning (GraphRAG), GitHub Integration, and Spec-Driven Development Sessions. Includes a "without vs. with the toolset" comparison table for management audiences and a full summary by category. **Tagline:** *A well-equipped OMD developer — in every editor, from day one.*
 

@@ -1,8 +1,8 @@
-# CAT Agentic AI Toolset — Capability Catalog
+# OMD Agentic AI Toolset — Capability Catalog
 
 > **What this is:** A set of intelligent AI assistant capabilities that give every OMD developer — and the AI models they collaborate with — instant, accurate access to the full Global Workflow codebase, operational documentation, and production-readiness knowledge. No searching, no guessing, no context lost between conversations.
 
-**Developed and maintained by:** Computing & Advanced Technologies (CAT) Unit, Office of Modeling and Development (OMD), NOAA/NWS
+**Developed and maintained by:** Office of Modeling and Development (OMD), NOAA/NWS
 **Current release:** `global-workflow-unified-mcp v3.6.2` · **52 capabilities** across **8 domains**
 **Knowledge base:** 85,995 documents · 5,174 code-graph nodes · 2.65 M relationships
 **Updated:** April 27, 2026
@@ -15,7 +15,7 @@ Modern AI coding assistants — tools like GitHub Copilot, Claude, and VS Code A
 
 An **agentic AI toolset** closes that gap. It equips an AI model with a set of *callable actions* — specific, well-defined queries against live systems — so that instead of guessing it can *look things up*: in the code graph, in 35+ documentation sources, in GitHub, in job scripts, in the EE2 compliance rulebook. The AI becomes an active participant that can ask questions of the codebase and return verified answers.
 
-The **OMD CAT Agentic AI Toolset** is exactly that: 52 such actions, purpose-built for the NOAA Global Workflow, backed by a knowledge graph and semantic document store, and available to any connected AI client right now.
+The **OMD Agentic AI Toolset** is exactly that: 52 such actions, purpose-built for the NOAA Global Workflow, backed by a knowledge graph and semantic document store, and available to any connected AI client right now.
 
 Technically, these actions are delivered via the **Model Context Protocol (MCP)** — an open standard (analogous to a USB port for AI tools) that lets any MCP-compatible client call them without custom integration. Once connected, the AI sees all 52 capabilities the same way a developer sees a well-documented API.
 
@@ -25,7 +25,7 @@ Technically, these actions are delivered via the **Model Context Protocol (MCP)*
 
 Operational weather forecasting code is **decades of Fortran, Python, and shell** spanning 30+ repositories, 40+ HPC platforms, and the NCO EE2 coding standard that takes new developers months to internalize. Onboarding is slow, institutional knowledge lives in people's heads, and every CI failure or production issue requires spelunking through a codebase that no single person fully knows.
 
-The OMD CAT Agentic AI Toolset changes the productivity equation:
+The OMD Agentic AI Toolset changes the productivity equation:
 
 | Without the toolset | With the toolset |
 |---|---|
@@ -225,7 +225,7 @@ The toolset is accessible from any MCP-compatible AI client:
 
 | Client | Connection method |
 |---|---|
-| VS Code / GitHub Copilot | `.vscode/mcp.json` (already configured on CAT systems) |
+| VS Code / GitHub Copilot | `.vscode/mcp.json` (already configured on OMD systems) |
 | Copilot CLI / Claude | Docker MCP Gateway — Streamable HTTP on port `:18888` |
 | n8n / automation workflows | Same gateway endpoint |
 
