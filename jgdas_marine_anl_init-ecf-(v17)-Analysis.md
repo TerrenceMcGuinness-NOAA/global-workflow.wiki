@@ -1,4 +1,4 @@
-# `jgdas_marine_anl_init.ecf` (GFS v17) — Purpose and Deep-Dive Analysis
+# `jgdas_marine_anl_init.ecf` (GFS v17)
 
 **Branch / tenant:** `dev/gfs.v17` (`gw_v17`)
 **Path:** `ecf/scripts/gdas/analysis/marine/jgdas_marine_anal_init.ecf`

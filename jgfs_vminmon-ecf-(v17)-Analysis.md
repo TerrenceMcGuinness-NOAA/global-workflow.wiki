@@ -1,4 +1,4 @@
-# `jgfs_vminmon.ecf` (GFS v17) — Purpose and Deep-Dive Analysis
+# `jgfs_vminmon.ecf` (GFS v17)
 
 **Branch / tenant:** `dev/gfs.v17` (`gw_v17`)
 **Path:** `ecf/scripts/gfs/verf/atmos/jgfs_vminmon.ecf`

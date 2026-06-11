@@ -1,4 +1,4 @@
-# `jgfs_atmos_postsnd.ecf` (GFS v17) — Purpose and Deep-Dive Analysis
+# `jgfs_atmos_postsnd.ecf` (GFS v17)
 
 **Branch / tenant:** `dev/gfs.v17` (`gw_v17`)
 **Path:** `ecf/scripts/gfs/product/atmos/jgfs_atmos_postsnd.ecf`

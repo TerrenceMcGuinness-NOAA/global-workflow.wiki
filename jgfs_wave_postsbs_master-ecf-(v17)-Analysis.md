@@ -1,4 +1,4 @@
-# `jgfs_wave_postsbs_master.ecf` (GFS v17) — Purpose and Deep-Dive Analysis
+# `jgfs_wave_postsbs_master.ecf` (GFS v17)
 
 **Branch / tenant:** `dev/gfs.v17` (`gw_v17`)
 **Path:** `ecf/scripts/gfs/product/wave/gridded/jgfs_wave_post_gridded_master.ecf`

@@ -1,4 +1,4 @@
-# `jgfs_genesis.ecf` (GFS v17) — Purpose and Deep-Dive Analysis
+# `jgfs_genesis.ecf` (GFS v17)
 
 **Branch / tenant:** `dev/gfs.v17` (`gw_v17`)
 **Status:** SKIPPED — Script not present on disk in this v17 build.
