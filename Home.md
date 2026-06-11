@@ -5,7 +5,7 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 ## GFS v17 ecFlow Script Documentation (80 scripts)
 (June 11, 2026)
 
-**[[v17-ecf-scripts-summary]]** — *Comprehensive deep-dive analysis of all 80 ecFlow scripts on the GFS v17 branch (`dev/gfs.v17`), covering execution chains, environment variables, failure modes, and change impact*
+**[[v17-ecf-scripts-summary]]** — *Comprehensive analysis of all 80 ecFlow scripts on the GFS v17 branch (`dev/gfs.v17`), covering execution chains, environment variables, failure modes, and change impact*
 
 Automated documentation pipeline produced per-script analysis documents for every ECF task template in the v17 suite (GFS 41, GDAS 29, EnKF 10). Each document covers the full call chain from ecFlow suite definition through J-Job, ex-scripts, and ush helpers. Analysis used AgentCore MCP-RAG (tenant `gw_v17`) cross-referenced against the on-disk v17 worktree. Includes a summary table with links to all 80 individual analyses and a CSV catalog for spreadsheet use.
 
