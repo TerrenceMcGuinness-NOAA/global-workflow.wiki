@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🔬 JGLOBAL_ENKF_ECEN Stale File Handle — Failure Analysis
+(Jun 17, 2026)
+
+**[[JGLOBAL_ENKF_ECEN-Stale-File-Handle-Analysis]]** — *Root-cause analysis of a transient Lustre filesystem failure in the EnKF ensemble recentering step on Hercules, with five recommended best practices to prevent the cascade*
+
+A nightly CI run failed when `prep_step` hit `Stale file handle` between two consecutive MPI invocations. The compute work succeeded, but no retry on transient errors plus aggressive `KEEPDATA=NO` cleanup destroyed the post-mortem evidence. Recommends a `prep_step_retry` wrapper, conditional RUNDIR preservation, err_exit snapshots, and CI-level auto-retry on infrastructure flakes. Sourced via `agentcore-mcp-rag` MCP-RAG queries.
+
+---
+
 ## GFS v17 ecFlow Script Documentation (80 scripts)
 (June 11, 2026)
 
