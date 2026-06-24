@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## ⚖️ SDD Framework Comparative Assessment — EIB SDD vs. Superpowers
+(June 24, 2026)
+
+**[[SDD-Framework-Comparative-Assessment-Superpowers]]** — *Comparative assessment of two community agentic-development frameworks ([obra/superpowers](https://github.com/obra/superpowers) and its Copilot CLI repackaging [DwainTR/superpowers-copilot](https://github.com/DwainTR/superpowers-copilot)) against the EIB Spec-Driven Development (SDD) Framework that powers the MDC MCP-RAG Server*
+
+Finds the frameworks complementary rather than competing: Superpowers is a portable, harness-agnostic **skills library** that shapes *how* an agent behaves (brainstorm → plan → enforced TDD → two-stage review) across 11 coding agents, while EIB SDD is a **domain-anchored, stateful methodology** that governs *what* gets coded in the safety-critical Global Workflow repo via a spec-first gate, JSONL session ledger, GraphRAG code-graph + 200K-doc knowledge base, and formal ISD/USD safety modes. Includes a side-by-side dimension matrix, philosophy/architecture contrast, strengths-and-gaps analysis, shared blind spots (neither offers true sandboxed execution), and five concrete adoption recommendations — chief among them an enforced `test_first` step type, two-stage subagent review for Phase 4C USD, and stronger auto-triggering of `start_sdd_session`.
+
+---
+
 ## 🔬 JGLOBAL_ENKF_ECEN Stale File Handle — Failure Analysis
 (Jun 17, 2026)
 
