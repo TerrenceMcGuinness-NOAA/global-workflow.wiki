@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🛡️ MCP External Access (Path B) — FedRAMP Readiness Review
+(June 30, 2026)
+
+**[[MCP-External-Access-FedRAMP-Readiness-Review]]** — *FedRAMP / NIST 800-53 readiness review of the `mcp-external-access` spec (Cognito JWT authorizer on the AgentCore Runtime), prepared for the AWS Summit DC FedRAMP session*
+
+Reviews the Path B design through a federal-authorization lens. Headline: the authorization model is sound and maps cleanly onto 800-53 (least-privilege IAM/AC-6, no long-lived CI secrets via GitHub OIDC/IA-5, server-side scope-to-tool enforcement/AC-3, structured per-call audit/AU-2-3, CDK + drift detection/CM-2-6 + CA-7), but the **gating risk is foundational, not architectural**: the feature runs on Bedrock AgentCore in commercial `us-east-1`, and AgentCore is not (yet) in any FedRAMP boundary — Bedrock's FedRAMP High is GovCloud-only, while Cognito *is* authorized in US East/West. Includes the three asks for AWS, a strengths table, seven prioritized gaps (MFA/IA-2, FIPS/SC-13, CMK at rest/SC-28, public-edge DoS/SC-5, GitHub runners outside boundary/CA-3, audit-retention reconciliation/AU-11, data classification), and a full NIST 800-53 control-mapping summary. Complements **[[MCP-External-Access-Design-Path-B]]** and **[[MCP-Access-Architecture-Proposal]]**.
+
+---
+
 ## ⚖️ SDD Framework Comparative Assessment — EIB SDD vs. Superpowers
 (June 24, 2026)
 
