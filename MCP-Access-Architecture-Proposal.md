@@ -4,7 +4,7 @@
 
 **Date**: April 30, 2026
 **Author**: Terry McGuinness, EMC/EIB
-**Account**: 903050880929 (us-east-1)
+**Account**: `<ACCOUNT_ID>` (us-east-1)
 **System**: MDC MCP RAG Server — 51 AI-powered development tools for the Global Forecast System (GFS)
 
 ---
@@ -45,7 +45,7 @@ The Model Context Protocol (MCP) server exposes 51 tools that help developers un
 | Neptune (graph) | `mdc-mcp-graprag-neptune-1` | Private subnet, IAM auth, port 8182 |
 | OpenSearch (vectors) | `vpc-mdc-mcp-rag-search` | Private subnet, port 443 |
 | ECR (container image) | `mdc-mcp-rag:agentcore` | ARM64, 302MB |
-| Security Group | `sg-096489a0876cc78c1` | Egress to Neptune + OpenSearch only |
+| Security Group | `<SECURITY_GROUP_ID>` | Egress to Neptune + OpenSearch only |
 
 ### Current State
 
@@ -176,7 +176,7 @@ AgentCore MCP runtimes are accessed via the `InvokeAgentRuntime` API with SigV4 
   "agentcore-mcp-rag": {
     "command": "python3",
     "args": ["/home/ec2-user/eib-mcp-rag-server/tools/agentcore-kiro-proxy.py",
-             "--runtime-id", "mdc_mcp_rag_server"],
+             "--runtime-id", "<RUNTIME_ID>"],
     "env": {
       "AWS_REGION": "us-east-1"
     }
@@ -206,16 +206,16 @@ This is the same pattern that will be replicated for the 10-person cohort — ea
 ### AgentCore Runtime Configuration (Already Deployed)
 
 ```
-Runtime ID:     mdc_mcp_rag_server-TMXDllG2Wi
-ARN:            arn:aws:bedrock-agentcore:us-east-1:903050880929:runtime/mdc_mcp_rag_server-TMXDllG2Wi
+Runtime ID:     <RUNTIME_ID>
+ARN:            arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:runtime/<RUNTIME_ID>
 Protocol:       MCP
 Network:        VPC (us-east-1a, us-east-1b)
-Subnets:        subnet-0e13af6b3a9a6416f, subnet-04447750c61bd7e06
-Security Group: sg-096489a0876cc78c1
+Subnets:        <SUBNET_ID_1>, <SUBNET_ID_2>
+Security Group: <SECURITY_GROUP_ID>
 Idle Timeout:   900s (15 minutes)
 Max Lifetime:   28800s (8 hours)
-Container:      903050880929.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore
-Execution Role: arn:aws:iam::903050880929:role/mdc-mcp-rag-ecs-task-role
+Container:      <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore
+Execution Role: arn:aws:iam::<ACCOUNT_ID>:role/mdc-mcp-rag-ecs-task-role
 Status:         READY
 ```
 
@@ -402,8 +402,8 @@ jobs:
 
 | Asset | Location | Status |
 |-------|----------|--------|
-| MCP Server container (ARM64) | `903050880929.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore` | ✅ Pushed |
-| AgentCore Runtime | `mdc_mcp_rag_server-TMXDllG2Wi` | ✅ READY |
+| MCP Server container (ARM64) | `<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore` | ✅ Pushed |
+| AgentCore Runtime | `<RUNTIME_ID>` | ✅ READY |
 | AgentCore Kiro Proxy | `tools/agentcore-kiro-proxy.py` | 🔨 Spec complete |
 | CDK Stacks (API GW + Fargate) | `infrastructure/cdk/lib/` | ✅ Coded, 27 tests passing |
 | Neptune graph database | 164,916 nodes, 2,941,593 relationships | ✅ Loaded |
