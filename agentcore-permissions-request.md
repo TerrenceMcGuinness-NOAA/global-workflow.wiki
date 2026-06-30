@@ -2,7 +2,7 @@
 
 **Date**: 2026-04-28
 **Requester**: terry.mcguinness@noaa.gov
-**Account**: 903050880929 (us-east-1)
+**Account**: <ACCOUNT_ID> (us-east-1)
 **Purpose**: Allow our IAM user to invoke Bedrock AgentCore APIs for deploying and managing the MCP server runtime
 
 ## Background
@@ -18,12 +18,12 @@ Deploy our containerized MCP server to AgentCore Runtime using the `create_agent
 ```json
 {
   "agent_runtime_name": "mdc_mcp_rag_server",
-  "container_uri": "903050880929.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore",
+  "container_uri": "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore",
   "server_protocol": "MCP",
   "network_mode": "VPC",
-  "subnets": ["subnet-0e13af6b3a9a6416f", "subnet-024fd9b597b3075a5", "subnet-04447750c61bd7e06"],
-  "security_groups": ["sg-096489a0876cc78c1"],
-  "role_arn": "arn:aws:iam::903050880929:role/mdc-mcp-rag-ecs-task-role",
+  "subnets": ["<SUBNET_ID_1>", "<SUBNET_ID_3>", "<SUBNET_ID_2>"],
+  "security_groups": ["<SECURITY_GROUP_ID>"],
+  "role_arn": "arn:aws:iam::<ACCOUNT_ID>:role/mdc-mcp-rag-ecs-task-role",
   "idle_timeout": 900,
   "max_lifetime": 28800
 }
@@ -32,9 +32,9 @@ Deploy our containerized MCP server to AgentCore Runtime using the `create_agent
 ## Error We're Hitting
 
 ```
-User: arn:aws:iam::903050880929:user/terry.mcguinness@noaa.gov is not authorized
+User: arn:aws:iam::<ACCOUNT_ID>:user/terry.mcguinness@noaa.gov is not authorized
 to perform: bedrock-agentcore:CreateWorkloadIdentity on resource:
-arn:aws:bedrock-agentcore:us-east-1:903050880929:workload-identity-directory/default/workload-identity/*
+arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:workload-identity-directory/default/workload-identity/*
 with an explicit deny in an identity-based policy
 ```
 

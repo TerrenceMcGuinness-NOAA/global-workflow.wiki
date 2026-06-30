@@ -15,12 +15,12 @@ A parallel legacy system on NOAA RDHPCS infrastructure (Neo4j + ChromaDB, Docker
 
 ```mermaid
 graph TD
-    subgraph "AWS Cloud — us-east-1 (903050880929)"
+    subgraph "AWS Cloud — us-east-1 (<ACCOUNT_ID>)"
         subgraph "Bedrock AgentCore"
             AC["AgentCore Runtime<br/>mdc_mcp_rag_server (v4)<br/>Protocol: MCP | Network: VPC<br/>Firecracker microVM"]
         end
 
-        subgraph "VPC: nihacio-nwspocaisofteng-vpc (10.40.132.0/22)"
+        subgraph "VPC: <VPC_NAME> (10.40.132.0/22)"
             subgraph "Private Subnet: us-east-1a (10.40.137.0/24)"
                 OS1["OpenSearch Node 1<br/>r6g.large.search"]
             end
@@ -154,11 +154,11 @@ sequenceDiagram
 
 | Property | Value |
 |----------|-------|
-| Runtime ID | `mdc_mcp_rag_server-TMXDllG2Wi` |
+| Runtime ID | `<RUNTIME_ID>` |
 | Version | 4 (deployed 2026-05-01) |
 | Protocol | MCP (JSON-RPC over HTTP at :8000/mcp) |
 | Network | VPC (us-east-1a, us-east-1b) |
-| Container | `903050880929.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore` |
+| Container | `<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:agentcore` |
 | Base image | node:20-slim (302MB) |
 | Execution role | `mdc-mcp-rag-ecs-task-role` |
 | Idle timeout | 900s (15 min) |
@@ -168,8 +168,8 @@ sequenceDiagram
 **Environment Variables**:
 ```
 DB_BACKEND=aws
-NEPTUNE_ENDPOINT=wss://mdc-mcp-graprag-neptune-1.cluster-ccdaimu4c86s.us-east-1.neptune.amazonaws.com:8182
-OPENSEARCH_ENDPOINT=https://vpc-mdc-mcp-rag-search-5o72hixfx3rryikwb7l5px5sgq.us-east-1.es.amazonaws.com
+NEPTUNE_ENDPOINT=wss://mdc-mcp-graprag-neptune-1.<NEPTUNE_CLUSTER_ID>.us-east-1.neptune.amazonaws.com:8182
+OPENSEARCH_ENDPOINT=https://vpc-mdc-mcp-rag-search-<OS_DOMAIN_ID>.us-east-1.es.amazonaws.com
 AWS_REGION=us-east-1
 WORKFLOW_ROOT=/app/supported_repos/global-workflow
 ```
@@ -334,8 +334,8 @@ Resolution: `aws-config.js` fetches from SSM/Secrets Manager with process-lifeti
 
 | Property | Value |
 |----------|-------|
-| VPC ID | `vpc-055f30ffa3d661e6b` |
-| Name | nihacio-nwspocaisofteng-vpc |
+| VPC ID | `<VPC_ID>` |
+| Name | <VPC_NAME> |
 | CIDR | 10.40.132.0/22 |
 | Internet Gateway | **None** (fully private) |
 | NAT Gateway | **None** |
@@ -345,20 +345,20 @@ Resolution: `aws-config.js` fetches from SSM/Secrets Manager with process-lifeti
 
 | Subnet | CIDR | AZ | Used By |
 |--------|------|----|---------|
-| subnet-0e13af6b3a9a6416f | 10.40.137.0/24 | us-east-1a | OpenSearch, AgentCore |
-| subnet-04447750c61bd7e06 | 10.40.138.0/24 | us-east-1b | OpenSearch, Neptune, AgentCore |
-| subnet-024fd9b597b3075a5 | 10.40.136.0/24 | us-east-1d | EC2 development instance |
+| <SUBNET_ID_1> | 10.40.137.0/24 | us-east-1a | OpenSearch, AgentCore |
+| <SUBNET_ID_2> | 10.40.138.0/24 | us-east-1b | OpenSearch, Neptune, AgentCore |
+| <SUBNET_ID_3> | 10.40.136.0/24 | us-east-1d | EC2 development instance |
 
 ### Security Groups
 
 | SG | Name | Purpose |
 |----|------|---------|
-| sg-06ee2c5e37b210420 | default | Neptune cluster |
-| sg-096489a0876cc78c1 | mdc-mcp-rag-ecs-sg | AgentCore/ECS tasks |
-| sg-085591f442d4cd7b6 | mdc-mcp-rag-opensearch-sg | OpenSearch domain (443) |
-| sg-04bd2b41beecd1201 | MdcDataStack-MdcEfs... | EFS mount targets (2049) |
-| sg-09bb60ffa41137076 | launch-wizard-1 | EC2 instance |
-| sg-054437d2d5ea5ece9 | endpoints-sg | VPC endpoints |
+| <SG_NEPTUNE> | default | Neptune cluster |
+| <SECURITY_GROUP_ID> | mdc-mcp-rag-ecs-sg | AgentCore/ECS tasks |
+| <SG_OPENSEARCH> | mdc-mcp-rag-opensearch-sg | OpenSearch domain (443) |
+| <SG_EFS> | MdcDataStack-MdcEfs... | EFS mount targets (2049) |
+| <SG_EC2> | launch-wizard-1 | EC2 instance |
+| <SG_ENDPOINTS> | endpoints-sg | VPC endpoints |
 
 ### VPC Endpoints (10)
 

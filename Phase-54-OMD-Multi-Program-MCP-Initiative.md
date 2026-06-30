@@ -49,7 +49,7 @@ contains UFS components), and future programs (RRFS, HAFS, …) as the
 portfolio grows.
 
 The current architecture has **one monolithic AgentCore Runtime**
-(`mdc_mcp_rag_server_python-v5K2F8BGrN`) ingesting one branch of one
+(`<PYTHON_RUNTIME_ID>`) ingesting one branch of one
 repo into one Neptune cluster and one set of OpenSearch indices. There
 is no way to ask the platform *"reason about the gfs.v17 coupled branch"*
 or *"reason about MPAS"* without re-pointing the entire server. **The
@@ -231,7 +231,7 @@ links back to this Initiative via the `parent_phase` field.
 # .kiro/settings/agentcore_tenants.yaml (illustrative, post-54a/54b/54d)
 
 defaults:
-  runtime_image: 903050880929.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:python-titan-v5
+  runtime_image: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/mdc-mcp-rag:python-titan-v5
   staleness_threshold_days: 60
 
 tenants:

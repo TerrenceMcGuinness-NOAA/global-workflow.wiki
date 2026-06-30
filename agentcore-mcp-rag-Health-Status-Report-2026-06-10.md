@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-10
 **Server:** `agentcore-mcp-rag` (AWS Bedrock AgentCore Runtime, ARN
-`arn:aws:bedrock-agentcore:us-east-1:903050880929:runtime/mdc_mcp_rag_server_python-v5K2F8BGrN`)
+`arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:runtime/<PYTHON_RUNTIME_ID>`)
 **Method:** Direct `agentcore-mcp-rag` MCP utility / GraphRAG calls, cross-checked
 against the deployed source tree at `/mnt/mdc-mcp-rag/eib-mcp-rag-server`.
 

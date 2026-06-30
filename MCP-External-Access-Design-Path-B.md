@@ -6,7 +6,7 @@ Expose the MDC MCP RAG Server — currently reachable only via IAM SigV4
 `invoke_agent_runtime` from the EC2 developer workstation — to two new external
 consumer classes (GitHub Actions CI pipelines and HPC user sessions on Hera /
 Orion / Hercules / Gaea / Ursa) by attaching a Cognito-backed JWT authorizer to
-the existing AgentCore Runtime `mdc_mcp_rag_server-TMXDllG2Wi`. This is Path B
+the existing AgentCore Runtime `<RUNTIME_ID>`. This is Path B
 from [`docs/reports/2026-05-07-kiro-agentcore-native-connection-options.md`](../../../docs/reports/2026-05-07-kiro-agentcore-native-connection-options.md).
 Path C (AgentCore Gateway with Cedar tool-level policies) is explicitly
 deferred — see §14.
@@ -40,7 +40,7 @@ flowchart LR
     HC -- "prints JWT to stdout" --> H1
     H1 -- "Bearer JWT" --> RT
 
-    RT["AgentCore Runtime<br/>mdc_mcp_rag_server-TMXDllG2Wi<br/>+ JWT_Authorizer (Cognito OIDC)<br/>network_mode: VPC"]
+    RT["AgentCore Runtime<br/><RUNTIME_ID><br/>+ JWT_Authorizer (Cognito OIDC)<br/>network_mode: VPC"]
     RT -- "MCP Streamable HTTP<br/>:8000/mcp" --> MS[MCP_Server<br/>Node.js, 51 tools<br/>+ scope-based<br/>authz middleware]
     MS -- "Bolt / SigV4" --> NEP[(Neptune<br/>VPC-private)]
     MS -- "HTTPS / SigV4" --> OS[(OpenSearch<br/>VPC-private)]
@@ -94,14 +94,14 @@ Cited sources:
 1. AWS Bedrock AgentCore Runtime MCP reference: [`https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html`](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html) — "When you configure a Bedrock AgentCore Runtime with the MCP protocol, the service expects MCP server containers to be available at the path `0.0.0.0:8000/mcp` … The platform automatically adds an `Mcp-Session-Id` header."
 2. AWS Bedrock AgentCore Runtime network configuration: [`https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-network.html`](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-network.html) — describes `PUBLIC` vs `VPC` network modes and states that the inbound invocation endpoint is operated by the AgentCore service (AWS-managed), distinct from the microVM's outbound ENI.
 3. AWS re:Post "Exposing Bedrock AgentCore MCP runtime for external MCP client access" [Feb 2026] — expert answer confirms the public MCP invocation URL is reachable regardless of `network_mode`; `network_mode` governs the *outbound* plane from the microVM to VPC resources, not inbound delivery from the AgentCore service plane.
-4. Internal observation: `mdc_mcp_rag_server-TMXDllG2Wi` has `network_mode: VPC` and is successfully invoked from the dev EC2 via SigV4. This is an AWS-service-plane call (the service plane is public; the EC2's SigV4 request hits the public `https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/...` URL even though the microVM itself is VPC-attached). That already demonstrates the public invocation endpoint accepts traffic while the Runtime is in VPC mode — the SigV4 path and the JWT path land on the same endpoint.
+4. Internal observation: `<RUNTIME_ID>` has `network_mode: VPC` and is successfully invoked from the dev EC2 via SigV4. This is an AWS-service-plane call (the service plane is public; the EC2's SigV4 request hits the public `https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/...` URL even though the microVM itself is VPC-attached). That already demonstrates the public invocation endpoint accepts traffic while the Runtime is in VPC mode — the SigV4 path and the JWT path land on the same endpoint.
 
 **Verification conclusion.** Public inbound MCP traffic **is compatible** with `network_mode: VPC` because the inbound invocation URL is AWS-service-managed (not tied to the microVM ENI). The `network_mode: VPC` setting only affects the outbound data plane from the microVM to Neptune / OpenSearch. The Runtime's existing VPC-mode configuration is preserved.
 
 **Confirmatory test** (must pass before tasks.md starts):
 ```
 curl -sS -o /tmp/mcp-401.json -w '%{http_code}\n' \
-  "https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A903050880929%3Aruntime%2Fmdc_mcp_rag_server-TMXDllG2Wi/invocations?qualifier=DEFAULT" \
+  "https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A<ACCOUNT_ID>%3Aruntime%2F<RUNTIME_ID>/invocations?qualifier=DEFAULT" \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -H 'Authorization: Bearer not-a-real-token' \
@@ -475,7 +475,7 @@ def _respond(status: int, body: dict) -> dict:
 │                                                                  │
 │  actions/configure-aws-credentials  (github-actions-oidc)        │
 │       ↓ AssumeRoleWithWebIdentity                                │
-│  role: arn:aws:iam::903050880929:role/mdc-mcp-gh-oidc-ci         │
+│  role: arn:aws:iam::<ACCOUNT_ID>:role/mdc-mcp-gh-oidc-ci         │
 │       ↓ permissions: lambda:InvokeFunction on Token_Broker       │
 │                                                                  │
 │  aws lambda invoke  --function-name mdc-mcp-token-broker  ...    │
@@ -615,7 +615,7 @@ runs:
         echo "::add-mask::$token"
         echo "bearer=$token"   >> "$GITHUB_OUTPUT"
         echo "expires_in=$exp" >> "$GITHUB_OUTPUT"
-        runtime_arn_enc="arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A903050880929%3Aruntime%2Fmdc_mcp_rag_server-TMXDllG2Wi"
+        runtime_arn_enc="arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A<ACCOUNT_ID>%3Aruntime%2F<RUNTIME_ID>"
         echo "mcp_url=https://bedrock-agentcore.${{ inputs.aws-region }}.amazonaws.com/runtimes/${runtime_arn_enc}/invocations?qualifier=DEFAULT" >> "$GITHUB_OUTPUT"
 ```
 
@@ -634,7 +634,7 @@ jobs:
       - uses: NOAA-EMC/mdc-mcp-rag/.github/actions/mcp-token@v1
         id: mcp
         with:
-          aws-role-arn: arn:aws:iam::903050880929:role/mdc-mcp-gh-oidc-ci
+          aws-role-arn: arn:aws:iam::<ACCOUNT_ID>:role/mdc-mcp-gh-oidc-ci
       - name: Analyze last failed logs
         env:
           MCP_URL:   ${{ steps.mcp.outputs.mcp-url }}
@@ -901,7 +901,7 @@ Native CDK L2 support for AgentCore Runtime authorizers is not yet GA. The stack
 // infrastructure/cdk/lib/mdc-external-access-stack.ts (excerpt)
 import * as cr from 'aws-cdk-lib/custom-resources';
 
-const runtimeArn = 'arn:aws:bedrock-agentcore:us-east-1:903050880929:runtime/mdc_mcp_rag_server-TMXDllG2Wi';
+const runtimeArn = 'arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:runtime/<RUNTIME_ID>';
 const discoveryUrl = `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}/.well-known/openid-configuration`;
 
 const authorizerUpdate = new cr.AwsCustomResource(this, 'AgentCoreAuthorizerUpdate', {
@@ -1144,7 +1144,7 @@ Fields that **must never** appear per R6.5: raw JWT, tool arguments, tool output
 ### 9.2 CloudWatch Logs layout
 
 - Log group: `/mdc-mcp-rag/audit` (created by `MdcExternalAccessStack`, retention 365 days).
-- Log stream per hour per Runtime microVM: `mdc_mcp_rag_server-TMXDllG2Wi/{YYYY-MM-DD-HH}/{instance-id}`.
+- Log stream per hour per Runtime microVM: `<RUNTIME_ID>/{YYYY-MM-DD-HH}/{instance-id}`.
 - IAM: Runtime's task role (`mdc-mcp-rag-ecs-task-role`) receives `logs:CreateLogStream` + `logs:PutLogEvents` on the new log group (added via `MdcExternalAccessStack` policy attachment, not a task-role modification).
 
 ### 9.3 Emission without blocking (R6.1, R6.8)
@@ -1311,10 +1311,10 @@ flowchart TB
       AC[AgentCore control plane<br/>bedrock-agentcore.us-east-1.amazonaws.com]
       COG[Cognito IdP<br/>cognito-idp.us-east-1.amazonaws.com]
     end
-    subgraph VPC["VPC vpc-055f30ffa3d661e6b (10.40.132.0/22 + 10.40.136.0/22)"]
-      MV[AgentCore microVM<br/>private subnets us-east-1a/b<br/>SG: sg-096489a0876cc78c1]
-      NEP[(Neptune<br/>sg-06ee2c5e37b210420<br/>ingress: only from sg-096489a...)]
-      OS[(OpenSearch<br/>sg-085591f442d4cd7b6<br/>ingress: only from sg-096489a...)]
+    subgraph VPC["VPC <VPC_ID> (10.40.132.0/22 + 10.40.136.0/22)"]
+      MV[AgentCore microVM<br/>private subnets us-east-1a/b<br/>SG: <SECURITY_GROUP_ID>]
+      NEP[(Neptune<br/><SG_NEPTUNE><br/>ingress: only from <SECURITY_GROUP_ID>)]
+      OS[(OpenSearch<br/><SG_OPENSEARCH><br/>ingress: only from <SECURITY_GROUP_ID>)]
     end
     GH -- HTTPS + Bearer --> AC
     HPC -- HTTPS + Bearer --> AC
@@ -1331,7 +1331,7 @@ flowchart TB
 
 - Primary reference: [`runtime-mcp.html`](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html) documents the public MCP endpoint URL format and authorization options; the URL is not gated by Runtime `network_mode`.
 - Secondary reference: [`runtime-network.html`](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-network.html) clarifies that `network_mode: VPC` governs the outbound plane from the microVM to VPC resources.
-- Empirical: the Runtime `mdc_mcp_rag_server-TMXDllG2Wi` (currently VPC-mode) already accepts inbound via SigV4 from dev EC2 — the inbound URL is public, the outbound ENI is VPC-private. This is the same inbound URL the JWT callers will use; only the auth mode differs.
+- Empirical: the Runtime `<RUNTIME_ID>` (currently VPC-mode) already accepts inbound via SigV4 from dev EC2 — the inbound URL is public, the outbound ENI is VPC-private. This is the same inbound URL the JWT callers will use; only the auth mode differs.
 - re:Post expert answer confirming this pattern: [`https://www.repost.aws/questions/QUqqdbdQzhSQOyNTKrfDJ_Ow`](https://www.repost.aws/questions/QUqqdbdQzhSQOyNTKrfDJ_Ow).
 
 A confirmatory `curl -H 'Authorization: Bearer invalid' …` check (per §2 AD-2) that returns HTTP 401 from `bedrock-agentcore.us-east-1.amazonaws.com` is recorded as the implementation-gate test. The test is expected to pass; this section will be updated with the captured timestamp once the tasks phase begins.
@@ -1349,12 +1349,12 @@ Implementation tasks do not begin until either the Runtime verification passes *
 ### 11.4 Data-plane isolation (R8.2, R8.3, R8.7)
 
 No change from current state:
-- Neptune (`mdc-mcp-graprag-neptune-1`) ingress SG `sg-06ee2c5e37b210420` only accepts from `sg-096489a...` (AgentCore microVM) and `sg-09bb60ffa41137076` (dev EC2). Public internet has no route.
-- OpenSearch (`mdc-mcp-rag-search`) ingress SG `sg-085591f442d4cd7b6` same pattern.
+- Neptune (`mdc-mcp-graprag-neptune-1`) ingress SG `<SG_NEPTUNE>` only accepts from `<SECURITY_GROUP_ID>` (AgentCore microVM) and `<SG_EC2>` (dev EC2). Public internet has no route.
+- OpenSearch (`mdc-mcp-rag-search`) ingress SG `<SG_OPENSEARCH>` same pattern.
 - R8.7 verification test (from a host outside VPC):
   ```
-  timeout 30 nc -vz mdc-mcp-graprag-neptune-1.cluster-ccdaimu4c86s.us-east-1.neptune.amazonaws.com 8182    # expect timeout
-  timeout 30 nc -vz vpc-mdc-mcp-rag-search-5o72hixfx3rryikwb7l5px5sgq.us-east-1.es.amazonaws.com 443        # expect timeout
+  timeout 30 nc -vz mdc-mcp-graprag-neptune-1.<NEPTUNE_CLUSTER_ID>.us-east-1.neptune.amazonaws.com 8182    # expect timeout
+  timeout 30 nc -vz vpc-mdc-mcp-rag-search-<OS_DOMAIN_ID>.us-east-1.es.amazonaws.com 443        # expect timeout
   ```
 
 Result is captured in the implementation verification report in `docs/reports/` at the tasks phase.
@@ -1382,7 +1382,7 @@ import { MdcExternalAccessStack } from '../lib/mdc-external-access-stack';
 
 const externalAccessStack = new MdcExternalAccessStack(app, 'MdcExternalAccessStack', {
   env,
-  runtimeArn: 'arn:aws:bedrock-agentcore:us-east-1:903050880929:runtime/mdc_mcp_rag_server-TMXDllG2Wi',
+  runtimeArn: 'arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:runtime/<RUNTIME_ID>',
   mcpServerTaskRole: securityStack.ecsTaskRole,
   allowedGithubSubPatterns: [
     'repo:NOAA-EMC/global-workflow:ref:refs/heads/.*',
@@ -1399,7 +1399,7 @@ Consumed by CI workflows and HPC runbook:
 | Export | Value | Consumer |
 |---|---|---|
 | `CiTokenBrokerFunctionName` | `mdc-mcp-token-broker` | `.github/actions/mcp-token/action.yml` default |
-| `CiOidcRoleArn` | `arn:aws:iam::903050880929:role/mdc-mcp-gh-oidc-ci` | consumer workflow input |
+| `CiOidcRoleArn` | `arn:aws:iam::<ACCOUNT_ID>:role/mdc-mcp-gh-oidc-ci` | consumer workflow input |
 | `HpcUserPoolId` | `us-east-1_XXXXXXXXX` | HPC Runbook, HPC_CLI_Helper config |
 | `HpcAppClientId` | `<xxxxxxxxxxxxxxxxxxxxxxxxx>` | HPC Runbook, HPC_CLI_Helper config |
 | `HpcUserPoolDomain` | `mdc-mcp-external.auth.us-east-1.amazoncognito.com` | HPC Runbook |

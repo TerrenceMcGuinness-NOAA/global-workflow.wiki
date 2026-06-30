@@ -2,7 +2,7 @@
 
 **Status as of May 13, 2026**
 
-The MDC MCP RAG Server is mid-port from Node.js to Python, replacing a custom-rolled MCP server with one built on the AgentCore Python SDK + FastMCP. The Node.js server (`mcp_server_node/`) continues to serve production traffic on AgentCore Runtime `mdc_mcp_rag_server-TMXDllG2Wi` while the Python port (`mcp_server_python/`) is validated module-by-module on a parallel staging runtime (`mdc_mcp_rag_server_python-v5K2F8BGrN`).
+The MDC MCP RAG Server is mid-port from Node.js to Python, replacing a custom-rolled MCP server with one built on the AgentCore Python SDK + FastMCP. The Node.js server (`mcp_server_node/`) continues to serve production traffic on AgentCore Runtime `<RUNTIME_ID>` while the Python port (`mcp_server_python/`) is validated module-by-module on a parallel staging runtime (`<PYTHON_RUNTIME_ID>`).
 
 The driving spec is at `.kiro/specs/python-mcp-server-port/` (requirements.md, design.md, tasks.md). Each module ports against a parity test framework that compares Python tool output to the live Node.js baseline, so cutover is module-scoped and reversible.
 
