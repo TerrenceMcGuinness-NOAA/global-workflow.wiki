@@ -176,7 +176,7 @@ AgentCore MCP runtimes are accessed via the `InvokeAgentRuntime` API with SigV4 
   "agentcore-mcp-rag": {
     "command": "python3",
     "args": ["/home/ec2-user/eib-mcp-rag-server/tools/agentcore-kiro-proxy.py",
-             "--runtime-id", "mdc_mcp_rag_server-TMXDllG2Wi"],
+             "--runtime-id", "mdc_mcp_rag_server"],
     "env": {
       "AWS_REGION": "us-east-1"
     }
