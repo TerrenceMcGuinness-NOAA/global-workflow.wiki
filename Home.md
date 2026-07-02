@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🔑 AWS EC2 SSH Access from Windows PowerShell — GFE Onboarding
+(July 2, 2026)
+
+**[[AWS_EC2_SSH_PowerShell_Onboarding]]** — *Verified, PowerShell-only recipe for new Government-Furnished Equipment (GFE) users to reach the AWS EC2 development instance over the `localhost:2222` tunnel using only the tools built into a standard Windows 11 image — no Git Bash, no installs, no admin*
+
+New GFE users cannot use the established Git Bash `ssh AWS_EC2_tmcg` alias because Git for Windows is neither installed nor permitted. This guide documents a known-good end-to-end path using the Windows-bundled OpenSSH client (`OpenSSH_for_Windows_9.5p2`) from `powershell.exe`. Four steps: generate a passphrase-less Ed25519 keypair with an owner-locked NTFS ACL (via a `gen-ec2-test-key.ps1` script), hand off the public key to the remote admin, append an `AWS_EC2_tmcg_ps` block to `%USERPROFILE%\.ssh\config` (using `IdentitiesOnly yes` and the Windows-portable `UserKnownHostsFile NUL`), then verify with `ssh -v`. Includes a MSYS-vs-Windows-OpenSSH client-difference table (key-permission enforcement, `~` expansion, `/dev/null` vs `NUL`, ssh-agent defaults), a symptom-to-cause troubleshooting table, a diagnostic log-capture one-liner, a per-user file inventory, and legacy-alias coexistence notes. The new `AWS_EC2_tmcg_ps` (Ed25519) alias intentionally coexists with the legacy `AWS_EC2_tmcg` (RSA) alias so Git Bash users are unaffected.
+
+---
+
 ## 🩺 MCP Server Health & Status — Comparative Report (AgentCore vs Gateway)
 (July 2, 2026)
 
