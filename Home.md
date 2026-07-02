@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🩺 MCP Server Health & Status — Comparative Report (AgentCore vs Gateway)
+(July 2, 2026)
+
+**[[MCP-Health-Status-Comparative-Report]]** — *Live operational health/status snapshot comparing the `agentcore-mcp-rag` (AWS-native, Python/FastMCP) and `eib-mcp-gateway` (Node.js/Docker) MCP servers, built by running the six health/status utility tools on each at maximum detail*
+
+Runs `mcp_health_check` (deep+detailed+functional), `get_server_info`, `get_knowledge_base_status`, `get_health_trend`, `get_quality_metrics`, and `check_knowledge_integrity` against both servers and presents each result in a three-column table (AgentCore | Gateway | comparative analysis). Both servers report **HEALTHY** and expose the same ~51–52 tool surface over an identical file set (17,273 files match exactly). The meaningful gaps are architectural and maturity-driven: AgentCore is multi-tenant (5 branch-isolated tenants) with a **7.5× larger code graph** (148,976 nodes, 95,996 functions, 27,941 Fortran subroutines) and dual Titan-1024 + MPNet-768 embeddings, but has **no quality benchmark generated**, an unmounted `/mnt/workflow`, and two integrity warnings (path prefixes, stale embeddings). Gateway is the mature single-tenant reference with a **full quality baseline** (P@5 0.71, MRR 0.93), clean integrity, and richer shell-operational graph detail (628 scripts categorized), but a smaller graph and single embedding family. Includes four recommended follow-ups and a count-drift note. Complements the design-level **[[MCP-Parity-Assessment-SoC-Topology]]**.
+
+---
+
 ## 🛡️ MCP External Access (Path B) — FedRAMP Readiness Review
 (June 30, 2026)
 
