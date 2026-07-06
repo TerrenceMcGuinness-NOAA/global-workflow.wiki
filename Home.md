@@ -2,7 +2,16 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
-## 🔑 AWS EC2 SSH Access from Windows PowerShell — GFE Onboarding
+## � MDC MCP-RAG Platform — June / July 2026 Milestone Report
+(July 6, 2026)
+
+**[[MCP-RAG-Platform-June-July-2026-Milestone-Report]]** — *9 completed milestones across 115 commits (June 1 – July 6, 2026): multi-tenant foundation, gap-closure sprint, AWS cost-control IaC, Python PW integration, CI error distillation, backend rename, Docker MCP Gateway Python parity, static-container retirement, and ARM dev-host migration spec*
+
+Covers the complete transition from a single-tenant AWS prototype to a production-grade 5-tenant dual-backend system (COTS/AWS) running on Parallel Works with 53 tools, 220,538 vector documents, 225,836 graph nodes, and 11/11 gateway functional tests passing. Includes an open-gaps table carried into July: non-default tenant ingestion (gw_sfs, gw_jedi_gfs, gw_gefs_v12 empty), integrity-check scoping false-positives, and pending quality-benchmark generation.
+
+---
+
+## �🔑 AWS EC2 SSH Access from Windows PowerShell — GFE Onboarding
 (July 2, 2026)
 
 **[[AWS_EC2_SSH_PowerShell_Onboarding]]** — *Verified, PowerShell-only recipe for new Government-Furnished Equipment (GFE) users to reach the AWS EC2 development instance over the `localhost:2222` tunnel using only the tools built into a standard Windows 11 image — no Git Bash, no installs, no admin*
@@ -62,6 +71,15 @@ Automated documentation pipeline produced per-script analysis documents for ever
 **[[v17-ecf-script-reconciliation]]** — *Full reconciliation of the 80 ecFlow .ecf scripts between the original develop-branch list and the dev/gfs.v17 branch on-disk layout*
 
 Documents every script that moved (23), was renamed (27), was removed (5), or is brand new (9) in the v17 reorganization. Includes directory restructuring patterns and naming convention changes. Reference for the `ecf-manual-documentation` spec that adds `%manual` documentation blocks to each script.
+
+---
+
+## � NIH AWS Sandbox — MDC MCP-RAG Extension Proposal
+(June 25, 2026)
+
+**[[NIH-AWS-MCP-RAG-Extension-Proposal]]** — *Two-page management proposal: prototype complete, requesting NIH AWS Sandbox extension to expose the 51-tool MCP endpoint to GitHub Actions CI/CD and RDHPCS researcher sessions (Hera, Orion, Hercules, Gaea, Ursa)*
+
+Summarizes what was delivered under the NIH funding envelope — the operational MDC MCP-RAG platform on AWS Bedrock AgentCore, Neptune (148K nodes / 2.8M relationships), and OpenSearch (206K documents) — and enumerates every AWS service in use (AgentCore, Bedrock, Neptune, OpenSearch, EC2, ECR, EFS, S3, Secrets Manager, SSM, IAM, VPC + 10 endpoints, CloudWatch, CDK/CloudFormation, SageMaker held in reserve). Defines the extension scope (Cognito JWT inbound auth, GitHub OIDC → Token Broker Lambda, HPC CLI helper, server-side scope enforcement, audit logging) and references the operator-driven NIH Sandbox Cost-Control System that extends the operational lifetime of every NIH dollar.
 
 ---
 
