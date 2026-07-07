@@ -1,4 +1,4 @@
-# Gemini Embedding Provider — Evaluation Plan & NOAA API Key Request
+# Gemini Embedding Provider Evaluation Plan for NOAA API Key Request
 
 **Date**: July 6, 2026
 **Author**: OMD / EIB MCP-RAG team
