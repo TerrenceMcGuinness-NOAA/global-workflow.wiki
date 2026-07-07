@@ -1,8 +1,8 @@
-# Gemini Embedding Provider Evaluation Plan for NOAA API Key Request
+#  NOAA API Key Request <br>Gemini Embedding Provider Evaluation Plan
 
-**Date**: July 6, 2026
-**Author**: OMD / EIB MCP-RAG team
-**Status**: Proposal — pending Gemini API key provisioning
+**Date**: July 6, 2026 <br>
+**Author**: OMD / EIB MCP-RAG team - Assisted by _Claud Opus 4.8 xHigh_ <br>
+**Status**: Proposal (pending Gemini API key provisioning) <br>
 **Scope**: `mcp_server_node/` (ingestion) and `mcp_server_python/` (runtime) embedding layer
 
 ## Purpose
