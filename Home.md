@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🧬 Gemini Embedding Provider — Evaluation Plan & NOAA API Key Request
+(July 6, 2026)
+
+**[[Gemini-Embedding-Provider-Evaluation-and-Key-Request]]** — *Plan to evaluate Google's `gemini-embedding-001` as a candidate "better sentence transformer" against our current Bedrock Titan-1024 and local MPNet-768 providers, plus the concrete API-key request to take to our NOAA/Google contact*
+
+Documents exactly where embeddings are generated today (the shared provider abstraction, model registry, and the single `ingestion_base.py::run()` embed call), then specifies the minimal three-edit change to add a first-class `GeminiProvider`: a `gemini768` registry profile, a `create_provider()` dispatch line, and a zero-dependency `urllib`-based provider class that mirrors the `BedrockProvider` retry/normalization contract (no new pip deps on the ingest box or AgentCore image). Includes the actionable key-request checklist (Developer-API key vs Vertex AI, `gemini-embedding-001` access, paid tier for RPM headroom, egress allowlist for `generativelanguage.googleapis.com`, and the paid/Vertex "not used for training" data-governance point), federal compliance notes, integration gotchas (task-type doc/query split, 2048-token input cap, sub-3072 normalization), and the exact ingest + `benchmark_runner.py` comparison workflow.
+
+---
+
 ## 🔑 AWS EC2 SSH Access from Windows PowerShell — GFE Onboarding
 (July 2, 2026)
 
