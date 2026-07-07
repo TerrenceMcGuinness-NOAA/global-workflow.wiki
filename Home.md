@@ -11,12 +11,12 @@ Covers the complete transition from a single-tenant AWS prototype to a productio
 
 ---
 
-## 🧬 Gemini Embedding Provider — Evaluation Plan & NOAA API Key Request
-(July 6, 2026)
+## 🧬 Gemini Embedding 2 Multimodal Provider — Evaluation Plan & NOAA API Key Request
+(July 7, 2026)
 
-**[[Gemini-Embedding-Provider-Evaluation-and-Key-Request]]** — *Plan to evaluate Google's `gemini-embedding-001` as a candidate "better sentence transformer" against our current Bedrock Titan-1024 and local MPNet-768 providers, plus the concrete API-key request to take to our NOAA/Google contact*
+**[[Gemini-Embedding-Provider-Evaluation-and-Key-Request]]** — *Plan to evaluate and integrate Google's `gemini-embedding-2` — its first natively multimodal embedding model (text + image + audio + video + PDF in one vector space) — against our current Bedrock Titan-1024 and local MPNet-768 providers, plus the concrete API-key request to take to our NOAA/Google contact*
 
-Documents exactly where embeddings are generated today (the shared provider abstraction, model registry, and the single `ingestion_base.py::run()` embed call), then specifies the minimal three-edit change to add a first-class `GeminiProvider`: a `gemini768` registry profile, a `create_provider()` dispatch line, and a zero-dependency `urllib`-based provider class that mirrors the `BedrockProvider` retry/normalization contract (no new pip deps on the ingest box or AgentCore image). Includes the actionable key-request checklist (Developer-API key vs Vertex AI, `gemini-embedding-001` access, paid tier for RPM headroom, egress allowlist for `generativelanguage.googleapis.com`, and the paid/Vertex "not used for training" data-governance point), federal compliance notes, integration gotchas (task-type doc/query split, 2048-token input cap, sub-3072 normalization), and the exact ingest + `benchmark_runner.py` comparison workflow. The implementation is now formalized as Kiro spec `gemini-embedding-provider` with a sister SDD workflow (Phase 66) in the MCP-RAG server repo.
+Documents where embeddings are generated today (the shared provider abstraction, model registry, and the single `ingestion_base.py::run()` embed call), then specifies an additive `GeminiProvider`: `gemini2_3072` / `gemini2_768` registry profiles, a `create_provider()` dispatch arm, and a zero-dependency `urllib`-based class with **text and image** paths (no new pip deps on the ingest box or AgentCore image). Because `gemini-embedding-2` auto-normalizes every dimension and uses text-prefix task instructions, the provider does no client-side normalization and sends no `taskType`. Adds a new additive `--images` ingestion route so `*.png` files embed into a unified `gemini2_*` collection for cross-modal (text→image) retrieval. Includes the actionable key-request checklist (Developer-API key vs Vertex AI, `gemini-embedding-2` access, paid tier for RPM headroom, egress allowlist for `generativelanguage.googleapis.com`, and the paid/Vertex "not used for training" data-governance point), federal compliance notes, integration gotchas, and the ingest + `benchmark_runner.py` comparison workflow (incl. a cross-modal smoke). Formalized as Kiro spec `gemini-embedding-provider` with a sister SDD workflow (Phase 66); the earlier text-only `gemini-embedding-001` framing was dropped.
 
 ---
 
