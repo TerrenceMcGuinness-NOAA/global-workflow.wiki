@@ -1,7 +1,14 @@
 # Global Workflow Wiki
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
+## 🩺 MDC MCP-RAG Server Health Status Report (Gateway)
+(July 13, 2026)
 
+**[[agentcore-mcp-rag-Health-Status-Report-2026-07-13]]** — *System report based on the 53 tools from the Gateway providing multi-tenant vector/graph metrics, active capability tracking, and knowledge base structural integrity.*
+
+This report details health across 4 active base systems, revealing 225,836 Neo4j nodes mapped across 5 tenants, and zero flagged path inconsistency or stale embeddings via random sampled checks in ChromaDB.
+
+---
 ## � MDC MCP-RAG Platform — June / July 2026 Milestone Report
 (July 6, 2026)
 
