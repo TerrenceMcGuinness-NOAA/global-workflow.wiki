@@ -1,6 +1,16 @@
 # Global Workflow Wiki
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
+
+## 🩺 EIB MCP-RAG Full — State of Affairs Report (COTS stdio server)
+(July 15, 2026)
+
+**[[EIB-MCP-RAG-Full-State-of-Affairs-Report-2026-07-15]]** — *Full-depth ground-truth snapshot of the local `eib-mcp-rag-full` server (COTS stdio, Python, `DB_BACKEND=cots`, `mpnet768`) built by running every health / status / integrity / trend / SDD-state MCP tool at maximum detail, then cross-referencing the results against the `CHANGELOG.md` "Unreleased" entries and the 49 Kiro spec directories.*
+
+Confirms **HEALTHY** across all 4 subsystems (Base Server, Utility, ChromaDB 17 indices, Neo4j 108,280 nodes / 4,229,217 rels) with **11/11 functional smoke tests passing** and **all 4 integrity checks running clean** (0 SKIP — the direct outcome of Phase 68's `_resolve_repo_base_with_tenant` fix). Records the current data-plane snapshot for the default `gw` tenant (220,538 vector docs across 15 collections; 225,836 graph nodes / 4,051,374 relationships), the 5 configured tenants (`gw`, `gw_sfs`, `gw_jedi_gfs`, `gw_v17`, `gw_gefs_v12`), and the 15-snapshot health trend (Neo4j stable ±0; ChromaDB +2,610 docs from the July 8-10 Ralph-loop PoC). Surfaces two open items for the next Kiro spec: (a) the `list_all_sources` gap detector reports 0/0 for every collection while the data is present — a naming-schema mismatch between the manifest's declared `target_collection` strings and the Phase 68 `resolve_collection_name` authority; and (b) `quality_metrics.jsonl` is missing so we cannot currently regression-detect embedding or retrieval changes. Documents the last completed SDD engagement (Phase 68 — RAG Data-Plane Gap Closure, 8 steps, Jul 10, 2026), the active-but-paused in-flight spec (`cots-reingest-ralph-framework`), and eight concrete findings that should shape the next revision of the top-level instruction files for GitHub Copilot (`.github/copilot-instructions.md`) and Kiro (`.kiro/steering/*.md`). Companion to the AgentCore/Gateway reports **[[agentcore-mcp-rag-Health-Status-Report-2026-07-13]]** and **[[MCP-Health-Status-Comparative-Report]]**.
+
+---
+
 ## 🩺 MDC MCP-RAG Server Health Status Report (Gateway)
 (July 13, 2026)
 
