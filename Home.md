@@ -46,6 +46,15 @@ New GFE users cannot use the established Git Bash `ssh AWS_EC2_tmcg` alias becau
 
 ---
 
+## 🩺 Platform Health Comparison: AWS vs COTS — Dual-Backend Deep Check
+(July 14, 2026)
+
+**[[Platform-Health-Comparison-AWS-vs-COTS-2026-07-14]]** — *Side-by-side health assessment of both RAG backends (AWS AgentCore + COTS Docker MCP Gateway) queried simultaneously after Phase 67 rename, sandbox wake, and SSH tunnel establishment*
+
+Both platforms report HEALTHY (4/4 components). COTS passes 11/11 functional probes (all 5 tenants filesystem-reachable); AWS passes 9/10 (workflow_info SKIPs on EC2 — EFS mount is AgentCore-container-only). AWS serves 252K vector documents across 16 OpenSearch indices (titan1024 production profile); COTS reports 0 documents due to a Phase-68 ChromaDB count-aggregation bug (underlying data confirmed present via the 225K-node graph). Graph comparison: COTS has 76K more nodes (deeper Fortran regex-fallback parse); AWS has 504K more relationships (AST-level containment from fparser2). The gw_v17 tenant is remarkably consistent across platforms (81K nodes, 1.28M rels). Includes connectivity topology diagram, 10 known gaps mapped to Phase-68 tasks, and architecture comparison table. Complements the June 30 [[MCP-Health-Status-Comparative-Report]] and the [[MCP-RAG-Platform-June-July-2026-Milestone-Report]].
+
+---
+
 ## 🩺 MCP Server Health & Status — Comparative Report (AgentCore vs Gateway)
 (July 2, 2026)
 
