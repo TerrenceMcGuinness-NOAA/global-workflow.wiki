@@ -1,9 +1,17 @@
-# EIB MCP/RAG Gap Analysis — 2026-07-20 (Monday morning)
+# EIB MCP-RAG Docker Gateway (COTS) Gap Analysis — 2026-07-20 (Monday morning)
 
-> Full-sweep health + gap analysis performed after the ChromaDB/Neo4j/n8n stack
-> cutover from the legacy `chromadb-persistent.service` + orphaned docker volumes
-> to the unified `docker-compose.devops.yaml` stack (bind-mounted persistent
-> storage on `/mcp_rag_eib/data/`). All data was preserved through the cutover.
+> Full-sweep health + gap analysis of the on-prem **Docker MCP Gateway** (systemd
+> `mcp-gateway.service` on port `:18888`, `DB_BACKEND=cots`, ChromaDB + Neo4j
+> Community on Parallel Works bind-mounted persistent storage), performed after
+> the ChromaDB/Neo4j/n8n stack cutover from the legacy `chromadb-persistent.service`
+> foreground `docker run` unit + orphaned Docker-managed volumes to the unified
+> `docker-compose.devops.yaml` stack. All data preserved through the cutover.
+>
+> **Not to be confused with AgentCore.** This report targets the on-prem Docker
+> MCP Gateway wrapper of the `eib-mcp-rag-python:latest` image — *not* the AWS
+> AgentCore Runtime deployment. For the AgentCore side of the parity picture see
+> [[Platform-Parity-Check-AWS-vs-COTS-2026-07-15]] and
+> [[Platform-Health-Comparison-AWS-vs-COTS-2026-07-14]].
 
 ## 🏥 Overall System Health
 
@@ -307,4 +315,4 @@ Run the benchmark harness to generate results.
 
 ---
 
-*Report generated 2026-07-20 by the on-host `mcp-gateway.service` MCP tool sweep. Health snapshot persisted to `health_history.jsonl`. This document supersedes prior report `agentcore-mcp-rag-Health-Status-Report-2026-07-13.md` (truncated).*
+*Report generated 2026-07-20 by running the full MCP tool sweep against the on-host `mcp-gateway.service` (Docker MCP Gateway, COTS backend). Health snapshot persisted to `health_history.jsonl`. Companion to [[EIB-MCP-RAG-Full-State-of-Affairs-Report-2026-07-15]] (same Python codebase via the stdio server instead of the gateway wrapper).*

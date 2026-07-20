@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🩺 EIB MCP-RAG Docker Gateway (COTS) — Gap Analysis
+(July 20, 2026)
+
+**[[Docker-MCP-Gateway-COTS-Gap-Analysis-2026-07-20]]** — *Full-sweep gap analysis of the on-prem Docker MCP Gateway (systemd `mcp-gateway.service`, port `:18888`, `DB_BACKEND=cots`, ChromaDB + Neo4j 5.26.20-community on Parallel Works bind-mounted persistent storage) performed after this morning's compose-stack cutover*
+
+Overall status **HEALTHY** (4/4 subsystems, **11/11 functional module tests pass**). Cutover retired the legacy `chromadb-persistent.service` foreground `docker run` unit in favor of `docker-compose.devops.yaml` with three compatibility edits (Neo4j password aligned to the SPOT `gfsworkflow2025` matching the 1.9 G on-disk auth store; ChromaDB and mcp-server images now fall back to public defaults so CI still overrides via `CI_REGISTRY` but local runs need no GitLab auth; `mcp-server` moved behind an opt-in `with-mcp-server` profile so it stops competing with the systemd-managed gateway). All 3.0 G of ChromaDB data (17 collections) and 1.9 G of Neo4j data (**344,604 nodes / 4.05 M relationships** across the 5 tenants) preserved on bind mounts under `/mcp_rag_eib/data/`. Identifies four gaps: (1) ChromaDB adapter is missing `count_documents()` and `sample_metadata()` — causes `get_knowledge_base_status` to report 0 docs / Unhealthy and skips 3 of 4 integrity sub-checks; (2) `list_all_sources --include_gaps` reports 0.0% coverage on every collection because the gap detector is hard-wired to the OpenSearch `_count` API; (3) `check_knowledge_integrity` Coverage-Gap check uses a hard-coded pre-Phase-61 path so it skips despite 106 K+ Fortran nodes in the graph; (4) `quality_metrics.jsonl` has never been written on this deployment, so `get_quality_metrics --compare` is blind to regressions. Documents the three legitimate node-count scopes (344,604 raw / 225,836 tenant / 108,280 health-check subset) and drafts four gap-closure SDD phases (`phase70_cots_backend_observability_parity`, `phase71_nightly_rag_benchmark_harness`, `phase72_fortran_coverage_gap_path_fix`, `phase73_graph_node_count_scope_documentation`). Companion to **[[EIB-MCP-RAG-Full-State-of-Affairs-Report-2026-07-15]]** (COTS stdio server) — this report targets the same code via the Docker MCP Gateway wrapper instead.
+
+---
+
 ## 🩺 EIB MCP-RAG Full — State of Affairs Report (COTS stdio server)
 (July 15, 2026)
 
