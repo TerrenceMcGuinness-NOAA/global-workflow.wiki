@@ -2,7 +2,16 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
-## 🩺 EIB MCP-RAG Docker Gateway (COTS) — Gap Analysis
+## �‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
+(July 20, 2026)
+
+**[[Per-User-RAG-Isolation-Developer-Guide]]** — *Step-by-step guide for SME developers to iterate on EE2 semantic embeddings, ingestion chunking, and search tuning on a personal tenant — without disturbing the shared `gw` knowledge base*
+
+Explains the personal-tenant model (Wave 2 of Phase 74): each user gets a namespaced slice of the shared ChromaDB + Neo4j databases (`p_<user>_*` collections, `P_<USER>_*` graph labels) where they can re-ingest modified EE2 standards in seconds and compare results against the production baseline via `--diff-tenant`. Covers the full iteration loop: create feature branch → create personal tenant → edit ingestion code → re-ingest → compare with `search_ee2_standards --diff-tenant gw,personal-<you>` → push MR → merge → shared CI re-ingests automatically. Includes architecture diagram, workspace layout, safety rules (`MCP_READ_ONLY` for shared data), FAQ, and a getting-started checklist. Intended for Anna Smoot, Anton Fernando, Brian Curtis, and Georgios Britzolakis.
+
+---
+
+## �🩺 EIB MCP-RAG Docker Gateway (COTS) — Gap Analysis
 (July 20, 2026)
 
 **[[Docker-MCP-Gateway-COTS-Gap-Analysis-2026-07-20]]** — *Full-sweep gap analysis of the on-prem Docker MCP Gateway (systemd `mcp-gateway.service`, port `:18888`, `DB_BACKEND=cots`, ChromaDB + Neo4j 5.26.20-community on Parallel Works bind-mounted persistent storage) performed after this morning's compose-stack cutover*
