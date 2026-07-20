@@ -46,6 +46,15 @@ New GFE users cannot use the established Git Bash `ssh AWS_EC2_tmcg` alias becau
 
 ---
 
+## 🩺 Platform Parity Check: AWS vs COTS — Full-Scope Assessment
+(July 15, 2026)
+
+**[[Platform-Parity-Check-AWS-vs-COTS-2026-07-15]]** — *Full-scope parity assessment exercising health, KB status, integrity, manifest gap detection, Fortran call-graph traversal (`setuprad`), and semantic documentation search across both backends simultaneously*
+
+Both platforms HEALTHY (4/4 components). Graph traversal parity confirmed: `setuprad` returns the same 55 direct neighbors on both Neptune and Neo4j. Semantic search functionally equivalent (titan1024 normalizes to 100%; mpnet768 more discriminating at 52-61% but surfaces cross-collection J-Job hits). gw_v17 graph 99.98% node-identical across platforms. Key divergences are known Phase-68 gaps (COTS count bug reports 0 docs; integrity checks SKIP on COTS due to missing `sample_metadata`). Includes 12-point parity verdict table and Phase-68 gap cross-reference.
+
+---
+
 ## 🩺 Platform Health Comparison: AWS vs COTS — Dual-Backend Deep Check
 (July 14, 2026)
 
