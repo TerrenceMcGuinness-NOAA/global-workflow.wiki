@@ -28,20 +28,20 @@ test — without breaking the baseline that everyone else queries.
 ## How It Works
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│  Shared Infrastructure (always running, serves everyone)            │
-│                                                                     │
+┌───────────────────────────────────────────────────────────────────┐
+│  Shared Infrastructure (always running, serves everyone)          │
+│                                                                   │
 │  ┌──────────────┐  ┌──────────────┐  ┌────────────────────────┐   │
 │  │ ChromaDB     │  │ Neo4j        │  │ Docker MCP Gateway     │   │
 │  │ :8080        │  │ :7474/:7687  │  │ :18888                 │   │
-│  │              │  │              │  │ (shared 53-tool server) │   │
+│  │              │  │              │  │ (shared 53-tool server)│   │
 │  │ Collections: │  │ Labels:      │  │ Default tenant: gw     │   │
 │  │  gw_*        │  │  Function    │  └────────────────────────┘   │
 │  │  p_anna_*    │  │  P_ANNA_*    │                               │
 │  │  p_anton_*   │  │  P_ANTON_*   │                               │
 │  │  p_brian_*   │  │  P_BRIAN_*   │                               │
 │  └──────────────┘  └──────────────┘                               │
-└─────────────────────────────────────────────────────────────────────┘
+└───────────────────────────────────────────────────────────────────┘
          ▲ write (your tenant only)   ▲ read-only (shared gw)
          │                            │
 ┌────────┼────────────────────────────┼──────────────────────────────┐
@@ -56,11 +56,11 @@ test — without breaking the baseline that everyone else queries.
 │  │  • Queries personal-<you> tenant — see YOUR changes      │      │
 │  │  • --diff-tenant gw,personal-<you> — side-by-side compare│      │
 │  │                                                          │      │
-│  │ Connects to: bolt://localhost:7687, http://localhost:8080 │      │
+│  │ Connects to: bolt://localhost:7687, http://localhost:8080│      │
 │  └──────────────────────────────────────────────────────────┘      │
-│                                                                     │
+│                                                                    │
 │  VS Code Remote Tunnel → .vscode/mcp.json                          │
-└─────────────────────────────────────────────────────────────────────┘
+└────────────────────────────────────────────────────────────────────┘
 ```
 
 Your personal tenant (`personal-anna`, `personal-anton`, etc.) writes to
