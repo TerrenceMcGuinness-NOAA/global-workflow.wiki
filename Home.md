@@ -64,6 +64,13 @@ New GFE users cannot use the established Git Bash `ssh AWS_EC2_tmcg` alias becau
 
 ---
 
+## 🩺 Platform Parity Check: AWS vs COTS — Post-Gap-Closure Assessment
+(July 22, 2026)
+
+**[[Platform-Parity-Check-AWS-vs-COTS-2026-07-22]]** — *Post-gap-closure parity assessment reflecting Phases 68–73 landed on COTS (code committed, container restart pending) and AWS still on pre-Phase-70 image. Both HEALTHY 4/4; AWS cold-start timeouts resolved (9/10 → no timeouts); all data stable (zero drift). Documents what closed, what's pending deploy, and the exact steps to make the fixes visible.*
+
+---
+
 ## 🩺 Platform Parity Check: AWS vs COTS — Full-Scope Assessment
 (July 15, 2026)
 
