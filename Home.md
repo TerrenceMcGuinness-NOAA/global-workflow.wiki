@@ -9,6 +9,13 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🧠 GraphRAG — How It Works (User Guide)
+(July 22, 2026)
+
+**[[GraphRAG-How-It-Works-User-Guide]]** — *User-level explanation of how the MCP-RAG system traverses code via a knowledge graph: three layers (graph construction from parsers, graph storage + traversal on Neo4j/Neptune, graph-guided retrieval fused with vector search). Covers the Neo4j vs Neptune algorithm gap (GDS vs no-GDS), the `setuprad` 55-neighbor example decoded, and a quick-reference tool table for new users.*
+
+---
+
 ## 👨‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
 (July 20, 2026)
 
