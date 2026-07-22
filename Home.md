@@ -2,7 +2,14 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
-## �‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
+## 🩺 Platform Parity Check: AWS vs COTS — Post-Gap-Closure Assessment
+(July 22, 2026)
+
+**[[Platform-Parity-Check-AWS-vs-COTS-2026-07-22]]** — *Phases 70–73 confirmed live on COTS: ChromaDB reports 220,538 real docs (was 0/Unhealthy); Coverage Gap delivers tri-language report (107K Fortran, 8.6K Python, 589 Shell nodes vs on-disk files); node counts self-describing with scope annotations + `all_tenants=True` exposes 344K whole-graph. The system is now honest — Stale Embeddings WARN (50/50) was previously masked by SKIP and is now a real, actionable finding. Graph traversal parity rock-solid (`setuprad` 55 neighbors on both). AWS awaits image rebuild to v3 for Phases 72–73 visibility.*
+
+---
+
+## 👨‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
 (July 20, 2026)
 
 **[[Per-User-RAG-Isolation-Developer-Guide]]** — *Step-by-step guide for SME developers to iterate on EE2 semantic embeddings, ingestion chunking, and search tuning on a personal tenant — without disturbing the shared `gw` knowledge base*
@@ -61,13 +68,6 @@ Documents where embeddings are generated today (the shared provider abstraction,
 **[[AWS_EC2_SSH_PowerShell_Onboarding]]** — *Verified, PowerShell-only recipe for new Government-Furnished Equipment (GFE) users to reach the AWS EC2 development instance over the `localhost:2222` tunnel using only the tools built into a standard Windows 11 image — no Git Bash, no installs, no admin*
 
 New GFE users cannot use the established Git Bash `ssh AWS_EC2_tmcg` alias because Git for Windows is neither installed nor permitted. This guide documents a known-good end-to-end path using the Windows-bundled OpenSSH client (`OpenSSH_for_Windows_9.5p2`) from `powershell.exe`. Four steps: generate a passphrase-less Ed25519 keypair with an owner-locked NTFS ACL (via a `gen-ec2-test-key.ps1` script), hand off the public key to the remote admin, append an `AWS_EC2_tmcg_ps` block to `%USERPROFILE%\.ssh\config` (using `IdentitiesOnly yes` and the Windows-portable `UserKnownHostsFile NUL`), then verify with `ssh -v`. Includes a MSYS-vs-Windows-OpenSSH client-difference table (key-permission enforcement, `~` expansion, `/dev/null` vs `NUL`, ssh-agent defaults), a symptom-to-cause troubleshooting table, a diagnostic log-capture one-liner, a per-user file inventory, and legacy-alias coexistence notes. The new `AWS_EC2_tmcg_ps` (Ed25519) alias intentionally coexists with the legacy `AWS_EC2_tmcg` (RSA) alias so Git Bash users are unaffected.
-
----
-
-## 🩺 Platform Parity Check: AWS vs COTS — Post-Gap-Closure Assessment
-(July 22, 2026)
-
-**[[Platform-Parity-Check-AWS-vs-COTS-2026-07-22]]** — *Phases 70–73 confirmed live on COTS: ChromaDB reports 220,538 real docs (was 0/Unhealthy); Coverage Gap delivers tri-language report (107K Fortran, 8.6K Python, 589 Shell nodes vs on-disk files); node counts self-describing with scope annotations + `all_tenants=True` exposes 344K whole-graph. The system is now honest — Stale Embeddings WARN (50/50) was previously masked by SKIP and is now a real, actionable finding. Graph traversal parity rock-solid (`setuprad` 55 neighbors on both). AWS awaits image rebuild to v3 for Phases 72–73 visibility.*
 
 ---
 
