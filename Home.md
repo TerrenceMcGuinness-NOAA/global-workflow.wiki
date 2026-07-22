@@ -67,7 +67,7 @@ New GFE users cannot use the established Git Bash `ssh AWS_EC2_tmcg` alias becau
 ## 🩺 Platform Parity Check: AWS vs COTS — Post-Gap-Closure Assessment
 (July 22, 2026)
 
-**[[Platform-Parity-Check-AWS-vs-COTS-2026-07-22]]** — *Post-gap-closure parity assessment reflecting Phases 68–73 landed on COTS (code committed, container restart pending) and AWS still on pre-Phase-70 image. Both HEALTHY 4/4; AWS cold-start timeouts resolved (9/10 → no timeouts); all data stable (zero drift). Documents what closed, what's pending deploy, and the exact steps to make the fixes visible.*
+**[[Platform-Parity-Check-AWS-vs-COTS-2026-07-22]]** — *Phases 70–73 confirmed live on COTS: ChromaDB reports 220,538 real docs (was 0/Unhealthy); Coverage Gap delivers tri-language report (107K Fortran, 8.6K Python, 589 Shell nodes vs on-disk files); node counts self-describing with scope annotations + `all_tenants=True` exposes 344K whole-graph. The system is now honest — Stale Embeddings WARN (50/50) was previously masked by SKIP and is now a real, actionable finding. Graph traversal parity rock-solid (`setuprad` 55 neighbors on both). AWS awaits image rebuild to v3 for Phases 72–73 visibility.*
 
 ---
 
