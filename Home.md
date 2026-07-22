@@ -16,6 +16,13 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🔍 GraphRAG Gaps Detected (Jul 8–22, 2026)
+(July 22, 2026)
+
+**[[GraphRAG-Gaps-Detected-Jul-2026]]** — *Complete inventory of 10 GraphRAG-specific gaps surfaced across the last two weeks of parity checks, SDD phases, and gap-tracker analysis. Two closed on COTS (Coverage Gap + scope annotations), one resolved (Neptune OOM), two documented (parser divergence), five open (community detection, bridge sparsity, graph staleness). The biggest remaining gap: GDS community-detection absence on Neptune removes an entire class of capability (subsystem-level architecture queries) — planned for Q3 via external Leiden.*
+
+---
+
 ## 👨‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
 (July 20, 2026)
 
