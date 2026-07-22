@@ -34,7 +34,7 @@ The system combines three distinct capabilities:
 │  Layer 1: GRAPH CONSTRUCTION (offline, at ingest time)          │
 │  "Building the map from source code"                            │
 │                                                                 │
-│  Fortran parser  → CALLS / USES / CONTAINS edges               │
+│  Fortran parser  → CALLS / USES / CONTAINS edges                │
 │  Shell parser    → SOURCES / INVOKES / EXPORTS / DEPENDS_ON_ENV │
 │  Bridge builder  → Shell-to-Fortran EXECUTES edges              │
 │  Rocoto parser   → Workflow DAG (task dependencies)             │
