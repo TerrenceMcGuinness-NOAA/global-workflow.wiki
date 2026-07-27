@@ -2,6 +2,13 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🤖 Model Selection Guide for Agentic Software Development
+(July 22, 2026)
+
+**[[Model-Selection-Guide-Agentic-Development-2026]]** — *Operational guide for selecting the right Anthropic model (Opus 4.8, Opus 5, Fable 5, Sonnet 5) for agentic software development tasks. Covers the July 24 breakthrough: Anthropic removed 80% of Claude Code's system prompt for Claude 5 models with no performance loss — instructions that helped older models now hurt newer ones. Includes task-type routing (IaC → Opus 4.8; agentic loops → Opus 5; frontier → Fable 5), instruction-file simplification strategy, our specific use-case mappings, and the developer community consensus on "give terrain, not route."*
+
+---
+
 ## 🩺 Platform Parity Check: AWS vs COTS — Post-Gap-Closure Assessment
 (July 22, 2026)
 
