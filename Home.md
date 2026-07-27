@@ -9,6 +9,13 @@ Welcome to the NOAA Global Workflow technical wiki. This knowledge base document
 
 ---
 
+## 🔐 MCP External Access — AWS Technical Review Report
+(July 22, 2026)
+
+**[[MCP-External-Access-AWS-Technical-Review-2026-07-22]]** — *Technical review report for the AWS management cadence meeting: exposing the AgentCore MCP Runtime to GitHub Actions CI/CD and HPC users via Cognito JWT authorization. Implementation Tasks 1–5 complete (CDK stack + Cognito + Token_Broker + JWT authorizer — 57 tests passing, not deployed). Architecture diagrams for Path B (direct JWT on Runtime) and Path C fallback (AgentCore Gateway). Critical decision point: dual-auth (SigV4 + JWT) capability must be confirmed by AWS before deploy. Includes token flows, security posture (NIST 800-53 mapping), pre-deploy checklist, cost impact (<$6/mo), and 5 questions for the AWS technical specialist.*
+
+---
+
 ## 🩺 Platform Parity Check: AWS vs COTS — Post-Gap-Closure Assessment
 (July 22, 2026)
 
