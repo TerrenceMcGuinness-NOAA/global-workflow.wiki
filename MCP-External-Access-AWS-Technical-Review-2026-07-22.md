@@ -26,19 +26,19 @@ mode) requires AWS confirmation before deployment.
 ## 2. Architecture — Current State
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│  TODAY: Single-Consumer, IAM SigV4 Only                          │
-│                                                                  │
-│  ┌────────────────────┐        SigV4          ┌──────────────┐  │
-│  │ EC2 Dev Workstation│───────────────────────►│  AgentCore   │  │
-│  │ (agentcore-kiro-   │  invoke_agent_runtime  │  Runtime     │  │
-│  │  proxy.py)         │                        │  Python v11  │  │
-│  └────────────────────┘                        │  52 tools    │  │
-│                                                │  Neptune +   │  │
-│  ✗ GitHub Actions — cannot reach               │  OpenSearch  │  │
-│  ✗ HPC users — cannot reach                    └──────────────┘  │
-│  ✗ External collaborators — cannot reach                         │
-└──────────────────────────────────────────────────────────────────┘
++------------------------------------------------------------------+
+|  TODAY: Single-Consumer, IAM SigV4 Only                          |
+|                                                                  |
+|  +--------------------+        SigV4          +--------------+   |
+|  | EC2 Dev Workstation|---------------------->|  AgentCore   |   |
+|  | (agentcore-kiro-   |  invoke_agent_runtime |  Runtime     |   |
+|  |  proxy.py)         |                       |  Python v11  |   |
+|  +--------------------+                       |  52 tools    |   |
+|                                               |  Neptune +   |   |
+|  X GitHub Actions -- cannot reach             |  OpenSearch  |   |
+|  X HPC users -- cannot reach                  +--------------+   |
+|  X External collaborators -- cannot reach                        |
++------------------------------------------------------------------+
 ```
 
 ---
@@ -46,41 +46,41 @@ mode) requires AWS confirmation before deployment.
 ## 3. Architecture — Proposed (Path B: Cognito JWT on AgentCore Runtime)
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│  PROPOSED: Multi-Consumer, Dual-Auth (SigV4 + JWT)                          │
-│                                                                             │
-│  ┌─────────────────────┐                                                    │
-│  │ EC2 Dev Workstation  │──── SigV4 (unchanged) ───┐                        │
-│  │ (agentcore-kiro-    │                           │                        │
-│  │  proxy.py)          │                           ▼                        │
-│  └─────────────────────┘                   ┌──────────────┐                 │
-│                                            │  AgentCore   │                 │
-│  ┌─────────────────────┐   JWT Bearer      │  Runtime     │                 │
-│  │ GitHub Actions       │─────────────────►│  + JWT       │                 │
-│  │ Runner               │                  │  Authorizer  │                 │
-│  └──────────┬──────────┘                   │  (Cognito)   │                 │
-│             │                              │              │                 │
-│             │ GitHub OIDC                  │  52 tools    │                 │
-│             ▼                              │  Neptune +   │                 │
-│  ┌─────────────────────┐                   │  OpenSearch  │                 │
-│  │ Token_Broker Lambda  │── client_creds ──►└──────────────┘                 │
-│  │ (OIDC → JWT exchange)│       ▲                                           │
-│  └─────────────────────┘       │                                            │
-│                                │ JWT Bearer                                 │
-│  ┌─────────────────────┐       │                                            │
-│  │ HPC User (Hera,     │───────┘                                            │
-│  │ Orion, Hercules...) │  Auth Code + PKCE                                  │
-│  │ via HPC_CLI_Helper  │  (Cognito Hosted UI)                               │
-│  └─────────────────────┘                                                    │
-│                                                                             │
-│  ┌─────────────────────────────────────────────────────────────────────┐     │
-│  │  Cognito User Pool                                                   │     │
-│  │  ├── Resource Server: mcp (scopes: ci-readonly, hpc-user)           │     │
-│  │  ├── CI_App_Client (client-credentials, mcp/ci-readonly)            │     │
-│  │  ├── HPC_App_Client (auth-code+PKCE + SRP, mcp/hpc-user)           │     │
-│  │  └── Hosted UI: mdc-mcp-external-alt.auth.us-east-1.amazoncognito.com│    │
-│  └─────────────────────────────────────────────────────────────────────┘     │
-└─────────────────────────────────────────────────────────────────────────────┘
++-----------------------------------------------------------------------------+
+|  PROPOSED: Multi-Consumer, Dual-Auth (SigV4 + JWT)                          |
+|                                                                             |
+|  +---------------------+                                                    |
+|  | EC2 Dev Workstation  |---- SigV4 (unchanged) ---+                        |
+|  | (agentcore-kiro-    |                           |                        |
+|  |  proxy.py)          |                           v                        |
+|  +---------------------+                   +--------------+                 |
+|                                            |  AgentCore   |                 |
+|  +---------------------+   JWT Bearer      |  Runtime     |                 |
+|  | GitHub Actions       |----------------->|  + JWT       |                 |
+|  | Runner               |                  |  Authorizer  |                 |
+|  +----------+----------+                   |  (Cognito)   |                 |
+|             |                              |              |                 |
+|             | GitHub OIDC                  |  52 tools    |                 |
+|             v                              |  Neptune +   |                 |
+|  +---------------------+                   |  OpenSearch  |                 |
+|  | Token_Broker Lambda  |-- client_creds -->+--------------+                 |
+|  | (OIDC -> JWT exchange)|       ^                                           |
+|  +---------------------+       |                                            |
+|                                | JWT Bearer                                 |
+|  +---------------------+       |                                            |
+|  | HPC User (Hera,     |-------+                                            |
+|  | Orion, Hercules...) |  Auth Code + PKCE                                  |
+|  | via HPC_CLI_Helper  |  (Cognito Hosted UI)                               |
+|  +---------------------+                                                    |
+|                                                                             |
+|  +-------------------------------------------------------------------------+|
+|  |  Cognito User Pool                                                      ||
+|  |  +-- Resource Server: mcp (scopes: ci-readonly, hpc-user)               ||
+|  |  +-- CI_App_Client (client-credentials, mcp/ci-readonly)                ||
+|  |  +-- HPC_App_Client (auth-code+PKCE + SRP, mcp/hpc-user)               ||
+|  |  +-- Hosted UI: mdc-mcp-external-alt.auth.us-east-1.amazoncognito.com  ||
+|  +-------------------------------------------------------------------------+|
++-----------------------------------------------------------------------------+
 ```
 
 ---
@@ -90,24 +90,24 @@ mode) requires AWS confirmation before deployment.
 If dual-auth (SigV4 + JWT on the same Runtime) is confirmed as NOT supported:
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│  FALLBACK (Path C): Gateway fronts Runtime                                  │
-│                                                                             │
-│  ┌─────────────────────┐                                                    │
-│  │ EC2 Dev Workstation  │──── SigV4 (direct to Runtime, unchanged) ──┐      │
-│  └─────────────────────┘                                             │      │
-│                                                                      ▼      │
-│  ┌─────────────────────┐   JWT Bearer    ┌──────────────┐   SigV4  ┌─────┐ │
-│  │ GitHub Actions       │───────────────►│  AgentCore   │─────────►│ RT  │ │
-│  │ + HPC Users          │                │  Gateway     │          │     │ │
-│  └─────────────────────┘                 │  (JWT auth)  │          │ 52  │ │
-│                                          │  + Cedar     │          │tools│ │
-│                                          │  policies    │          │     │ │
-│                                          └──────────────┘          └─────┘ │
-│                                                                             │
-│  Developer path: EC2 → Runtime (SigV4, bypasses Gateway)                    │
-│  External path: CI/HPC → Gateway (JWT) → Runtime (SigV4 internally)        │
-└─────────────────────────────────────────────────────────────────────────────┘
++-----------------------------------------------------------------------------+
+|  FALLBACK (Path C): Gateway fronts Runtime                                  |
+|                                                                             |
+|  +---------------------+                                                    |
+|  | EC2 Dev Workstation  |---- SigV4 (direct to Runtime, unchanged) --+      |
+|  +---------------------+                                             |      |
+|                                                                      v      |
+|  +---------------------+   JWT Bearer    +--------------+   SigV4  +-----+  |
+|  | GitHub Actions       |--------------->|  AgentCore   |--------->| RT  |  |
+|  | + HPC Users          |                |  Gateway     |          |     |  |
+|  +---------------------+                 |  (JWT auth)  |          | 52  |  |
+|                                          |  + Cedar     |          |tools|  |
+|                                          |  policies    |          |     |  |
+|                                          +--------------+          +-----+  |
+|                                                                             |
+|  Developer path: EC2 -> Runtime (SigV4, bypasses Gateway)                   |
+|  External path: CI/HPC -> Gateway (JWT) -> Runtime (SigV4 internally)       |
++-----------------------------------------------------------------------------+
 ```
 
 **Path C advantages** (if dual-auth is not available):
@@ -137,32 +137,32 @@ If dual-auth (SigV4 + JWT on the same Runtime) is confirmed as NOT supported:
 ## 6. Token Flow — GitHub Actions (CI)
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│  GitHub Actions Workflow                                          │
-│                                                                  │
-│  1. Runner assumes OIDC role:                                    │
-│     aws sts assume-role-with-web-identity                        │
-│       --role-arn arn:aws:iam::903050880929:role/mdc-mcp-alt-...  │
-│       --web-identity-token $ACTIONS_ID_TOKEN                     │
-│                                                                  │
-│  2. Invoke Token_Broker Lambda:                                  │
-│     { github_claims: { sub, run_id, repository, ref } }          │
-│                                                                  │
-│  3. Token_Broker:                                                │
-│     - Validates sub against allowlist (NOAA-EMC repos only)      │
-│     - Fetches CI client secret from Secrets Manager              │
-│     - Calls Cognito /oauth2/token (client_credentials)           │
-│     - Returns: { access_token, request_id }                      │
-│     - Logs structured attribution (join key = request_id)        │
-│                                                                  │
-│  4. Runner calls MCP endpoint:                                   │
-│     Authorization: Bearer <access_token>                         │
-│     X-Request-Id: <request_id>                                   │
-│                                                                  │
-│  5. AgentCore validates JWT → routes to MCP_Server               │
-│     MCP_Server: toolScopeGuard checks scope → allows/blocks      │
-│     Audit log: caller_sub + request_id + tool_name + timestamp  │
-└──────────────────────────────────────────────────────────────────┘
++------------------------------------------------------------------+
+|  GitHub Actions Workflow                                          |
+|                                                                  |
+|  1. Runner assumes OIDC role:                                    |
+|     aws sts assume-role-with-web-identity                        |
+|       --role-arn arn:aws:iam::903050880929:role/mdc-mcp-alt-...  |
+|       --web-identity-token $ACTIONS_ID_TOKEN                     |
+|                                                                  |
+|  2. Invoke Token_Broker Lambda:                                  |
+|     { github_claims: { sub, run_id, repository, ref } }          |
+|                                                                  |
+|  3. Token_Broker:                                                |
+|     - Validates sub against allowlist (NOAA-EMC repos only)      |
+|     - Fetches CI client secret from Secrets Manager              |
+|     - Calls Cognito /oauth2/token (client_credentials)           |
+|     - Returns: { access_token, request_id }                      |
+|     - Logs structured attribution (join key = request_id)        |
+|                                                                  |
+|  4. Runner calls MCP endpoint:                                   |
+|     Authorization: Bearer <access_token>                         |
+|     X-Request-Id: <request_id>                                   |
+|                                                                  |
+|  5. AgentCore validates JWT -> routes to MCP_Server              |
+|     MCP_Server: toolScopeGuard checks scope -> allows/blocks     |
+|     Audit log: caller_sub + request_id + tool_name + timestamp   |
++------------------------------------------------------------------+
 ```
 
 ---
@@ -170,26 +170,26 @@ If dual-auth (SigV4 + JWT on the same Runtime) is confirmed as NOT supported:
 ## 7. Token Flow — HPC Users
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│  HPC Login Node (Hera, Orion, Hercules, Gaea)                    │
-│                                                                  │
-│  Primary path (has browser access):                              │
-│  1. User runs: mcp-auth login                                    │
-│  2. Opens browser → Cognito Hosted UI                            │
-│  3. Authenticates (username/password or SSO)                     │
-│  4. Authorization Code + PKCE exchange (loopback redirect)       │
-│  5. Receives JWT → cached locally (~1 hour TTL)                  │
-│                                                                  │
-│  Headless fallback (no browser):                                 │
-│  1. User runs: mcp-auth login --headless                         │
-│  2. SRP (Secure Remote Password) auth directly to Cognito        │
-│  3. No browser, no redirect — password never leaves the node     │
-│  4. Receives JWT → cached locally                                │
-│                                                                  │
-│  Usage:                                                          │
-│  mcp-query --tool search_documentation --query "JGDAS analysis"  │
-│  → reads cached JWT, calls MCP endpoint with Bearer token        │
-└──────────────────────────────────────────────────────────────────┘
++------------------------------------------------------------------+
+|  HPC Login Node (Hera, Orion, Hercules, Gaea)                    |
+|                                                                  |
+|  Primary path (has browser access):                              |
+|  1. User runs: mcp-auth login                                    |
+|  2. Opens browser -> Cognito Hosted UI                           |
+|  3. Authenticates (username/password or SSO)                     |
+|  4. Authorization Code + PKCE exchange (loopback redirect)       |
+|  5. Receives JWT -> cached locally (~1 hour TTL)                 |
+|                                                                  |
+|  Headless fallback (no browser):                                 |
+|  1. User runs: mcp-auth login --headless                         |
+|  2. SRP (Secure Remote Password) auth directly to Cognito        |
+|  3. No browser, no redirect -- password never leaves the node    |
+|  4. Receives JWT -> cached locally                               |
+|                                                                  |
+|  Usage:                                                          |
+|  mcp-query --tool search_documentation --query "JGDAS analysis"  |
+|  -> reads cached JWT, calls MCP endpoint with Bearer token       |
++------------------------------------------------------------------+
 ```
 
 ---
