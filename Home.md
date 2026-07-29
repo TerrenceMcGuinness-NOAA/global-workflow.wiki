@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## ✅ GFS v17 — Full EE2 Operational Compliance Review
+(July 29, 2026)
+
+**[[GFS-v17-EE2-Operational-Compliance-Review-2026-07-29]]** — *Complete EE2 operational-compliance review of 420 files on the `dev/gfs.v17` branch (MCP tenant `gw_v17`): all `ush/` shell + Python, all `ecf/` ecFlow task scripts, every J-Job and ex-script staged by `dev/ush/setup_gfs_for_nco.py`, and all `dev/parm/config/gfs` configs — driven by the `agentcore-mcp-rag` EE2 module.*
+
+Overall posture **STRONG structural compliance** with targeted NCO-handoff readiness gaps (no production-blocking defects). Confirms the v17 suite follows the EE2 workflow contract — J-Job → ex-script → ush layering, `JAAAAA` naming, `err_exit` error handling (100% of J-Jobs), `$SENDDBN`-gated DBN alerts (13/13), `prep_step`/`$pgmout` production utilities, and env-var-resolved executable paths (no hard-coded product paths). Five findings: (1) [MED] `export PS4` per-line timing missing on 65/66 J-Jobs; (2) [MED] ecFlow `%manual` operator blocks empty on 83/84 scripts — the exact work drafted in PR #5027, not yet merged here; (3) [LOW-MED] explicit `set -x` in only 4/38 shell ex-scripts (runtime tracing still works via inheritance); (4) [LOW] formal DOCBLOCK headers missing on 16 shell ex-scripts; (5) [INFO/correctness] `exglobal_prep_ocean_obs.py` is listed in `base_script_list` but absent from `dev/scripts/`, which would break `setup_gfs_for_nco.py`. Includes a per-group compliance scorecard, root-cause analysis, prioritized remediation, and an MCP tool-effectiveness tally (`generate_compliance_report`, `search_ee2_standards`, `scan_repository_compliance` ×3, `extract_code_for_analysis`). Companion to **[[v17-ecf-scripts-summary]]** and **[[v17-ecf-script-reconciliation]]**.
+
+---
+
 ## 🤖 Model Selection Guide for Agentic Software Development
 (July 22, 2026)
 
