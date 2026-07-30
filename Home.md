@@ -16,6 +16,15 @@ Overall posture **STRONG structural compliance** with targeted NCO-handoff readi
 **[[Deep-Parity-Analysis-AWS-vs-COTS-2026-07-29]]** — *Comprehensive tool-by-tool parity assessment of both Code Assist MCP platforms (AWS AgentCore + COTS Docker MCP Gateway) queried simultaneously. Both HEALTHY 4/4; COTS 11/11 functional (AWS 8/10 with cold-start timeout). Graph traversal parity confirmed (setuprad 55 neighbors on both). New finding: ChromaDB collection-count anomaly detected in COTS health trend (transient container restart, auto-recovered). Phase 70-73 gap closures visible on COTS; AWS still on old image.*
 
 
+## 🔧 build-gaeac6 Submodule Fetch Failure (PR 5132) — Failure Analysis
+(July 30, 2026)
+
+**[[build-gaeac6-Submodule-Fetch-Failure-Analysis-PR5132]]** — *Why `git submodule update` died with `upload-pack: not our ref` on `sorc/gdas.cd` after `gh pr checkout`, and the two-line pipeline fix.*
+
+The commit was never missing upstream — it is the tip of GDASApp `release/gfs.v17`. `GIT_DEPTH: 10` was propagating into submodules, leaving `gdas.cd` shallow and tracking GDASApp `develop`, from which every v17 gitlink is diverged; with no `git submodule sync` after checkout, the `branch =` pins in the PR tree were ignored. Git fell back to a bare-SHA fetch, which the server refused. Fixed by `GIT_SUBMODULE_DEPTH: 0` plus `git submodule sync --recursive`.
+
+---
+
 ## 🤖 Model Selection Guide for Agentic Software Development
 (July 22, 2026)
 
