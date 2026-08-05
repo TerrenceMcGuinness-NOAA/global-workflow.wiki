@@ -102,38 +102,6 @@ nc -z -w 5 140.208.152.3 22
 
 ---
 
-## How to Fix / Workaround
-
-### Option A — Get the IP whitelisted (preferred for persistent access)
-
-Submit an RDHPCS access request to add the Parallel Works NAT gateway IP to the SSH ACL for the Princeton bastions. Contact the RDHPCS help desk or your system administrator.
-
-### Option B — Use a ProxyJump through Hera (immediate workaround)
-
-If you already have MFA-based access to Hera (which IS on the whitelist), add `ProxyJump` to your SSH config:
-
-```
-Host Gaea
-  User Terry.McGuinness
-  HostName gaea-rsa.princeton.rdhpcs.noaa.gov
-  IdentityFile ~/.ssh/id_rsa
-  ProxyJump Hera
-  ServerAliveInterval 60
-  ServerAliveCountMax 30
-```
-
-This routes your SSH connection through Hera first (which the RDHPCS firewall trusts), then hops to Gaea/Ursa from there.
-
-### Option C — Use the existing reverse-tunnel pattern (UrsaReverse + UrsaMCP-internal)
-
-The SSH config already contains entries for `UrsaReverse` and `UrsaMCP-internal` that use a local port forward on 6472. If a separate host maintains that tunnel from a whitelisted network, connect via:
-
-```bash
-ssh UrsaMCP-internal
-```
-
----
-
 ## Key Concepts for Beginners
 
 | Term | Plain-English Explanation |
