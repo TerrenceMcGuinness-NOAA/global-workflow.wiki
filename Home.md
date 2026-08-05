@@ -60,7 +60,14 @@ The commit was never missing upstream — it is the tip of GDASApp `release/gfs.
 
 ---
 
-## 👨‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
+## 🌐 SSH to RDHPCS (Gaea/Ursa) from Cloud Hosts — Connectivity Diagnosis
+(August 5, 2026)
+
+**[[SSH-RDHPCS-Connectivity-Diagnosis-From-Cloud-Hosts]]** — *Beginner-friendly walkthrough of how we diagnosed that SSH from Parallel Works (AWS) to Gaea and Ursa is blocked by the RDHPCS firewall, with step-by-step explanation of each diagnostic command, a summary table, and three workaround options (IP whitelisting, ProxyJump via Hera, reverse-tunnel)*
+
+---
+
+## 👩‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
 (July 20, 2026)
 
 **[[Per-User-RAG-Isolation-Developer-Guide]]** — *Step-by-step guide for SME developers to iterate on EE2 semantic embeddings, ingestion chunking, and search tuning on a personal tenant — without disturbing the shared `gw` knowledge base*
