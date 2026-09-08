@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## GFS Forecast-Only ecFlow Generator and Rocoto
+(September 8, 2026)
+
+**[[GFS-Forecast-Only-ecFlow-and-Rocoto-Report]]** - *Authorship, implementation status, and the relationship between the forecast-only ecFlow scaffold and the working Rocoto generation path, based on the June 29, 2026 checkout.*
+
+Covers Rahul Mahajan's September 2025 introduction of the scaffold, its two unimplemented generation hooks, shared application configuration and job payloads, the separate legacy YAML-based ecFlow generator, and the requirements for backend parity. Includes architecture diagrams, isolated validation results, and 25 pinned source references. Prepared with contributions from Asta.
+
+---
+
 ## ✅ GFS v17 — Full EE2 Operational Compliance Review
 (July 29, 2026)
 
