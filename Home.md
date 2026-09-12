@@ -76,10 +76,12 @@ The commit was never missing upstream — it is the tip of GDASApp `release/gfs.
 
 ---
 
-## 🔧 WW3 Build Investigation
-(September 2026)
+## 🔧 WW3=Y Build Failure Investigation — Root Cause & Fix
+(September 12, 2026)
 
-**[[WW3_BUILD_INVESTIGATION]]** — *WAVEWATCH III build failure investigation and resolution.*
+**[[WW3_BUILD_INVESTIGATION]]** — *Why George Vandenberghe's GFS v16-era NEMS/FV3/WW3 build fails with `WW3=Y` on Hera: `nc-config` lost its Fortran options in netCDF-C 4.4, so WW3's `comp.tmpl` captures `"unknown option: --fc"` as the compiler name. Three-line fix: switch to `nf-config`, add missing link libraries.*
+
+Root cause reproduced and resolved on Hera `hfe07`. `WW3/model/esmf/Makefile` calls `nc-config --fc` but George's stack is netCDF-C 4.9.2, which removed those flags. Fix: `nf-config` (netCDF-Fortran 4.6.0, same `$NETP/bin`) supports all three. Secondary: `W3NCO_LIB4`, `PNG_LIB`, `Z_LIB` missing from `build.gwv` for the `ww3_grib` link step. Verified: 151 `wmesmfmd` symbols in the coupled executable vs 0 in the `WW3=N` build. Includes an 11-call MCP tool effectiveness log — one high-value hit from the ingested WW3 wiki plus seven suggested platform improvements.
 
 ---
 
