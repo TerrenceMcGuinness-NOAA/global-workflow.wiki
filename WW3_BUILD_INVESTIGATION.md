@@ -1,10 +1,10 @@
 # WW3=Y Build Failure Investigation - Progress Notes
 
-**Date started:** 2026-09-09
-**Analyst:** George.Vandenberghe (original build system)
-**Investigating:** Terry.McGuinness (with AI assistant: GitHub Copilot, model Claude Fable 5.1, VS Code agent mode)
-**Working copy:** `/scratch3/NCEPDEV/global/Terry.McGuinness/sorci`
-**Original (read-only reference):** `/scratch3/NCEPDEV/global/gwv/heradat/u16/sorci`
+**Date started:** 2026-09-09<br>
+**Analyst:** George.Vandenberghe (original build system)<br>
+**Investigating:** Terry.McGuinness (with AI assistant: GitHub Copilot, model Claude Fable 5.1, VS Code agent mode)<br>
+**Working copy:** `/scratch3/NCEPDEV/global/Terry.McGuinness/sorci`<br>
+**Original (read-only reference):** `/scratch3/NCEPDEV/global/gwv/heradat/u16/sorci`<br>
 
 ## Problem Statement
 
