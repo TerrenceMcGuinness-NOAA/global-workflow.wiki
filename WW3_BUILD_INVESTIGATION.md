@@ -118,7 +118,7 @@ Secondary things to watch for in the log:
    ./build.gwv > build_ww3y.log 2>&1
    grep -n -i -E "error|undefined|not found|\*\*\*" build_ww3y.log | head -50
    ```
-   WW3's `comp`/`link` scripts also leave `*.err`, `link.err`, and `comp.stat.*`
+
    under `fv3gfs.fd/WW3/model/tmp/` and `obj/` -- check those if the top-level
    log is not specific.
 
@@ -167,8 +167,7 @@ probably held a modified `module-setup.sh.inc` without the purge.
 Fix (our copy only): added `load("intel/2022.1.2")`, `load("impi/2022.1.2")`,
 `load("cmake")`, `load("intelpython")` to `fv3gfs.fd/modulefiles/hera.intel/fv3.lua`.
 
-### ROOT CAUSE of "WW3=Y fails, WW3=N builds" (reproduced, log:
-`build_ww3y_attempt3_prnc_fail.log`)
+### ROOT CAUSE of "WW3=Y fails, WW3=N builds" (reproduced, log: `build_ww3y_attempt3_prnc_fail.log`)
 
 `WW3/model/esmf/Makefile` line 17:
 ```
