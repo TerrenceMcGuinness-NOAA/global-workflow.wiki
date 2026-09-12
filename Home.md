@@ -76,6 +76,13 @@ The commit was never missing upstream — it is the tip of GDASApp `release/gfs.
 
 ---
 
+## 🔧 WW3 Build Investigation
+(September 2026)
+
+**[[WW3_BUILD_INVESTIGATION]]** — *WAVEWATCH III build failure investigation and resolution.*
+
+---
+
 ## 👩‍💻 Per-User RAG Isolation — Developer Guide (Personal Tenants)
 (July 20, 2026)
 
