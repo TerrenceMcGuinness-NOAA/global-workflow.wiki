@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## C48_ATM ecFlow Suite Generator — Filling In the Forecast-Only Scaffold
+(September 22, 2026)
+
+**[[C48-ATM-ecFlow-Suite-Generator-Report]]** — *How Anton Fernando's `feature/ecflow-c48-atm` branch turns the forecast-only ecFlow scaffold into a working, loadable suite for the C48_ATM CI case — the first concrete increment of NOAA-EMC epic #4106.*
+
+Analyzes the 9 branch-authored commits (2026-09-17 → 09-21, +1,751 lines across 21 files) that add a Rocoto-parallel task-class hierarchy (`EcFlowTasks` / `GFSEcFlowTasks` / `ecflow_tasks_factory`), a shared `.ecf` script + header library under `dev/ecflow/`, and a `load_ecflow_case.py` driver that stands the suite up end-to-end on URSA / Gaea-c6. Covers the fill-in of the previously `pass`-only `get_cycledefs()`/`write()` hooks, the `%%03d` ecFlow-preprocessor escape fix, the `%FHR_LIST%` forecast-hour fan-out, and the CLI overrides for shared-box runs. Includes a Mermaid architecture diagram, full commit-level attribution, and an MCP tool-effectiveness tally with improvement recommendations. Direct sequel to **[[GFS-Forecast-Only-ecFlow-and-Rocoto-Report]]**.
+
+---
+
 ## GFS Forecast-Only ecFlow Generator and Rocoto
 (September 8, 2026)
 
