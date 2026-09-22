@@ -184,38 +184,26 @@ reviewed results. Server: `eib-mcp-localhost` (Docker MCP Gateway via pw
 tunnel, tenant `gw`, branch `develop`). Git history and direct source were
 used as the authoritative cross-check.
 
-| # | Tool | Query / Args | Result | Usefulness |
-|---|---|---|---|---|
-| 1 | `explain_workflow_component` | `dev/workflow/ecflow/gfs_forecast_only_ecflow.py`, detailed | Returned forecast-only user-guide docs (setup_expt invocation examples) but nothing about the ecFlow generator internals | Low — correct file, but doc context was Rocoto setup, not the ecFlow code |
-| 2 | `search_issues` (global-workflow, all) | "ecflow C48_ATM suite" | Surfaced **#4106 "Dynamically Generate EcFlow Suites" (Epic, open)** plus two related PRs | **High** — established the strategic "why" (epic parent) that Git history alone does not show |
-| 3 | `explain_with_context` | "ecFlow suite generation … setup_workflow engine ecflow, dev/ecflow, load_ecflow_case", technical | Returned ecFlow Python-API doc excerpts + the user-guide note that an ecFlow system "is also under development" | Medium — confirmed the native ecFlow Python API design basis and the documented intent |
-| 4 | `analyze_code_structure` | `dev/workflow/ecflow/gfs_forecast_only_ecflow.py`, depth 2, deps | Listed class `GFSForecastOnlyEcFlowSuite`, 3 methods, 4 imports, `Imported By: 0` | Medium — corroborated structure; `Imported By: 0` is a known false-negative (loaded dynamically via factory) |
-| 5 | `search_issues` (global-workflow, open) | "dynamically generate ecflow suites epic" | Cleanly returned only #4106 | High — precise epic confirmation on a targeted query |
+The inventory below is complete: every OCA MCP call issued while drafting this
+report is listed, with an evaluation column (**Usefulness**) and, per the
+originating request, an inline **Recommendation to Improve** column for the
+calls that under-performed.
 
-Summary: 5 calls — 2 high-value (`search_issues` #2 and #5), 2 medium, 1 low.
-The graph/doc tools corroborated structure the source already showed; the
-**issue search delivered the context Git could not** — the epic that frames the
-whole branch.
+| # | Tool | Query / Args | Result | Usefulness | Recommendation to Improve |
+|---|---|---|---|---|---|
+| 1 | `explain_workflow_component` | `dev/workflow/ecflow/gfs_forecast_only_ecflow.py`, detailed | Returned forecast-only user-guide docs (setup_expt invocation examples) but nothing about the ecFlow generator internals | **Low** — correct file, but doc context was Rocoto setup, not the ecFlow code | Prefer the code-graph symbol summary for a concrete source path; fall back to doc RAG only when no symbol is indexed. The tool matched on the filename's `forecast_only` tokens and pulled the *user guide* instead of the class. |
+| 2 | `search_issues` (global-workflow, all) | "ecflow C48_ATM suite" | Surfaced **#4106 "Dynamically Generate EcFlow Suites" (Epic, open)** plus two related PRs | **High** — established the strategic "why" (epic parent) that Git history alone does not show | None needed. Exemplary: returned the framing epic on a natural-language query. |
+| 3 | `explain_with_context` | "ecFlow suite generation … setup_workflow engine ecflow, dev/ecflow, load_ecflow_case", technical | Returned ecFlow Python-API doc excerpts + the user-guide note that an ecFlow system "is also under development" | **Medium** — confirmed the native ecFlow Python API design basis and the documented intent | Fix whitespace/normalization in ingested doc chunks: excerpts had run-together words ("aPython API", "ecFlowbased systm"). Repair at ingestion time so retrieved text is quotable. |
+| 4 | `analyze_code_structure` | `dev/workflow/ecflow/gfs_forecast_only_ecflow.py`, depth 2, deps | Listed class `GFSForecastOnlyEcFlowSuite`, 3 methods, 4 imports, `Imported By: 0` | **Medium** — corroborated structure; `Imported By: 0` is a false-negative (loaded dynamically via factory) | Detect `wxflow.Factory` string-name registration and label such classes "dynamically dispatched (factory-registered)" instead of implying they are unused. |
+| 5 | `search_issues` (global-workflow, open) | "dynamically generate ecflow suites epic" | Cleanly returned only #4106 | **High** — precise epic confirmation on a targeted query | None needed. |
+| — | *(all graph/doc tools above)* | tenant `gw`, branch `develop` | Answers reflected `develop`, but this work lives on `feature/ecflow-c48-atm` (not ingested) | **Caveat** — risk of over-trusting stale structure | Add a one-line banner ("graph reflects `develop`; requested code may be newer") whenever the queried branch differs from the ingested branch. |
 
-### Suggested improvements
-
-- **`explain_workflow_component` returned Rocoto setup docs for an ecFlow
-  source file.** The tool matched on the filename's `forecast_only` tokens and
-  pulled the forecast-only *user guide*, not the ecFlow generator. It should
-  prefer the code-graph symbol summary for a concrete source path and only fall
-  back to doc RAG when no symbol is indexed.
-- **`analyze_code_structure` reports `Imported By: 0`** for a class that is
-  instantiated via `wxflow.Factory`. Factory-registered classes are invoked by
-  string name, so a purely static import graph misses them. The tool should
-  note "dynamically dispatched (factory-registered)" rather than implying the
-  class is unused.
-- **Branch awareness.** All three graph/doc tools answered for `branch:
-  develop`; this work lives on `feature/ecflow-c48-atm`, which the tenant has
-  not ingested. A one-line banner ("graph reflects `develop`; requested code
-  may be newer") would prevent over-trusting stale structure.
-- **`explain_with_context` doc excerpts had run-together words** ("aPython
-  API", "ecFlowbased systm") — a whitespace/normalization defect in the
-  ingested doc chunks that should be fixed at ingestion time.
+**Tally:** 5 calls — 2 high-value (`search_issues` #2 and #5), 2 medium, 1 low,
+plus 1 cross-cutting branch-staleness caveat. The graph/doc tools corroborated
+structure the source already showed; the **issue search delivered the context
+Git could not** — the epic that frames the whole branch. Net: the OCA MCP was
+most valuable for *provenance and strategic framing* (why this branch exists),
+and least valuable for *code-internal detail* (which direct source read better).
 
 ## Pinned Source References
 
