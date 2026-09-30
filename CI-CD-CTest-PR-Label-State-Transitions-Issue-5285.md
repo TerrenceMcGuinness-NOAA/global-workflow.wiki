@@ -1,5 +1,7 @@
 # CI/CD: CTest Modality PR Label State Transitions (Issue #5285)
 
+<sub><em>Analysis and design produced with <strong>OMD Code Assist</strong> (GitHub Copilot, Claude Opus 5, VS Code) against the live GitLab CI configuration and the <code>eib-mcp-rag</code> MCP/RAG knowledge base — scoped, directed, and gated by Terry.McGuinness. Every finding was verified against repository source before publication; line references are to <code>develop</code> as of 2026-09-30.</em></sub>
+
 *Analysis and design — September 30, 2026*
 
 **Tracking issue:** [NOAA-EMC/global-workflow#5285](https://github.com/NOAA-EMC/global-workflow/issues/5285)
