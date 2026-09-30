@@ -2,6 +2,15 @@
 
 Welcome to the NOAA Global Workflow technical wiki. This knowledge base documents solutions, configurations, and insights for operating and developing the Global Forecast System workflow.
 
+## 🏷️ CI/CD: CTest Modality PR Label State Transitions (Issue #5285)
+(September 30, 2026)
+
+**[[CI-CD-CTest-PR-Label-State-Transitions-Issue-5285]]** — *Root-cause analysis and design for [NOAA-EMC/global-workflow#5285](https://github.com/NOAA-EMC/global-workflow/issues/5285): PR labels stall at `CI-<Machine>-Building` under the CTests modality and never reach `Running`, `Passed`, or `Failed` — while PR Cases works correctly*
+
+The pipeline carries two unreconciled run-identity variables: `PIPELINE_TYPE` (set by the GitHub trigger, consumed by job `rules:`) and `GFS_CI_RUN_TYPE` (defaults to `pr_cases`, reassigned to `ctests` *inside* `before_script`, consumed by `script:` bodies). Every label transition after `Building` is guarded by `GFS_CI_RUN_TYPE == "pr_cases"` — false under CTests — while the one transition that does work (`Building`) is guarded by `!= "nightly"`, incidentally true. **That single `==` vs `!=` operator difference is the entire visible symptom.** Documents five defects: D1 the `Running` equality guard; D2 no `finalize_*` job matches `PIPELINE_TYPE == ctests` so the stage is empty and `Passed` has no code path; D3 finalize template bodies independently re-gate on `pr_cases`; D4 an `after_script` shell-scope leak (`before_script` mutations do not survive into `after_script`) that makes CTest failure labelling work *by accident* and emit "BUILD FAILED" for test failures; D5 `GIT_CLONE_PATH` / `GW_RUN_PATH` divergence. **D4 is a regression trap** — correcting the scoping flips that guard false and deletes the only working CTest failure path, so the fix must ship atomically. Design promotes run-type resolution to pipeline-level `workflow:rules:variables:` (which also resolves D5 for free), collapses four scattered guards into a single `labels_a_pr` predicate, centralises the transition into one `ci_utils.sh` helper, and adds stage-aware failure comments plus the 12 missing CTest finalize jobs. Includes 12 acceptance criteria, a files-touched table, and 4 open questions for CI maintainers.
+
+---
+
 ## C48_ATM ecFlow Suite Generator — Filling In the Forecast-Only Scaffold
 (September 22, 2026)
 
