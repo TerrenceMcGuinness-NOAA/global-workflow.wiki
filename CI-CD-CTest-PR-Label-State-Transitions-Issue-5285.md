@@ -6,6 +6,8 @@
 
 **Tracking issue:** [NOAA-EMC/global-workflow#5285](https://github.com/NOAA-EMC/global-workflow/issues/5285)
 
+**SDD phase:** `phase101_ctest_pr_label_state_transitions` — *ready; implementation not started*
+
 ---
 
 ## Symptom
@@ -307,6 +309,27 @@ must ship as a **single atomic commit** — never item 1 alone.
 | `dev/ci/scripts/utils/ci_utils.sh` | New `update_pr_label` helper + dispatcher entry |
 | `dev/ci/scripts/run_check_gitlab_ci.sh` | `report_failure_to_github` uses the helper |
 | `docs/source/contributor_guide/ci_cd_pipeline.rst` | Modality-independent label lifecycle + caveat |
+
+---
+
+## SDD phase status
+
+This page is the specification for SDD phase `phase101_ctest_pr_label_state_transitions`, tracked
+under `sdd_framework/workflows/` in the `eib-mcp-rag-server` repo. **No pipeline YAML has been
+modified yet** — the design sections above describe proposed changes, not merged code.
+
+| Field | Value |
+|-------|-------|
+| Phase ID | `phase101_ctest_pr_label_state_transitions` |
+| Status | **ready** — analysis complete, implementation not started |
+| Version | 1.0.0 (created 2026-09-30) |
+| Estimated effort | 1–1.5 days |
+| Implementation target | `global-workflow` fork → PR to `NOAA-EMC/global-workflow` |
+| Related phase | Phase 75 (CI mirror-lag detection) — touches the same `.build_template` and `.failure_cleanup_template` |
+
+The phase defines 7 implementation steps, each with its own test gate, plus the risk register and
+rollback plan summarized above. A tracking session opens when implementation begins, and each step
+is recorded as its gate passes.
 
 ---
 
